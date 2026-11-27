@@ -1,0 +1,45 @@
+---
+import JoyStudioLayout from '../../layouts/JoyStudioLayout.astro';
+import Leaderboard from '../../components/islands/Leaderboard.svelte';
+import IframeDebugger from '../../components/islands/IframeDebugger.svelte';
+import { getGames } from '../../lib/catalog';
+export async function getStaticPaths() {
+  return (await getGames()).map((game) => ({
+    params: { slug: game.slug },
+    props: { game },
+  }));
+}
+const { game } = Astro.props;
+---
+
+<JoyStudioLayout title={game.title} description={game.description}>
+  <div class="play-heading">
+    <a class="muted" href="/">
+      ‹ All games
+    </a>
+    <h1>{game.title}</h1>
+  </div>
+  <div class="play-grid">
+    <div>
+      <div class="game-frame">
+        <iframe
+          id="game-frame"
+          title={game.title}
+          src={game.embed_url}
+          sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+          allow="fullscreen; gamepad"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+      <p class="notice">
+        Make yourself comfortable. Your game keeps running while you refresh the
+        scores.
+      </p>
+    </div>
+    <Leaderboard gameSlug={game.slug} client:load />
+  </div>
+  {import.meta.env.DEV && (
+    <IframeDebugger gameSlug={game.slug} iframeId="game-frame" client:load />
+  )}
+</JoyStudioLayout>

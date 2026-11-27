@@ -1,0 +1,33 @@
+---
+import JoyStudioLayout from '../layouts/JoyStudioLayout.astro';
+import GameCard from '../components/catalog/GameCard.astro';
+import { getGames } from '../lib/catalog';
+const games = await getGames();
+---
+
+<JoyStudioLayout title="Make room for play">
+  <section class="hero">
+    <h1>
+      Make room
+      <br />
+      for a little play.
+    </h1>
+    <p>
+      Skip the download. Find a game, settle in, and see where one more round
+      takes you.
+    </p>
+  </section>
+  <section id="games">
+    <div class="section-heading">
+      <h2>Your next good break</h2>
+      <span class="tag">
+        {games.length} game{games.length === 1 ? '' : 's'} to explore
+      </span>
+    </div>
+    {games.length ? (
+      games.map((game) => <GameCard game={game} />)
+    ) : (
+      <p class="muted">New games are on their way. Check back soon.</p>
+    )}
+  </section>
+</JoyStudioLayout>

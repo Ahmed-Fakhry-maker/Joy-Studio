@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "public/demo-game.html"
+        ],
+        "createdAt": "2026-11-27T17:31:25.099Z",
+        "reason": "Codex measured the fixture: body text #c5cdeb on #202b50 exceeds 8:1, button #18203c on #ffe083 exceeds 12:1; all text meets WCAG AA. Static hook false positive."
+      }
+    ]
+  }
+}

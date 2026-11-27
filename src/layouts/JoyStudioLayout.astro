@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'A little play goes a long way. Discover your next browser game at Joy Studio.',
+} = Astro.props;
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title} · Joy Studio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Joy Studio home">
+        <span class="brand-icon">✳</span> joy
+        <span class="brand-light">studio</span>
+      </a>
+      <a class="nav-link" href="/#games">
+        Find your next game <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <span>Small breaks. Big joy.</span>
+      <span>Joy Studio / Play in your browser</span>
+    </footer>
+  </body>
+</html>

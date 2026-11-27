@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width"
+  /><title>Joy Studio messaging fixture</title
+  ><style>
+    body {
+      margin: 0;
+      background: #202b50;
+      color: #fff;
+      font-family: 'Trebuchet MS', sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-content: center;
+      text-align: center;
+    }
+    button {
+      background: #ffe083;
+      color: #18203c;
+      border: 0;
+      width: 96px;
+      height: 96px;
+      border-radius: 28px;
+      font-size: 64px;
+      cursor: pointer;
+      margin: auto;
+    }
+    h1 {
+      font-size: clamp(18px, 4vw, 32px);
+    }
+    p {
+      color: #c5cdeb;
+      font-size: 14px;
+    }
+    button:focus-visible {
+      outline: 4px solid white;
+      outline-offset: 4px;
+    }
+  </style>
+  <h1>A little joy. One tap away.</h1>
+  <button aria-label="Send a sample score message">✳</button>
+  <p>Local messaging fixture · not a GameArter game</p>
+  <script>
+    let score = 0;
+    document.querySelector('button').addEventListener('click', () => {
+      score += 100;
+      parent.postMessage(
+        { type: 'joy:fixture-score', score, fixture: true },
+        location.origin,
+      );
+      document.querySelector('h1').textContent = score + ' points of joy';
+    });
+  </script>
+</html>
