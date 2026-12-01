@@ -27,7 +27,9 @@ The iframe is a separate browsing context. Refreshing the leaderboard, clearing 
 
 `games` keeps local `title`, `description`, `is_published`, ranking direction, and score source separate from raw `provider_metadata` JSONB. Future sync jobs must update provider fields/metadata explicitly and must not overwrite editorial fields. Only published games are exposed through the catalog policy. Catalog reads occur at build time; publish/unpublish and embed URL changes require a rebuild. APIs check the currently published catalog before accepting scores.
 
-The supplied brief contains no provider title, game ID, approved embed URL, or messaging specification. The seed therefore uses `/demo-game.html`, explicitly labeled as a local messaging fixture. It is not a GameArter integration claim. Set `GAMEARTER_EMBED_URL` for the credential-free catalog, or update `games.embed_url` when using Supabase, to test an approved real title. Do not guess provider identifiers or event formats.
+The credential-free catalog contains 10 real games imported using the GameArter catalog MCP in `src/data/gamearter-games.json`. Provider slugs are stable keys; returned URLs are embedded directly, and provider-sized 460×344 thumbnails are used for cards. Descriptions are rewritten locally while complete provider metadata, including controls, age guidance, and developer IDs, is retained. Games use `provider_widget`: scores and progress stay inside their frames, without assuming a provider messaging or webhook contract. The development-only `test-game` route retains the local messaging fixture and supports `GAMEARTER_EMBED_URL`.
+
+Apply `supabase/seed-gamearter.sql` after the schema to import the same games into a configured database, then rebuild. The seed is repeatable and refreshes only provider fields on slug conflicts, preserving editorial text, publication state, and score configuration. The bundled catalog is used when no Supabase URL is configured; configured databases remain authoritative.
 
 ## Two-tier scores
 
@@ -70,7 +72,7 @@ To connect storage:
 
 1. Copy `.env.example` to `.env` and set Supabase/Upstash keys. Never commit `.env`.
 2. Run `supabase/schema.sql` once in a new Supabase project's SQL editor. This is an initial schema, not a repeatable migration.
-3. Set an approved HTTPS game URL in the seed row and rebuild. Check sandbox needs against the provider's requirements; top navigation, popups, downloads, and arbitrary device permissions are intentionally unavailable by default.
+3. Run `supabase/seed-gamearter.sql` to import the 10 catalog games and rebuild. Check sandbox needs against the provider's requirements; top navigation, popups, downloads, and arbitrary device permissions are intentionally unavailable by default.
 4. Client score submissions now require an existing Supabase session. Complex auth UI is intentionally outside Phase 1. The debugger attaches a session token when available; without one the API returns 401.
 5. Configure the provider secret and switch the game's source type only once its server contract is agreed.
 

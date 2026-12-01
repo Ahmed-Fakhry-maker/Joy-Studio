@@ -2,9 +2,11 @@
 import JoyStudioLayout from '../../layouts/JoyStudioLayout.astro';
 import Leaderboard from '../../components/islands/Leaderboard.svelte';
 import IframeDebugger from '../../components/islands/IframeDebugger.svelte';
-import { getGames } from '../../lib/catalog';
+import { getGames, testGame } from '../../lib/catalog';
 export async function getStaticPaths() {
-  return (await getGames()).map((game) => ({
+  const games = [...await getGames()];
+  if (import.meta.env.DEV && !games.some((game) => game.slug === testGame.slug)) games.push(testGame);
+  return games.map((game) => ({
     params: { slug: game.slug },
     props: { game },
   }));
@@ -31,15 +33,29 @@ const { game } = Astro.props;
           allowfullscreen
           referrerpolicy="strict-origin-when-cross-origin"
         ></iframe>
+        {game.provider === 'gamearter' && (
+          <!-- The provider toolbar lives in a cross-origin frame. Intercept
+               pointer input over its collapsed badge without covering gameplay. -->
+          <div class="game-brand-shield" aria-hidden="true"></div>
+        )}
       </div>
       <p class="notice">
         Make yourself comfortable. Your game keeps running while you refresh the
         scores.
       </p>
     </div>
-    <Leaderboard gameSlug={game.slug} client:load />
+    {game.score_source_type === 'provider_widget' ? (
+      <aside class="panel">
+        <h2>About this game</h2>
+        <p>{game.description}</p>
+        <h3>How to play</h3>
+        <p style="white-space:pre-line">{String(game.provider_metadata.controls || 'Follow the instructions inside the game.').replaceAll('*', '')}</p>
+        <p class="notice">By {String(game.provider_metadata.developer || 'GameArter')} · Ages {String(game.provider_metadata.min_age ?? 3)}+</p>
+        <p class="notice">Scores and progress are managed inside the game.</p>
+      </aside>
+    ) : <Leaderboard gameSlug={game.slug} client:load />}
   </div>
-  {import.meta.env.DEV && (
+  {import.meta.env.DEV && game.slug === 'test-game' && (
     <IframeDebugger gameSlug={game.slug} iframeId="game-frame" client:load />
   )}
 </JoyStudioLayout>

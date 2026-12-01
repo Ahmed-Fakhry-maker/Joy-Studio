@@ -2,32 +2,29 @@
 import JoyStudioLayout from '../layouts/JoyStudioLayout.astro';
 import GameCard from '../components/catalog/GameCard.astro';
 import { getGames } from '../lib/catalog';
+import HeroJoystick from '../components/islands/HeroJoystick.svelte';
 const games = await getGames();
 ---
 
-<JoyStudioLayout title="Make room for play">
+<JoyStudioLayout title="Joy Studio">
   <section class="hero">
-    <h1>
-      Make room
-      <br />
-      for a little play.
-    </h1>
-    <p>
-      Skip the download. Find a game, settle in, and see where one more round
-      takes you.
-    </p>
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="status-dot"></span> YOUR NEXT ROUND STARTS HERE</span>
+      <h1>Less scrolling.<br /><span>More playing.</span></h1>
+      <p>Your browser. Your playground. Jump into a game, chase a new best, and make a little room for joy.</p>
+      <a class="button hero-cta" href="#games">Let’s play</a>
+      <div class="hero-perks"><span>✦ Instant play</span><span>✦ No downloads</span><span>✦ All good vibes</span></div>
+    </div>
+    <HeroJoystick client:load />
   </section>
+  <div class="arcade-strip" aria-hidden="true"><span>PRESS PLAY</span><b>✳</b><span>FIND YOUR FLOW</span><b>✳</b><span>BEAT YOUR BEST</span><b>✳</b><span>REPEAT</span></div>
   <section id="games">
     <div class="section-heading">
-      <h2>Your next good break</h2>
-      <span class="tag">
-        {games.length} game{games.length === 1 ? '' : 's'} to explore
-      </span>
+      <div><span class="eyebrow">THE PLAYLIST</span><h2>Pick your next obsession<span class="accent">.</span></h2></div>
+      <span class="tag">{games.length} game{games.length === 1 ? '' : 's'} to explore</span>
     </div>
-    {games.length ? (
-      games.map((game) => <GameCard game={game} />)
-    ) : (
-      <p class="muted">New games are on their way. Check back soon.</p>
-    )}
+    <div class="game-catalog">
+      {games.length ? games.map((game) => <GameCard game={game} />) : <p class="muted">New games are on their way. Check back soon.</p>}
+    </div>
   </section>
 </JoyStudioLayout>

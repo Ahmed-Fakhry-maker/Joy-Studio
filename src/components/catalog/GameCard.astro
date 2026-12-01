@@ -7,7 +7,7 @@ const { game } = Astro.props;
 ---
 
 <a class="game-card" href={`/games/${game.slug}`}>
-  <div class="game-art">
+  <div class="game-art"><span class="card-label">{game.thumbnail_url ? 'READY TO PLAY' : 'INTERACTIVE DEMO'}</span>
     {game.thumbnail_url ? (
       <img
         src={game.thumbnail_url}
@@ -26,7 +26,7 @@ const { game } = Astro.props;
   <div class="game-card-content">
     <div>
       <h3>{game.title}</h3>
-      <p>Play, explore, beat your best.</p>
+      <p>{game.description}</p>
     </div>
     <span class="button">
       Play <span aria-hidden="true">↗</span>

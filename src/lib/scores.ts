@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { APIContext } from 'astro';
-import { getGames } from './catalog';
+import { getGame } from './catalog';
 import { isDemo, supabaseAdmin } from './supabase';
 import { entries, readBoard, updateBest } from './redis';
 import type { ScoreRun } from './types';
@@ -56,7 +56,7 @@ export async function payload(request: Request): Promise<unknown> {
   return JSON.parse(new TextDecoder().decode(body));
 }
 export async function board(slug: string, locals: APIContext['locals']) {
-  const game = (await getGames(locals)).find((game) => game.slug === slug);
+  const game = await getGame(slug, locals);
   if (!game) return null;
   return {
     game,
@@ -76,7 +76,7 @@ export async function saveScore(
   locals: APIContext['locals'],
   providerRunId?: string,
 ) {
-  const game = (await getGames(locals)).find((game) => game.slug === slug);
+  const game = await getGame(slug, locals);
   if (!game) return json({ error: 'Game not found.' }, 404);
   if (providerRunId && game.score_source_type !== 's2s_webhook')
     return json({ error: 'This game does not accept provider webhooks.' }, 403);
