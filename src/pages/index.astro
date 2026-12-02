@@ -3,7 +3,9 @@ import JoyStudioLayout from '../layouts/JoyStudioLayout.astro';
 import GameCard from '../components/catalog/GameCard.astro';
 import { getGames } from '../lib/catalog';
 import HeroJoystick from '../components/islands/HeroJoystick.svelte';
+import { DISCOVERY_BATCH_SIZE } from '../lib/discovery';
 const games = await getGames();
+const visibleGames = games.slice(0, DISCOVERY_BATCH_SIZE);
 ---
 
 <JoyStudioLayout title="Joy Studio">
@@ -18,13 +20,35 @@ const games = await getGames();
     <HeroJoystick client:load />
   </section>
   <div class="arcade-strip" aria-hidden="true"><span>PRESS PLAY</span><b>✳</b><span>FIND YOUR FLOW</span><b>✳</b><span>BEAT YOUR BEST</span><b>✳</b><span>REPEAT</span></div>
+  <section id="favorites" hidden tabindex="-1" aria-labelledby="favorites-heading">
+    <div class="section-heading">
+      <div><span class="eyebrow">YOUR SAVED PICKS</span><h2 id="favorites-heading">Favorites<span class="accent">.</span></h2></div>
+      <span class="tag" id="favorites-count">0 saved games</span>
+    </div>
+    <p class="notice">Saved on this browser, ready to play across every discovery group.</p>
+    <p id="favorites-status" class="notice" role="status" aria-live="polite"></p>
+    <button type="button" id="favorites-retry" hidden>Try loading favorites again</button>
+    <div class="game-catalog" id="favorites-grid"></div>
+  </section>
   <section id="games">
     <div class="section-heading">
       <div><span class="eyebrow">THE PLAYLIST</span><h2>Pick your next obsession<span class="accent">.</span></h2></div>
-      <span class="tag">{games.length} game{games.length === 1 ? '' : 's'} to explore</span>
+      <span class="tag">{visibleGames.length} games to explore</span>
     </div>
-    <div class="game-catalog">
-      {games.length ? games.map((game) => <GameCard game={game} />) : <p class="muted">New games are on their way. Check back soon.</p>}
+    <div class="game-catalog" id="discovery-grid">
+      {visibleGames.length ? visibleGames.map((game) => <GameCard game={game} />) : <p class="muted">New games are on their way. Check back soon.</p>}
     </div>
+    {games.length >= DISCOVERY_BATCH_SIZE * 2 && (
+      <div class="discovery-controls">
+        <button type="button" id="discover-games" hidden>Discover 12 more <span aria-hidden="true">↻</span></button>
+        <p id="discovery-status" class="discovery-status" role="status" aria-live="polite" aria-atomic="true">A fresh selection, just for you.</p>
+        <noscript><p>Enable JavaScript to discover more games.</p></noscript>
+      </div>
+    )}
   </section>
 </JoyStudioLayout>
+
+<script>
+  import '../scripts/discovery';
+  import '../scripts/favorites';
+</script>

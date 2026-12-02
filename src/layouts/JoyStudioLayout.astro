@@ -36,5 +36,43 @@ import '../styles/global.css';
       <span>Good games. Great energy.</span>
       <span>Joy Studio / Play in your browser</span>
     </footer>
+    <script>
+      const logo = document.querySelector<HTMLElement>('.brand-icon');
+
+      if (logo) {
+        const fullSpeed = 360 / 1000;
+        const slowdown = fullSpeed / 900;
+        let hovered = false;
+        let angle = 0;
+        let speed = 0;
+        let frame: number | undefined;
+        let previousTime = 0;
+
+        const rotate = (time: number) => {
+          const elapsed = Math.min(time - previousTime, 64);
+          previousTime = time;
+          const nextSpeed = hovered ? fullSpeed : Math.max(0, speed - slowdown * elapsed);
+          const movingTime = hovered ? elapsed : Math.min(elapsed, speed / slowdown);
+          angle = (angle + (speed + nextSpeed) * movingTime / 2) % 360;
+          speed = nextSpeed;
+          logo.style.transform = `rotate(${angle}deg)`;
+
+          frame = speed > 0 ? requestAnimationFrame(rotate) : undefined;
+        };
+
+        logo.addEventListener('mouseenter', () => {
+          hovered = true;
+          speed = fullSpeed;
+          if (frame === undefined) {
+            previousTime = performance.now();
+            frame = requestAnimationFrame(rotate);
+          }
+        });
+
+        logo.addEventListener('mouseleave', () => {
+          hovered = false;
+        });
+      }
+    </script>
   </body>
 </html>

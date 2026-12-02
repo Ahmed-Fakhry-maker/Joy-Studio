@@ -6,6 +6,7 @@ interface Props {
 const { game } = Astro.props;
 ---
 
+<article class="game-card-shell">
 <a class="game-card" href={`/games/${game.slug}`}>
   <div class="game-art"><span class="card-label">{game.thumbnail_url ? 'READY TO PLAY' : 'INTERACTIVE DEMO'}</span>
     {game.thumbnail_url ? (
@@ -33,3 +34,6 @@ const { game } = Astro.props;
     </span>
   </div>
 </a>
+
+<button type="button" class="favorite-button" data-favorite-slug={game.slug} data-favorite-title={game.title} aria-pressed="false" aria-label={`Add ${game.title} to favorites`} hidden>♡</button>
+</article>

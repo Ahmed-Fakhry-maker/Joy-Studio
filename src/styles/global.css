@@ -1,6 +1,15 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Center the targeting reticle on the actual click position. */
+@media (any-pointer: fine) {
+  .game-card,
+  .game-card * {
+    cursor: url('/target-cursor.svg') 16 16, crosshair !important;
+  }
+}
+
 :root {
   font-family: 'Trebuchet MS', sans-serif;
   color: #f1f2fa;
@@ -373,3 +382,27 @@ footer { border-color: #ffffff14; color: #847d94; margin-top: 60px; }
 @media (max-width: 680px) { .hero { grid-template-columns: 1fr; padding-top: 30px; }  .hero h1 { font-size: clamp(44px, 10vw, 64px); } .nav-link { font-size: 11px; padding: 10px 12px; max-width: none; } .nav-link span { margin-left: 4px; } .brand { font-size: 22px; } .brand-icon { font-size: 30px; } .section-heading { align-items: flex-start; flex-direction: column; } .arcade-strip { flex-wrap: wrap; justify-content: center; font-size: 9px; gap: 12px; } .hero-perks { gap: 14px; } }
 @media (prefers-reduced-motion: no-preference) {  .game-card, .nav-link, .button { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; } .game-card:hover { transform: translateY(-5px); border-color: #9874ff88; box-shadow: 0 15px 40px #0004; } .nav-link:hover { border-color: var(--lime); } .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 7px 30px #c6ff4a26; } @keyframes joy-float { 0%, 100% { transform: translateY(0) rotate(-14deg); } 50% { transform: translateY(-14px) rotate(8deg); } } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.discovery-controls { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 32px; text-align: center; }
+.discovery-controls button { padding: 14px 24px; gap: 22px; }
+.discovery-controls button[hidden] { display: none; }
+.discovery-status { margin: 0; color: #a5a1b5; font-size: 13px; min-height: 20px; }
+
+.game-card-shell { position: relative; min-width: 0; }
+.game-card-shell > .game-card { height: 100%; }
+.favorite-button { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; background: #17151fee; border: 1px solid #ffffff55; color: #fff; font-size: 27px; line-height: 1; }
+.favorite-button[aria-pressed="true"] { color: var(--lime); border-color: var(--lime); }
+.favorite-button:hover { background: #34294b; }
+.favorite-button[hidden], #favorites[hidden], #favorites-retry[hidden] { display: none; }
+.game-card-shell .card-label { max-width: calc(100% - 85px); }
+#favorites { padding-top: 30px; }
+
+.player-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.player-toolbar button { min-height: 44px; font-size: 14px; }
+.player-toolbar button[hidden], .player-instructions[hidden] { display: none; }
+.player-toolbar button[aria-expanded="true"] { background: var(--lime); color: #13170b; }
+.player-instructions { margin-bottom: 16px; }
+.player-instructions p { white-space: pre-line; line-height: 1.7; color: #c2cce9; }
+.player-status { min-height: 22px; }
+.game-frame:fullscreen { width: 100%; height: 100%; border: 0; border-radius: 0; background: #080b15; }
+.related-games { margin-top: 36px; }
