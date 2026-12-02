@@ -388,7 +388,7 @@ footer { border-color: #ffffff14; color: #847d94; margin-top: 60px; }
 .discovery-controls button[hidden] { display: none; }
 .discovery-status { margin: 0; color: #a5a1b5; font-size: 13px; min-height: 20px; }
 
-.game-card-shell { position: relative; min-width: 0; }
+.game-card-shell { position: relative; min-width: 0; width: 100%; max-width: 580px; }
 .game-card-shell > .game-card { height: 100%; }
 .favorite-button { position: absolute; top: 14px; right: 14px; z-index: 3; width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; background: #17151fee; border: 1px solid #ffffff55; color: #fff; font-size: 27px; line-height: 1; }
 .favorite-button[aria-pressed="true"] { color: var(--lime); border-color: var(--lime); }
