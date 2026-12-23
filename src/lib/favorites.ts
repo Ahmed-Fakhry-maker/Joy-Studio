@@ -1,14 +1,13 @@
+import { isGameSlug, MAX_GAMES } from './discovery';
+
 export const FAVORITES_KEY = 'joy-studio-favorites-v1';
 
 export function readFavorites(raw: string | null): string[] {
   if (!raw) return [];
   try {
     const value: unknown = JSON.parse(raw);
-    if (!Array.isArray(value) || value.length > 500) return [];
-    return [...new Set(value.filter((slug): slug is string =>
-      typeof slug === 'string' && slug.length <= 150 &&
-      /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug),
-    ))];
+    if (!Array.isArray(value) || value.length > MAX_GAMES) return [];
+    return [...new Set(value.filter(isGameSlug))];
   } catch {
     return [];
   }

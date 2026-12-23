@@ -8,7 +8,7 @@ const { game } = Astro.props;
 
 <article class="game-card-shell">
 <a class="game-card" href={`/games/${game.slug}`}>
-  <div class="game-art"><span class="card-label">{game.thumbnail_url ? 'READY TO PLAY' : 'INTERACTIVE DEMO'}</span>
+  <div class="game-art"><span class="card-label">{typeof game.provider_metadata.min_age === 'number' ? `AGES ${game.provider_metadata.min_age}+` : 'AGE UNKNOWN'}</span>
     {game.thumbnail_url ? (
       <img
         src={game.thumbnail_url}
@@ -16,6 +16,7 @@ const { game } = Astro.props;
         width="580"
         height="290"
         loading="lazy"
+        referrerpolicy="no-referrer"
         style="width:100%;height:100%;object-fit:cover"
       />
     ) : (

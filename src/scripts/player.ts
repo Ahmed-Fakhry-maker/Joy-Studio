@@ -7,20 +7,34 @@ const reload = document.querySelector<HTMLButtonElement>('#player-reload');
 const controls = document.querySelector<HTMLButtonElement>('#player-controls');
 const instructions = document.querySelector<HTMLElement>('#player-instructions');
 const status = document.querySelector<HTMLElement>('#player-status');
+const start = document.querySelector<HTMLButtonElement>('#player-start');
+const intro = document.querySelector<HTMLElement>('#player-intro');
 
-if (frame && player && fullscreen && reload && controls && instructions && status) {
-  for (const button of [fullscreen, reload, controls]) button.hidden = false;
-  instructions.hidden = true;
+if (frame && player && fullscreen && reload && controls && instructions && status && start && intro) {
+  start.hidden = false;
+  start.addEventListener('click', () => {
+    if (!frame.dataset.src) return;
+    for (const button of [fullscreen, reload, controls]) button.hidden = false;
+    instructions.hidden = true;
+    intro.hidden = true;
+    player.hidden = false;
+    status.textContent = 'Opening the game on GameArter…';
+    frame.src = frame.dataset.src;
+    frame.focus();
+  }, { once: true });
   controls.addEventListener('click', () => {
     instructions.hidden = !instructions.hidden;
     controls.setAttribute('aria-expanded', String(!instructions.hidden));
   });
   reload.addEventListener('click', () => {
+    if (!window.confirm('Restart this game? Unsaved progress may be lost.')) return;
     // Reassigning src also works for provider frames on another origin.
     frame.src = frame.src;
     status.textContent = 'Restarting game. Unsaved progress may be reset.';
   });
-  frame.addEventListener('load', () => { status.textContent = 'Game loaded.'; });
+  frame.addEventListener('load', () => {
+    if (!player.hidden) status.textContent = 'If the game does not start, use Reload game or choose another title.';
+  });
   fullscreen.addEventListener('click', async () => {
     if (!player.requestFullscreen) {
       status.textContent = 'Fullscreen is not supported in this browser.';

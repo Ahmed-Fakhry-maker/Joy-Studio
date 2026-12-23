@@ -1,0 +1,86 @@
+{
+  "wordtide": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "8a7ff565f6a9affce348c556a702260e03d187dd0a0e8916b152254c37fe551a",
+    "notes": "Letter placement with AI opponents and optional daily goals. English reading helps.",
+    "description": "Drag letters onto a growing board. Cross two words on a bonus square to score both at once."
+  },
+  "sheepdog-roundup": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "115658bfa943e1c428a670e7ce3bb91670d2f5702099a5665f889c6e0c8c4e23",
+    "notes": "Nonviolent herding puzzle with a bark action and optional timed challenges.",
+    "description": "Drag the dog behind the flock and steer it into the pen. Save a bark for strays caught in corners."
+  },
+  "hampermoon": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "e8a302f2c01c6016ba0fb1807ce8a3186d655e23b3fc3834c1665fb327ad7675",
+    "notes": "Untimed food matching and pretend orders. Includes daily streaks.",
+    "description": "Merge two matching treats to fill a woodland visitor’s order. Leave room on the board for the next delivery."
+  },
+  "twintides": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "63aef520077489f2ac4b59d9aeb7780f14da8c92b43bc26b02c83aa314552283",
+    "notes": "Solitaire ordering puzzle. No betting described. Includes daily streaks.",
+    "description": "Move a card one rank up or down onto either tide pile. Clear all six columns, with unlimited undo if you get stuck."
+  },
+  "delvebright": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "e0348d338c2516c5623a9700f3946dcef737053838588223a2336050692f7d2b",
+    "notes": "Mining simulation with virtual upgrades, return incentives and daily streaks.",
+    "description": "Tap a column to dig for ore. Invest your coins in a sharper pickaxe or let drones do the digging."
+  },
+  "bloomwire": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "4be8e51b17c13b53e2e28a19d1fd2d4ac7b0145de6228a1acf51d02305d24a73",
+    "notes": "Untimed spatial puzzle with undo and optional daily challenges.",
+    "description": "Turn root tiles to guide light from a glowing seed to every bud. Try connecting the outer flowers first."
+  },
+  "glowmoth": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "708655d2961bd153b3f7663490b15e605549ef9ca2fcc8198d73897ae6341b5a",
+    "notes": "Fantasy hazards and lost hearts. Lightning effects and daily streaks.",
+    "description": "Steer a moth through the rain to gather lights. Watch for bats and lightning as the storm grows."
+  },
+  "word-garden": {
+    "reviewedOn": "2026-12-23",
+    "age": 7,
+    "fingerprint": "c390a58bc8249d6365d999a685b2034b7552ce0f5de6ec82f96023cffa5c3a7d",
+    "notes": "Word search with hints. Requires reading and letter recognition.",
+    "description": "Trace hidden words across a grid of letters. Use a hint to find a tricky word or try the daily puzzle."
+  },
+  "shape-shift": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "45057c1ee30ad15bed98ddd7e62099c3f3aece064807957734a25f9308d69064",
+    "notes": "Timed color matching. Includes brief flashes, cartoon bomb power-ups and virtual rewards.",
+    "description": "Pick a tile that matches the current shape or color. Each tap changes what to look for next."
+  },
+  "firefly-swing": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "20d0eb50741affba42786d1986d79ee1f18d123dafd377dee0c164138de641f0",
+    "notes": "Single-player timing challenge with cartoon thorn obstacles and falls.",
+    "description": "Hold to catch a flower and release at the top of the swing. Time your next grab to stay above the thorns."
+  },
+  "mahjong-meadow": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "0738a3e6aa225492adbaf9f4df30e3505e76ab30af080ae19326bc29dc314f5a",
+    "notes": "Solitaire tile matching with timed and untimed modes. Virtual rewards and daily streaks.",
+    "description": "Pair tiles with an open side to uncover the layers below. Try Zen mode for a round without a timer."
+  },
+  "bubble-odyssey": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "c2cf33d858ee9da9ce7d50dbe827dacfe7390047a34e0fe066fc9a9fac004bb4",
+    "notes": "Color matching and animal rescue with cartoon effects, virtual boosters and daily rewards.",
+    "description": "Bounce bubbles off the walls to match three of the same color. Free the animals before you run out of shots."
+  }
+}

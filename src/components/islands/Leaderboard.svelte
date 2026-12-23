@@ -1,8 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { RefreshCw } from 'lucide-svelte';
+  import RefreshCw from 'lucide-svelte/icons/refresh-cw';
   import type { LeaderboardEntry } from '../../lib/types';
-  let { gameSlug }: { gameSlug: string } = $props();
+  import { scoreSupport } from '../../lib/score-support';
+  import type { Game } from '../../lib/types';
+  let {
+    gameSlug,
+    scoreSource,
+  }: { gameSlug: string; scoreSource: Game['score_source_type'] } = $props();
+  const support = $derived(scoreSupport({ score_source_type: scoreSource }));
   let scores = $state<LeaderboardEntry[]>([]);
   let loading = $state(false),
     error = $state(''),
@@ -46,7 +52,7 @@
 
 <aside class="panel" aria-label="Leaderboard">
   <div class="panel-head">
-    <h2>The high rollers</h2>
+    <h2>{support.label}</h2>
     <button
       class="small-button"
       onclick={refresh}
@@ -56,6 +62,7 @@
       <RefreshCw size={14} />
     </button>
   </div>
+  <p class="notice">{support.description}</p>
   <p class="notice">
     {direction === 'ASC' ? 'Lowest score wins.' : 'Highest score wins.'} Your personal
     best counts.

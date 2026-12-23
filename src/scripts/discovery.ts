@@ -1,7 +1,8 @@
 import { card } from './game-card';
+import { loadCatalog, revision } from './catalog';
 import {
   nextDiscoveryBatch,
-  readDiscoveryGames,
+  restoreDiscovery,
   shuffled,
   type DiscoveryGame,
 } from '../lib/discovery';
@@ -38,48 +39,29 @@ if (button && grid && status) {
       ?.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
-  // Restore only validated public card data; storage never contains credentials.
-  try {
-    const saved = window.sessionStorage.getItem(storageKey);
-    if (saved) {
-      const state = JSON.parse(saved);
-      const restored = readDiscoveryGames(state.catalog);
-      const slugs = new Set(restored.map((game) => game.slug));
-      if (
-        !Array.isArray(state.current) ||
-        state.current.length !== 12 ||
-        new Set(state.current).size !== 12 ||
-        !state.current.every(
-          (slug: unknown) => typeof slug === 'string' && slugs.has(slug),
-        ) ||
-        !Array.isArray(state.remaining) ||
-        state.remaining.length > 500 ||
-        new Set(state.remaining).size !== state.remaining.length ||
-        !state.remaining.every(
-          (slug: unknown) =>
-            typeof slug === 'string' &&
-            slugs.has(slug) &&
-            !state.current.includes(slug),
-        )
-      ) {
-        throw new Error('Invalid saved selection');
+  async function restore() {
+    try {
+      const saved = window.sessionStorage.getItem(storageKey);
+      if (!saved) return;
+      const games = await loadCatalog();
+      const state = restoreDiscovery(saved, revision, games.map(game => game.slug));
+      if (!state) {
+        window.sessionStorage.removeItem(storageKey);
+        return;
       }
-      catalog = restored;
+      catalog = games;
       current = state.current;
       remaining = state.remaining;
-      showSelection(catalog, current);
-      status.textContent = '12 different games are ready. Pick your next one!';
+      showSelection(games, current);
+      status!.textContent = '12 different games are ready. Pick your next one!';
       if (window.location.hash === '#games')
         requestAnimationFrame(showTopOfSelection);
-    }
-  } catch {
-    // Storage may be unavailable or outdated; the initial 12 stay playable.
-    try {
-      window.sessionStorage.removeItem(storageKey);
     } catch {
-      /* Storage disabled. */
+      // The server-rendered selection is usable even if storage or fetch fails.
     }
   }
+  button.disabled = true;
+  void restore().finally(() => { button.disabled = false; });
 
   button.addEventListener('click', async () => {
     if (button.disabled) return;
@@ -89,12 +71,7 @@ if (button && grid && status) {
     try {
       if (!catalog) {
         // Fetch once on demand; subsequent clicks are entirely local.
-        const response = await fetch('/catalog/discovery.json', {
-          credentials: 'omit',
-          signal: AbortSignal.timeout(10000),
-        });
-        if (!response.ok) throw new Error('Catalog unavailable');
-        const parsed = readDiscoveryGames(await response.json());
+        const parsed = await loadCatalog();
         const initial = shuffled(
           parsed
             .map((game) => game.slug)
@@ -118,7 +95,7 @@ if (button && grid && status) {
         window.sessionStorage.setItem(
           storageKey,
           JSON.stringify({
-            catalog,
+            revision,
             current: next.batch,
             remaining: next.remaining,
           }),

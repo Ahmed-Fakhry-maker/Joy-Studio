@@ -6,10 +6,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:backend": "astro build --config astro.backend.config.mjs",
+    "check:static": "tsx scripts/check-static.ts",
+    "catalog:review": "tsx scripts/catalog-review.ts",
     "preview": "astro preview",
     "check": "astro check && svelte-check --tsconfig ./tsconfig.json",
     "test": "tsx --test tests/*.test.ts",
     "leaderboard:rebuild": "tsx --env-file=.env scripts/rebuild-leaderboard.ts",
+    "scoreboard:report": "tsx --env-file-if-exists=.env scripts/scoreboard-report.ts",
     "format": "prettier --write src scripts tests public *.mjs *.json ARCHITECTURE.md README.md"
   },
   "repository": {
@@ -23,7 +27,7 @@
   "bugs": {
     "url": "https://github.com/Ahmed-Fakhry-maker/Joy-Studio/issues"
   },
-  "homepage": "https://github.com/Ahmed-Fakhry-maker/Joy-Studio#readme",
+  "homepage": "https://joy-studio-88l.pages.dev/",
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.13",
     "@astrojs/svelte": "^7.2.5",

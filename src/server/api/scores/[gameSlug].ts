@@ -1,4 +1,4 @@
-import type { APIRoute } from 'astro';
+import type { APIContext, APIRoute } from 'astro';
 import {
   board,
   json,
@@ -8,9 +8,20 @@ import {
 } from '../../../lib/scores';
 import { isDemo, supabaseAdmin } from '../../../lib/supabase';
 export const prerender = false;
-export const GET: APIRoute = async ({ params, locals }) => {
+type ReadContext = Pick<APIContext, 'params' | 'locals'>;
+type WriteContext = ReadContext & Pick<APIContext, 'request' | 'url'>;
+
+export const GET = (async ({ params, locals }: ReadContext) => {
   try {
     const result = await board(params.gameSlug!, locals);
+    if (result && !result.available)
+      return json(
+        {
+          error: 'This game does not share scores with Joy Studio.',
+          code: 'SCORES_UNSUPPORTED',
+        },
+        409,
+      );
     return result
       ? json({
           entries: result.entries,
@@ -25,8 +36,8 @@ export const GET: APIRoute = async ({ params, locals }) => {
       503,
     );
   }
-};
-export const POST: APIRoute = async ({ params, request, locals, url }) => {
+}) satisfies APIRoute;
+export const POST = (async ({ params, request, locals, url }: WriteContext) => {
   if (request.headers.get('origin') !== url.origin)
     return json({ error: 'Same-origin request required.' }, 403);
   let input;
@@ -58,4 +69,4 @@ export const POST: APIRoute = async ({ params, request, locals, url }) => {
     console.error(error);
     return json({ error: 'Score storage unavailable.' }, 503);
   }
-};
+}) satisfies APIRoute;

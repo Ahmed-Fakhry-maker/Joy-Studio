@@ -1,8 +1,8 @@
-import type { APIRoute } from 'astro';
+import type { APIContext, APIRoute } from 'astro';
 import { env } from '../../../lib/supabase';
 import { json, payload, providerInput, saveScore } from '../../../lib/scores';
 export const prerender = false;
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST = (async ({ request, locals }: Pick<APIContext, 'request' | 'locals'>) => {
   const secret = env('PROVIDER_WEBHOOK_SECRET', locals);
   if (!secret)
     return json({ error: 'Provider integration is not configured.' }, 503);
@@ -35,4 +35,4 @@ export const POST: APIRoute = async ({ request, locals }) => {
     console.error(error);
     return json({ error: 'Score storage unavailable.' }, 503);
   }
-};
+}) satisfies APIRoute;

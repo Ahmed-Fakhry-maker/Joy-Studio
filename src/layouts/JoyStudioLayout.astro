@@ -8,10 +8,11 @@ const {
   description = 'A little play goes a long way. Discover your next browser game at Joy Studio.',
 } = Astro.props;
 import '../styles/global.css';
+import { catalog } from '../lib/catalog';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-catalog-revision={catalog.revision}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -34,12 +35,12 @@ import '../styles/global.css';
     </main>
     <footer>
       <span>Good games. Great energy.</span>
-      <span>Joy Studio / Play in your browser</span>
+      <a href="/families/">Family guide &amp; privacy</a>
     </footer>
     <script>
       const logo = document.querySelector<HTMLElement>('.brand-icon');
 
-      if (logo) {
+      if (logo && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const fullSpeed = 360 / 1000;
         const slowdown = fullSpeed / 900;
         let hovered = false;

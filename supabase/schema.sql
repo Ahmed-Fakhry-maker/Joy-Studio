@@ -10,7 +10,7 @@ create table public.games (
   embed_url text not null,
   thumbnail_url text,
   ranking_direction text not null default 'DESC' check (ranking_direction in ('DESC', 'ASC')),
-  score_source_type text not null default 'client_event' check (score_source_type in ('s2s_webhook', 'client_event', 'provider_widget')),
+  score_source_type text not null default 'provider_widget' check (score_source_type in ('s2s_webhook', 'client_event', 'provider_widget')),
   is_published boolean not null default false,
   provider_metadata jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
@@ -50,9 +50,5 @@ alter table public.score_runs enable row level security;
 create policy published_catalog on public.games for select to anon, authenticated using (is_published);
 -- Score writes/reads use the server service role; raw payloads never go to public clients.
 revoke all on public.score_runs from anon, authenticated;
-grant select on public.games to anon, authenticated;
-
-insert into public.games(id, slug, title, description, embed_url, is_published, provider_metadata)
-values ('00000000-0000-4000-8000-000000000001', 'test-game', 'The GameArter lab',
-  'Explore iframe messages and your next high score.', '/demo-game.html', true,
-  '{"fixture":true,"note":"Replace embed_url with a provider-approved GameArter URL. No provider title was supplied."}');
+-- The static family catalog does not use the database as a public feed.
+revoke all on public.games from anon, authenticated;

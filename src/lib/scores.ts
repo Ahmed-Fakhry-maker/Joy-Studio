@@ -1,9 +1,10 @@
 import { z } from 'zod';
 import type { APIContext } from 'astro';
-import { getGame } from './catalog';
+import { getGame } from './score-catalog';
 import { isDemo, supabaseAdmin } from './supabase';
 import { entries, readBoard, updateBest } from './redis';
 import type { ScoreRun } from './types';
+import { scoreSupport } from './score-support';
 
 export const scoreInput = z
   .object({
@@ -58,8 +59,11 @@ export async function payload(request: Request): Promise<unknown> {
 export async function board(slug: string, locals: APIContext['locals']) {
   const game = await getGame(slug, locals);
   if (!game) return null;
+  if (!scoreSupport(game).available)
+    return { game, entries: [], demo: isDemo(locals), available: false };
   return {
     game,
+    available: true,
     entries: isDemo(locals)
       ? entries(
           demoRuns.filter((run) => run.game_id === game.id),
@@ -78,13 +82,17 @@ export async function saveScore(
 ) {
   const game = await getGame(slug, locals);
   if (!game) return json({ error: 'Game not found.' }, 404);
+  if (!scoreSupport(game).available)
+    return json(
+      {
+        error: 'This game does not share scores with Joy Studio.',
+        code: 'SCORES_UNSUPPORTED',
+      },
+      409,
+    );
   if (providerRunId && game.score_source_type !== 's2s_webhook')
     return json({ error: 'This game does not accept provider webhooks.' }, 403);
-  if (
-    !providerRunId &&
-    !isDemo(locals) &&
-    game.score_source_type !== 'client_event'
-  )
+  if (!providerRunId && game.score_source_type !== 'client_event')
     return json({ error: 'This game requires provider scores.' }, 403);
   let run: ScoreRun = {
     id: crypto.randomUUID(),

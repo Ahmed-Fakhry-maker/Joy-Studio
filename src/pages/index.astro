@@ -1,10 +1,10 @@
 ---
 import JoyStudioLayout from '../layouts/JoyStudioLayout.astro';
 import GameCard from '../components/catalog/GameCard.astro';
-import { getGames } from '../lib/catalog';
+import { catalog } from '../lib/catalog';
 import HeroJoystick from '../components/islands/HeroJoystick.svelte';
 import { DISCOVERY_BATCH_SIZE } from '../lib/discovery';
-const games = await getGames();
+const games = catalog.games;
 const visibleGames = games.slice(0, DISCOVERY_BATCH_SIZE);
 ---
 

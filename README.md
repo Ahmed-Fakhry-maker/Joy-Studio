@@ -1,23 +1,44 @@
 # Joy Studio
 
-Astro + Svelte 5 web arcade foundation, with Supabase score audit storage and Upstash live leaderboards.
+[Existing website](https://joy-studio-88l.pages.dev/) · [Implementation plan](PHASED_PLAN.md) · [Architecture](ARCHITECTURE.md) · [Optional scoreboards](SCOREBOARDS.md)
+
+Joy Studio is a static Astro and Svelte arcade for families. The local preview features 12 games selected from 120 GameArter records. This is a review of the supplied descriptions, controls and age guidance. Live games and advertising still need checking before public release.
+
+## Run locally
+
+Use Node 26.13.1 from `.nvmrc` and npm 12.2.3. The default site requires no storage credentials.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open http://localhost:4321 to explore 120 real games, displayed 12 at a time, imported through the GameArter catalog MCP. Each game uses the provider's returned iframe URL and thumbnail, with a rewritten description and original controls and developer metadata in `src/data/gamearter-games.json`. No storage credentials are needed to browse and play.
+Open [the arcade](http://localhost:4321/) or the [development lab](http://localhost:4321/games/test-game). The lab uses a local iframe and process-local scores when storage settings are absent. Only development serves the lab, example HTML and message debugger.
 
-For Supabase-backed catalogs, run `supabase/seed-gamearter.sql` after creating the schema, then rebuild. The repeatable seed updates provider data while preserving existing editorial text and publication settings. There are no database credentials in this checkout, so the SQL seed must be applied to your configured database separately.
+## Check the static release
 
-The development messaging fixture remains at http://localhost:4321/games/test-game. Imported games manage scores inside their own frames; a Joy Studio score integration is not assumed.
+```sh
+npm run check
+npm test
+npm run build
+npm run check:static
+npm run scoreboard:report
+npm run preview
+```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for storage setup, iframe debugging, deployment, and moderation rebuild instructions. `.env.example` lists configuration. Validate with `npm run check`, `npm test`, and `npm run build`.
-"# Joy-Studio" 
+`dist/` contains only the static site. The output check compares both discovery feeds, game URLs and related links with the family catalog, checks the player waits for an explicit start and rejects developer assets, Workers and score routes. An empty or incomplete release needs review even if the build succeeds.
 
-Discovery shows 12 cards at a time. The “Discover 12 more” button downloads a small, validated static catalog from `/catalog/discovery.json` on its first click, then uses validated session storage to retain that visitor’s selection and unseen games across page refreshes. It exhausts unseen games before reshuffling, and consecutive selections never overlap. Each successful click saves the next 12, refreshes the page, and moves focus and the viewport to the new selection. Closing the tab ends the session. If session storage is blocked, discovery still replaces the cards and moves to their top without a reload. No provider credentials, full metadata, or catalog writes are exposed to visitors. Existing game links remain available.
+## Review a title
 
-The discovery JSON and game routes are generated together at build time. Catalog updates are a controlled import, validation, build, and deployment operation; there is no public refresh or mutation endpoint and no scheduled provider refresh. Failed client loads preserve all current cards. Thumbnail and embed URLs are restricted to HTTPS on `www.gamearter.com`; card text is rendered as text rather than HTML. New imports retain provider age metadata when available, without inventing an age when it is absent.
+1. Inspect the local provider record with `npm run catalog:review -- sheepdog-roundup`. This prints the review fingerprint without changing a decision.
+2. Check the description, controls, age, themes, advertising, external links and actual gameplay. Write a concise description and notes for parents. Document the date, minimum age and reviewed fingerprint in `src/data/family-reviews.json`. Withhold records with no guidance, 18+ content or unresolved suitability questions.
+3. Run the release checks. Confirm a pre-play note, the game URL, a saved favorite and a related card. A provider update that changes reviewed inputs suspends the listing until reviewed again.
+4. To withdraw a title, remove its review or set `is_published` to false, rebuild and replace the entire output. Repeat the withdrawal when restoring any older release. Never delete score history to withdraw a game.
 
-Favorites: tap a heart on any game card to save or remove it. The Favorites section loads saved games from the full catalog, independently of the current discovery group. Favorites persist in local storage on the same browser across refreshes and browser sessions, and synchronize across open tabs. If storage is blocked, a notice explains that changes only last on the current page.
+## Player experience
+
+Each card shows provider age guidance. Play loads the third-party frame on demand. The [family guide](http://localhost:4321/families/) explains supervision, storage and ads. Games manage their own progress. The static site has no score endpoints.
+
+The home page shows up to 12 games. With at least 24 eligible titles, Discover 12 more exhausts unseen choices before reshuffling. Consecutive groups never overlap. A successful selection reloads and focuses the new cards. Blocked session storage uses an in-page update. Favorites persist locally, synchronize across tabs and work on related cards. If storage is unavailable, favorites last on the page only.
+
+The build creates a minimal `/catalog/discovery.json` plus a revision-specific copy used by the browser. Saved selections use slug lists and a revision. The current feed determines which saved games can appear. A failed feed request keeps the original links available.

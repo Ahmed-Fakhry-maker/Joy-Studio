@@ -23,7 +23,9 @@ export function isDemo(locals?: APIContext['locals']): boolean {
       'SUPABASE_SERVICE_ROLE_KEY',
       'UPSTASH_REDIS_REST_URL',
       'UPSTASH_REDIS_REST_TOKEN',
+      'PROVIDER_WEBHOOK_SECRET',
     ].some((key) => env(key, locals))
+    && (env('JOY_SCORE_CATALOG', locals) ?? 'bundled') === 'bundled'
   );
 }
 export function supabaseAdmin(locals?: APIContext['locals']) {

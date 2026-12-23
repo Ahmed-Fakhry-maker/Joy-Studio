@@ -1,0 +1,22 @@
+---
+import JoyStudioLayout from '../layouts/JoyStudioLayout.astro';
+import IframeDebugger from '../components/islands/IframeDebugger.svelte';
+import Leaderboard from '../components/islands/Leaderboard.svelte';
+import { isGamearterUrl } from '../lib/discovery';
+import { fixture } from './fixture';
+
+const custom = import.meta.env.GAMEARTER_EMBED_URL;
+const src = isGamearterUrl(custom) ? custom : fixture.embed_url;
+---
+<JoyStudioLayout title={fixture.title}>
+  <h1>{fixture.title}</h1>
+  <p class="notice">{fixture.description}</p>
+  <div class="play-grid">
+    <div class="game-frame">
+      <iframe id="game-frame" title={fixture.title} src={src}
+        sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad"></iframe>
+    </div>
+    <Leaderboard gameSlug={fixture.slug} scoreSource={fixture.score_source_type} client:load />
+  </div>
+  <IframeDebugger gameSlug={fixture.slug} iframeId="game-frame" client:load />
+</JoyStudioLayout>

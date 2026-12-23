@@ -16,8 +16,9 @@ export function card(game: DiscoveryGame) {
   const link = element('a', 'game-card');
   link.href = `/games/${game.slug}`;
   const art = element('div', 'game-art');
-  const label = element('span', 'card-label', 'READY TO PLAY');
+  const label = element('span', 'card-label', game.age === undefined ? 'AGE UNKNOWN' : `AGES ${game.age}+`);
   const image = element('img');
+  image.referrerPolicy = 'no-referrer';
   image.src = game.thumbnail_url;
   image.alt = '';
   image.width = 580;

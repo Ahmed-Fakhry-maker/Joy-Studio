@@ -1,10 +1,16 @@
 export const DISCOVERY_BATCH_SIZE = 12;
+export const MAX_GAMES = 500;
+
+export function isGameSlug(value: unknown): value is string {
+  return typeof value === 'string' && value.length <= 80 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+}
 
 export interface DiscoveryGame {
   slug: string;
   title: string;
   description: string;
   thumbnail_url: string;
+  age?: number;
 }
 
 export function isGamearterUrl(value: unknown): value is string {
@@ -26,23 +32,22 @@ export function isGamearterUrl(value: unknown): value is string {
 
 // Keep the public discovery payload small and reject unexpected imported content.
 export function readDiscoveryGames(value: unknown): DiscoveryGame[] {
-  if (!Array.isArray(value) || value.length > 500)
+  if (!Array.isArray(value) || value.length > MAX_GAMES)
     throw new Error('Invalid catalog');
   const slugs = new Set<string>();
   return value.map((game) => {
     if (
       !game ||
       typeof game !== 'object' ||
-      typeof game.slug !== 'string' ||
-      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(game.slug) ||
-      game.slug.length > 150 ||
+      !isGameSlug(game.slug) ||
       slugs.has(game.slug) ||
       typeof game.title !== 'string' ||
       !game.title.trim() ||
       game.title.length > 200 ||
       typeof game.description !== 'string' ||
       game.description.length > 1000 ||
-      !isGamearterUrl(game.thumbnail_url)
+      !isGamearterUrl(game.thumbnail_url) ||
+      (game.age !== undefined && (!Number.isInteger(game.age) || game.age < 0 || game.age >= 18))
     )
       throw new Error('Invalid catalog game');
     slugs.add(game.slug);
@@ -51,6 +56,7 @@ export function readDiscoveryGames(value: unknown): DiscoveryGame[] {
       title: game.title,
       description: game.description,
       thumbnail_url: game.thumbnail_url,
+      ...(game.age !== undefined ? { age: game.age } : {}),
     };
   });
 }
@@ -62,6 +68,28 @@ export function shuffled<T>(items: readonly T[], random = Math.random): T[] {
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
+}
+
+// Only restore slug lists from the same approved snapshot. Browser storage
+// must never supply game text, thumbnail URLs or the list of eligible titles.
+export function restoreDiscovery(
+  raw: string | null,
+  revision: string,
+  eligible: readonly string[],
+): { current: string[]; remaining: string[] } | null {
+  if (!raw || !revision || eligible.length < DISCOVERY_BATCH_SIZE * 2) return null;
+  try {
+    const saved = JSON.parse(raw);
+    if (saved?.revision !== revision || !Array.isArray(saved.current) ||
+        saved.current.length !== DISCOVERY_BATCH_SIZE ||
+        !Array.isArray(saved.remaining) || saved.remaining.length > MAX_GAMES) return null;
+    const slugs = [...saved.current, ...saved.remaining];
+    const approved = new Set(eligible);
+    if (new Set(slugs).size !== slugs.length || slugs.some(slug => !approved.has(slug))) return null;
+    return { current: saved.current, remaining: saved.remaining };
+  } catch {
+    return null;
+  }
 }
 
 // Exhaust unseen games first; on wraparound never repeat the visible batch.
