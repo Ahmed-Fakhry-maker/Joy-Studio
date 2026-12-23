@@ -1,6 +1,6 @@
 # Joy Studio architecture
 
-The default Astro 5 build is static. Svelte 5 hydrates the home joystick. Browser scripts handle favorites, discovery and player controls. The development server injects a separate lab with the leaderboard and iframe debugger. The optional backend target adds API routes in its own output directory.
+The default Astro 7 build is static. Tailwind 4 runs through Vite and scans only source components and scripts. Svelte 5 hydrates the home joystick. Browser scripts handle favorites, discovery and player controls. The development server injects a separate lab with the leaderboard and iframe debugger. The optional backend target adds API routes in its own output directory.
 
 ## Release boundaries
 
@@ -22,6 +22,8 @@ flowchart TD
 The full provider record and review fingerprints remain build inputs. Each discovery record exposes a slug, title, editorial description, image URL and provider age. The content revision names the browser feed. Session data never supplies game records. Old favorites are matched against the current catalog. HTTP failures leave existing navigation intact.
 
 ### Publication and rollback
+
+The dated [Phase 2 release record](PHASE2_REVIEW.md) covers capacity, external requests, outages and rollback. Keep `src/data/withdrawn-games.json` separate from provider imports. A listed slug is withheld even if a past editorial review matches. The optional score catalog uses the same static eligibility check before any database result can be displayed.
 
 - The editor checks the source and maintains review records. The product owner chose a family audience on 23 December 2026. The initial 12 selections are based on provider metadata. They require live checks of games, ads and outgoing links before publishing.
 - The publisher verifies embed permission, audience terms, consent behavior and seller records for the hostname. Record the program, approval date, tested hostname and reviewer without secrets. Contact [GameArter](mailto:contact@gamearter.com) as needed. See the [partner information](https://www.gamearter.com/partners), [terms](https://www.gamearter.com/terms-of-use) and [privacy policy](https://www.gamearter.com/privacy-policy). No direct contact or account approval is assumed.
@@ -78,4 +80,6 @@ Demo state resets on restart and holds up to 1,000 runs for one local player. A 
 
 Use the [release commands](README.md#check-the-static-release). Only `dist/` is the static target. Disabled API paths must return 404. Verify routing and host billing before publication. `npm run build:backend` uses `astro.backend.config.mjs` to create an isolated Cloudflare adapter build in `dist-backend/` for testing. It must never replace the static release.
 
-The 20 December 2026 audit reported 15 affected package entries, including one critical and eight high. Recheck the lockfile and upgrade compatible framework and build dependencies before publishing. Static output alone cannot settle build-time exposure.
+The [Phase 1 review](PHASE1_REVIEW.md) records the current lockfile audit, open issues and release checks. Provider images use ordinary browser image elements. Both builds use image passthrough. Keep external media outside build-time conversion and SVG optimization.
+
+The static preview and generated Pages `_headers` file read the global rules in `vercel.json`. The browser policy is report-only. Review any changed inline scripts before updating their hashes. Keep the optional Worker on a separate test target. Its middleware uses `astro:env/server` to read runtime bindings and never falls back to build-time secrets for missing Worker keys.

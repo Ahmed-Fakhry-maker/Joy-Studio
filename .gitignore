@@ -3,6 +3,7 @@ dist/
 dist-backend/
 .astro/
 .wrangler/
+.release/
 .env
 .env.*
 !.env.example

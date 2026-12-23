@@ -26,14 +26,17 @@ export function reviewFingerprint(game: Game): string {
   ]);
 }
 
-export function publishCatalog(rows: readonly Game[], reviews: Reviews) {
+export function publishCatalog(rows: readonly Game[], reviews: Reviews, withdrawals: readonly string[] = []) {
+  if (!Array.isArray(withdrawals) || !withdrawals.every(isGameSlug) ||
+      new Set(withdrawals).size !== withdrawals.length) throw new Error('Invalid withdrawal list');
+  const withheld = new Set(withdrawals);
   const games: Game[] = [];
   const ids = new Set<string>();
   const slugs = new Set<string>();
   for (const [i, game] of rows.entries()) {
     if (!game || typeof game.is_published !== 'boolean')
       throw new Error(`Invalid publication flag at catalog row ${i + 1}`);
-    if (!game.is_published || game.slug === 'test-game' ||
+    if (!game.is_published || withheld.has(game.slug) || game.slug === 'test-game' ||
         game.id === '00000000-0000-4000-8000-000000000001' ||
         game.provider_metadata?.fixture === true) continue;
     const label = isGameSlug(game.slug) ? game.slug : `row ${i + 1}`;

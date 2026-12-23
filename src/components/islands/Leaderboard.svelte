@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import RefreshCw from 'lucide-svelte/icons/refresh-cw';
+  import RefreshCw from '@lucide/svelte/icons/refresh-cw';
   import type { LeaderboardEntry } from '../../lib/types';
   import { scoreSupport } from '../../lib/score-support';
   import type { Game } from '../../lib/types';

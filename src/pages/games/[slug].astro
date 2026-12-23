@@ -30,7 +30,9 @@ const instructions = !rawControls || /^(none|n\/a)$/i.test(rawControls) ? 'Follo
         <button type="button" class="small-button" id="player-controls" aria-expanded="false" aria-controls="player-instructions" hidden>How to play</button>
       </div>
       <section class="player-intro panel" id="player-intro" aria-labelledby="start-title">
-        {game.thumbnail_url && <img src={game.thumbnail_url} alt="" width="460" height="344" referrerpolicy="no-referrer" />}
+        <div class="player-cover">
+          {game.thumbnail_url && <img src={game.thumbnail_url} alt="" width="460" height="344" referrerpolicy="no-referrer" />}
+        </div>
         <div>
           <h2 class="eyebrow" id="start-title">GameArter guidance · Ages {review.age}+</h2>
           <p>{game.description}</p>
@@ -76,6 +78,7 @@ const instructions = !rawControls || /^(none|n\/a)$/i.test(rawControls) ? 'Follo
 </JoyStudioLayout>
 
 <script>
+  import '../../scripts/artwork';
   import '../../scripts/player';
   import '../../scripts/favorites';
 </script>

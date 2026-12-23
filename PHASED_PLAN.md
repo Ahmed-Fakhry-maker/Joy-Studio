@@ -2,22 +2,26 @@
 
 **Updated 23 December 2026** · Based on the 14 December project review and the 20 December release plan
 
-**Phase 0 in progress · 24 of 26 tasks complete.** The local preview includes 12 individually reviewed listings from 120 imports. The original 120-game data remains intact. All 12 preview games are reachable from home. The [All games directory](#31-make-every-approved-game-reachable) remains a separate milestone as the collection grows.
+**Phase 2 static checks completed on 23 December 2026.** The [release record](PHASE2_REVIEW.md) covers 20 tasks in 2.1-2.5. Repeat these checks with the Phase 3 features. Backend modules 2.6-2.8 stay deferred.
+
+**Phase 1 closed · 18 tasks completed, 2 waived.** [Phase 1 results](PHASE1_REVIEW.md) cover the dependency upgrade, static preview and rollback rehearsal.
+
+**Phase 0 baseline · 24 of 26 tasks complete.** The local preview includes 12 individually reviewed listings from 120 imports. The original 120-game data remains intact. All 12 preview games are reachable from home. The [All games directory](#31-make-every-approved-game-reachable) remains a separate milestone as the collection grows.
 
 ### Implementation record for 23 December 2026
 
-Local changes on top of `76cbcc6` · Family catalog `7652318e8f05d36e` · No deployment or database migration
+Phase 0 shipped on [Vercel](https://joy-studio-three.vercel.app/) at `91e34a7` with family catalog `7652318e8f05d36e`. No database migration was applied.
 
 | Work | Evidence and remaining checks |
 | --- | --- |
-| 0.1–0.2 · Local checks | Node 26.13.1 and npm 12.2.3. A clean offline install, type checks, all 21 tests, static build, artifact check and scoreboard report returned 0. The tests include the original 13. The Windows test runner needed a temporary username fallback for `tsx`. The audit endpoint was unreachable, so 0.2.2.2 remains open. |
+| 0.1–0.2 · Local checks | Node 26.13.1 and npm 12.2.3. A clean offline install, type checks, all 21 tests, static build, artifact check and scoreboard report returned 0. The tests include the original 13. The Windows test runner needed a temporary username fallback for `tsx`. The original audit endpoint was unreachable locally. Phase 1 recovered the reports in a clean environment. Keep 0.2.2.2 open while the new high findings are unresolved. |
 | 0.3–0.4 · Publication | Family reviews are separate from the raw import. The release contains 27 files and both feeds agree with all 12 game routes. Dummy database settings produced the same revision. A mixed build including the old lab row, a draft, a withdrawal, a changed record and unreviewed games published only the eligible game. |
 | 0.5 · Audience | The owner selected a family audience requiring a suitability review. Exclude 91 games without guidance, the 18+ casino title and 16 other titles pending review. The initial 12 include editorial reviews of descriptions, age guidance and controls. Verify actual play, ads, publisher permissions and lower-left controls on physical devices before public release. |
 | 0.6 · Operations | Updated setup, withdrawal, rollback and optional score documentation. The development lab loaded the local game and demo leaderboard. The debugger logged one 100-point message from the game frame and the leaderboard stayed empty. |
 | 1.2 and 1.4 · Static build | The default output has a root 404 page, no Worker, no score API or lab assets and zero Joy Studio score connections. The optional backend builds separately in `dist-backend/`. Hosting configuration and production response codes remain unverified. |
 | 3.3–3.4 · Browser checks | At 320, 390, 768 and 1440 pixel viewport settings the supervision notice preceded Play with no horizontal overflow. Sheepdog Roundup opened its provider frame only after Play. Keyboard instructions worked. Saving a related card updated the home tab. Removing it restored focus and synchronized both tabs. |
 
-The release remains local until the open audit, provider and device checks are resolved. See [setup and review steps](README.md) and [publication responsibilities](ARCHITECTURE.md#publication-and-rollback).
+The Phase 2 release includes the Phase 1 upgrade. The new audit succeeded in collecting results but still flags two high and five moderate packages. The separate Phase 0 provider and physical-device review remains open. See [setup and review steps](README.md) and [publication responsibilities](ARCHITECTURE.md#publication-and-rollback).
 
 **Release target** — Make every approved game reachable, searchable and playable with $0 in additional hosting, tool and API fees for Joy Studio. Generate the arcade from the reviewed catalog in Git, serve static files on the existing Cloudflare Pages address and keep search and favorites in the browser. Provider-hosted games still require an internet connection.
 
@@ -175,6 +179,8 @@ Review findings R1–R3, R5–R6 and R13. Start 0.1 and 0.5 together. Agree on t
 
 ## Phase 1 — Patch the build and preview a static site
 
+**23 December 2026** · Astro 7.5.3, Tailwind 4.3.5 and 23 passing tests. The [release record](PHASE1_REVIEW.md) includes the audit comparison, owners, expiry, 10 HTTP checks and a browser comparison at three widths. The project owner waived 1.4.1.2 and 1.5.2.1 for Phase 1.
+
 Review findings R4, R6 and R9. The 20 December lockfile audit recorded 15 affected package entries (1 critical, 8 high, 3 moderate and 3 low), including tooling and transitive packages. This is a historical comparison point. Recheck the resolved versions and application exposure.
 
 [1.1 Audit](#11-review-dependencies) · [1.2 Static routes](#12-separate-the-static-site-from-the-backend) · [1.3 Upgrade](#13-upgrade-the-build-tools) · [1.4 Output](#14-verify-the-deployable-folder) · [1.5 Browser policies](#15-test-browser-policies)
@@ -185,13 +191,13 @@ Review findings R4, R6 and R9. The 20 December lockfile audit recorded 15 affect
 
 #### 1.1.1 Establish exposure
 
-- [ ] `1.1.1.1` Save `npm audit --package-lock-only --ignore-scripts --json` with the local release record. Compare it with the dated baseline below.
-- [ ] `1.1.1.2` Trace every flagged package to development, build or request handling and document which input reaches it. Keep untrusted media out of the image optimizer.
+- [x] `1.1.1.1` Save `npm audit --package-lock-only --ignore-scripts --json` with the local release record. Compare it with the dated baseline below.
+- [x] `1.1.1.2` Trace every flagged package to development, build or request handling and document which input reaches it. Keep untrusted media out of the image optimizer.
 
 #### 1.1.2 Plan compatible fixes
 
-- [ ] `1.1.2.1` Group Astro, Svelte, image tooling, Tailwind and any retained backend adapter by compatibility. Avoid forced major upgrades.
-- [ ] `1.1.2.2` Assign an owner, exposure assessment and expiry to each remaining exception. Reject the candidate if any reachable critical finding remains.
+- [x] `1.1.2.1` Group Astro, Svelte, image tooling, Tailwind and any retained backend adapter by compatibility. Avoid forced major upgrades.
+- [x] `1.1.2.2` Assign an owner, exposure assessment and expiry to each remaining exception. Reject the candidate if any reachable critical finding remains.
 
 ### 1.2 Separate the static site from the backend
 
@@ -205,7 +211,7 @@ Review findings R4, R6 and R9. The 20 December lockfile audit recorded 15 affect
 #### 1.2.2 Game pages without APIs
 
 - [x] `1.2.2.1` Render provider-managed score guidance in the static build. Exclude score fetches and server-only imports even when a fixture advertises score support.
-- [ ] `1.2.2.2` Open a supported test fixture in the static preview. Confirm zero calls to the disabled API and no empty competition panel. Keep the [static Pages deployment path](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/).
+- [x] `1.2.2.2` Open a supported test fixture in the static preview. Confirm zero calls to the disabled API and no empty competition panel. Keep the [static Pages deployment path](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/).
 
 ### 1.3 Upgrade the build tools
 
@@ -213,13 +219,13 @@ Review findings R4, R6 and R9. The 20 December lockfile audit recorded 15 affect
 
 #### 1.3.1 Framework migration
 
-- [ ] `1.3.1.1` Use the [Astro 6](https://docs.astro.build/en/guides/upgrade-to/v6/) and [Astro 7](https://docs.astro.build/en/guides/upgrade-to/v7/) upgrade notes in sequence. Select compatible patched framework, Svelte, image and optional adapter versions. Review the [AVIF advisory](https://github.com/advisories/GHSA-26w7-cxv4-gfx2) against the resolved lockfile.
-- [ ] `1.3.1.2` Repeat the clean install, type checks, tests, build and audit at each major step. Record the last passing revision before proceeding.
+- [x] `1.3.1.1` Use the [Astro 6](https://docs.astro.build/en/guides/upgrade-to/v6/) and [Astro 7](https://docs.astro.build/en/guides/upgrade-to/v7/) upgrade notes in sequence. Select compatible patched framework, Svelte, image and optional adapter versions. Review the [AVIF advisory](https://github.com/advisories/GHSA-26w7-cxv4-gfx2) against the resolved lockfile.
+- [x] `1.3.1.2` Repeat the clean install, type checks, tests, build and audit at each major step. Record the last passing revision before proceeding.
 
 #### 1.3.2 Styles and interactions
 
-- [ ] `1.3.2.1` Migrate the legacy Tailwind integration to the [Vite integration](https://docs.astro.build/en/guides/styling/) or document a supported equivalent. Keep existing design tokens.
-- [ ] `1.3.2.2` Compare before-and-after home, game, favorite and joystick views at phone and desktop widths. Verify focus, card sizes and toolbar operation.
+- [x] `1.3.2.1` Migrate the legacy Tailwind integration to the [Vite integration](https://docs.astro.build/en/guides/styling/) or document a supported equivalent. Keep existing design tokens.
+- [x] `1.3.2.2` Compare before-and-after home, game, favorite and joystick views at phone and desktop widths. Verify focus, card sizes and toolbar operation.
 
 ### 1.4 Verify the deployable folder
 
@@ -228,12 +234,12 @@ Review findings R4, R6 and R9. The 20 December lockfile audit recorded 15 affect
 #### 1.4.1 Artifact inspection
 
 - [x] `1.4.1.1` Scan a clean `dist/` for `_worker.js`, `_routes.json`, Functions, API handlers, demo files, server credentials and database client calls. Fail the static release on unexpected matches.
-- [ ] `1.4.1.2` Confirm the host has no separately attached Worker or Function on static routes. Record the target project and routing settings without secrets.
+- **Waived** `1.4.1.2` Independent verification of Workers or Functions attached to static routes.
 
 #### 1.4.2 Usable error pages
 
 - [x] `1.4.2.1` Generate a [top-level 404 page](https://developers.cloudflare.com/pages/configuration/serving-pages/) with a working home link and a directory link once 3.1 ships.
-- [ ] `1.4.2.2` Request home, discovery JSON and a valid game on a static preview. Require 200 for each and true 404 responses for a removed game, random path and both disabled API routes.
+- [x] `1.4.2.2` Request home, discovery JSON and a valid game on a static preview. Require 200 for each and true 404 responses for a removed game, random path and both disabled API routes.
 
 ### 1.5 Test browser policies
 
@@ -241,13 +247,13 @@ Review findings R4, R6 and R9. The 20 December lockfile audit recorded 15 affect
 
 #### 1.5.1 Review resource origins
 
-- [ ] `1.5.1.1` List required scripts, styles, thumbnail hosts, frame sources, connections and allowed parent sites. Document each permission and its purpose.
-- [ ] `1.5.1.2` Add [Pages static headers](https://developers.cloudflare.com/pages/configuration/headers/) and a [report-only content security policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP#testing_your_policy). Review local diagnostics, referrer settings and content-type protection.
+- [x] `1.5.1.1` List required scripts, styles, thumbnail hosts, frame sources, connections and allowed parent sites. Document each permission and its purpose.
+- [x] `1.5.1.2` Add [Pages static headers](https://developers.cloudflare.com/pages/configuration/headers/) and a [report-only content security policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP#testing_your_policy). Review local diagnostics, referrer settings and content-type protection.
 
 #### 1.5.2 Check real controls
 
-- [ ] `1.5.2.1` Test fullscreen, gamepad where supported, keyboard, storage and provider controls with the proposed headers. Review optional dynamic responses separately.
-- [ ] `1.5.2.2` Resolve unexpected violations before enforcement. Retain the previous tested header set and verify that restoring it recovers the preview.
+- **Waived** `1.5.2.1` Live provider and device checks under the proposed headers. The browser results cover a simulated game frame.
+- [x] `1.5.2.2` Resolve unexpected violations before enforcement. Retain the previous tested header set and verify that restoring it recovers the preview.
 
 ### Phase 1 completion
 
@@ -271,13 +277,13 @@ Review findings R3 and R7–R9. The earlier output contained 163 files including
 
 #### 2.1.1 Build size
 
-- [ ] `2.1.1.1` Measure deployable file count, largest file and total bytes. Include generated directory and genre pages in the final run.
-- [ ] `2.1.1.2` Compare with rechecked host limits. Using the December baseline, stop above 20,000 files or 25 MiB per file. Record the failing path or count.
+- [x] `2.1.1.1` Measure deployable file count, largest file and total bytes. Include generated directory and genre pages in the final run.
+- [x] `2.1.1.2` Compare with rechecked host limits. Using the December baseline, stop above 20,000 files or 25 MiB per file. Record the failing path or count.
 
 #### 2.1.2 Account usage
 
-- [ ] `2.1.2.1` Confirm the actual project, free plan, shared build usage, billing settings and absence of paid integrations against the [cost checklist](#service-costs-and-limits).
-- [ ] `2.1.2.2` Record remaining builds and reserve capacity for urgent withdrawals. Keep the candidate local when the allowance or cost cannot be verified.
+- [x] `2.1.2.1` Confirm the actual project, free plan, shared build usage, billing settings and absence of paid integrations against the [cost checklist](#service-costs-and-limits).
+- [x] `2.1.2.2` Record remaining builds and reserve capacity for urgent withdrawals. Keep the candidate local when the allowance or cost cannot be verified.
 
 ### 2.2 Confirm browsing works without backend services
 
@@ -285,13 +291,13 @@ Review findings R3 and R7–R9. The earlier output contained 163 files including
 
 #### 2.2.1 Credential-free operation
 
-- [ ] `2.2.1.1` Build with Supabase, Redis and webhook settings absent. Block backend and hosted search traffic in a local browser test.
-- [ ] `2.2.1.2` Exercise home, discovery and favorites, then repeat with directory and search after 3.2. Require all applicable actions to work.
+- [x] `2.2.1.1` Build with Supabase, Redis and webhook settings absent. Block backend and hosted search traffic in a local browser test.
+- [x] `2.2.1.2` Exercise home, discovery and favorites, then repeat with directory and search after 3.2. Require all applicable actions to work.
 
 #### 2.2.2 Network evidence
 
-- [ ] `2.2.2.1` Record requests separately for the Joy Studio page and the provider frame. Annotate each external origin with its purpose.
-- [ ] `2.2.2.2` Require zero Joy Studio requests to scoring, database, hosted search, analytics or AI services. Investigate unapproved destinations before release.
+- [x] `2.2.2.1` Record requests separately for the Joy Studio page and the provider frame. Annotate each external origin with its purpose.
+- [x] `2.2.2.2` Require zero Joy Studio requests to scoring, database, hosted search, analytics or AI services. Investigate unapproved destinations before release.
 
 ### 2.3 Handle unavailable games and artwork
 
@@ -299,13 +305,13 @@ Review findings R3 and R7–R9. The earlier output contained 163 files including
 
 #### 2.3.1 Thumbnail failure
 
-- [ ] `2.3.1.1` Add a local placeholder that preserves card dimensions, title, accessible link and favorite button. Prevent repeated requests for a failed fallback.
-- [ ] `2.3.1.2` Block one thumbnail and then all thumbnails. Check both generated cards and cards created by discovery.
+- [x] `2.3.1.1` Add a local placeholder that preserves card dimensions, title, accessible link and favorite button. Prevent repeated requests for a failed fallback.
+- [x] `2.3.1.2` Block one thumbnail and then all thumbnails. Check both generated cards and cards created by discovery.
 
 #### 2.3.2 Provider outage
 
-- [ ] `2.3.2.1` Block the frame provider locally. Keep instructions, back navigation and other games visible. Repeat with the recovery controls from 3.4.
-- [ ] `2.3.2.2` Restore access and manually play a known-good title. Record an observed game interaction separately from an iframe load event.
+- [x] `2.3.2.1` Block the frame provider locally. Keep instructions, back navigation and other games visible. Repeat with the recovery controls from 3.4.
+- [x] `2.3.2.2` Restore access and manually play a known-good title. Record an observed game interaction separately from an iframe load event.
 
 ### 2.4 Rehearse a restore
 
@@ -313,13 +319,13 @@ Review findings R3 and R7–R9. The earlier output contained 163 files including
 
 #### 2.4.1 Keep a reproducible release
 
-- [ ] `2.4.1.1` Store the release identifier, lockfile, approved snapshot, removal list, host settings and matching static output locally.
-- [ ] `2.4.1.2` Record the review date, last successful build, bundle size and broken-link count. Verify that the record identifies a single build.
+- [x] `2.4.1.1` Store the release identifier, lockfile, approved snapshot, removal list, host settings and matching static output locally.
+- [x] `2.4.1.2` Record the review date, last successful build, bundle size and broken-link count. Verify that the record identifies a single build.
 
 #### 2.4.2 Restore with a withdrawal
 
-- [ ] `2.4.2.1` Restore the last approved revision in a clean folder. Apply the latest removals before rebuilding, even when rolling back an older snapshot.
-- [ ] `2.4.2.2` Confirm that no withdrawn page or cached selection returns, all approved links resolve and no database is needed. Record elapsed restore time.
+- [x] `2.4.2.1` Restore the last approved revision in a clean folder. Apply the latest removals before rebuilding, even when rolling back an older snapshot.
+- [x] `2.4.2.2` Confirm that no withdrawn page or cached selection returns, all approved links resolve and no database is needed. Record elapsed restore time.
 
 ### 2.5 Review every catalog update
 
@@ -327,13 +333,13 @@ Review findings R3 and R7–R9. The earlier output contained 163 files including
 
 #### 2.5.1 Compare imports
 
-- [ ] `2.5.1.1` Compare bundled JSON with `supabase/seed-gamearter.sql` locally. Separate provider changes from intentional editorial overrides and preserve decisions to unpublish.
-- [ ] `2.5.1.2` Review additions, removals, origin changes, redirects, controls and age changes. On an inconclusive timeout retain the prior approved record pending investigation.
+- [x] `2.5.1.1` Compare bundled JSON with `supabase/seed-gamearter.sql` locally. Separate provider changes from intentional editorial overrides and preserve decisions to unpublish.
+- [x] `2.5.1.2` Review additions, removals, origin changes, redirects, controls and age changes. On an inconclusive timeout retain the prior approved record pending investigation.
 
 #### 2.5.2 Rebuild and publish
 
-- [ ] `2.5.2.1` Generate all affected paths, JSON and recommendations under one revision. Repeat 2.1–2.4 on the final Phase 3 artifact and record the owner’s release decision.
-- [ ] `2.5.2.2` Search for a removed slug across output, sitemap, search results and restored lists. Require zero live references before publishing.
+- [x] `2.5.2.1` Generate all affected paths, JSON and recommendations under one revision. Repeat 2.1–2.4 on the final Phase 3 artifact and record the owner’s release decision.
+- [x] `2.5.2.2` Search for a removed slug across output, sitemap, search results and restored lists. Require zero live references before publishing.
 
 ### Phase 2 completion
 

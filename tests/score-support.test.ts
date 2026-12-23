@@ -4,6 +4,7 @@ import { gamearterGames } from '../src/lib/catalog';
 import { board, saveScore } from '../src/lib/scores';
 import { GET, POST } from '../src/server/api/scores/[gameSlug]';
 import { POST as webhook } from '../src/server/api/webhooks/provider-score';
+import { env } from '../src/lib/supabase';
 
 test('provider games cannot read storage or submit fabricated scores', async () => {
   const game = gamearterGames.find(
@@ -52,6 +53,18 @@ test('unknown games return 404 and a signed-out POST checks identity first', asy
 
 test('unconfigured webhook refuses submissions', async () => {
   const request = new Request('http://localhost/api/webhooks/provider-score', { method: 'POST' });
-  const response = await webhook({ request, locals: {} });
+  const response = await webhook({ request, locals: { readBinding: () => undefined } });
   assert.equal(response.status, 503);
+});
+
+test('Worker bindings are authoritative without accessing the removed runtime getter', async () => {
+  const locals = {
+    get runtime(): never { throw new Error('Legacy runtime accessed'); },
+    readBinding: (name: string) => name === 'PROVIDER_WEBHOOK_SECRET' ? 'local-fixture' : undefined,
+  };
+  assert.equal(env('PATH', locals), undefined);
+  const request = new Request('http://localhost/api/webhooks/provider-score', { method: 'POST' });
+  const response = await webhook({ request, locals });
+  assert.equal(response.status, 401);
+  assert.equal(response.headers.get('Cache-Control'), 'no-store');
 });

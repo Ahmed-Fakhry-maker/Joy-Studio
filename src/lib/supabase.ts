@@ -6,8 +6,9 @@ export function env(
   name: string,
   locals?: APIContext['locals'],
 ): string | undefined {
+  // A Worker must use its own runtime bindings, even if a key is missing.
+  if (locals?.readBinding) return locals.readBinding(name);
   return (
-    locals?.runtime?.env[name] ||
     (import.meta.env as Record<string, string | undefined> | undefined)?.[
       name
     ] ||

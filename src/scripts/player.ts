@@ -15,7 +15,10 @@ if (frame && player && fullscreen && reload && controls && instructions && statu
   start.addEventListener('click', () => {
     if (!frame.dataset.src) return;
     for (const button of [fullscreen, reload, controls]) button.hidden = false;
-    instructions.hidden = true;
+    // Cross-origin frames can fire load even when the game is unavailable.
+    // Keep the instructions and recovery controls independent of that event.
+    instructions.hidden = false;
+    controls.setAttribute('aria-expanded', 'true');
     intro.hidden = true;
     player.hidden = false;
     status.textContent = 'Opening the game on GameArter…';

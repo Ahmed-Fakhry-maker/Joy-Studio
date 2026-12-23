@@ -9,6 +9,7 @@ import { isGameSlug, restoreDiscovery } from '../src/lib/discovery';
 import { readFavorites } from '../src/lib/favorites';
 import reviews from '../src/data/family-reviews.json';
 import raw from '../src/data/gamearter-games.json';
+import withdrawn from '../src/data/withdrawn-games.json';
 
 const first = catalog.games[0];
 function sample(n: number): Game {
@@ -48,11 +49,25 @@ test('an age label alone never approves a game and a changed record loses its re
   const changed = { ...game, provider_metadata: { ...game.provider_metadata, description: 'Changed' } };
   assert.equal(publishCatalog([changed], approved).games.length, 0);
   assert.notEqual(publishCatalog([changed], approved).revision, publishCatalog([game], approved).revision);
-  assert.equal(catalog.games.length, Object.keys(reviews).length);
+  const withheld = new Set<string>(withdrawn);
+  const eligible = raw.filter(g => g.is_published && Object.hasOwn(reviews, g.slug) && !withheld.has(g.slug));
+  assert.deepEqual(catalog.games.map(g => g.slug), eligible.map(g => g.slug));
   assert.ok(catalog.games.every(game => game.score_source_type === 'provider_widget'));
   assert.ok(catalog.discovery.every(game => Number.isInteger(game.age) && !('provider_metadata' in game)));
   assert.ok(!catalog.games.some(game => game.slug === 'royal-3-card-casino-3d'));
-  assert.equal(publishCatalog(raw as Game[], reviews).revision, catalog.revision);
+  assert.equal(publishCatalog(raw as Game[], reviews, withdrawn).revision, catalog.revision);
+});
+
+test('withdrawals override a still-approved import and invalidate its saved revision', () => {
+  const games = [sample(1), sample(2)];
+  const reviews = approve(games);
+  const before = publishCatalog(games, reviews);
+  const after = publishCatalog(games, reviews, [games[0].slug]);
+  assert.deepEqual(after.discovery.map(g => g.slug), [games[1].slug]);
+  assert.notEqual(after.revision, before.revision);
+  for (const list of [['../oops'], ['a', 'a']]) {
+    assert.throws(() => publishCatalog(games, reviews, list), /withdrawal/);
+  }
 });
 
 test('rejects duplicate keys, missing text and unsafe URLs with a record-specific error', () => {
@@ -71,6 +86,14 @@ test('rejects duplicate keys, missing text and unsafe URLs with a record-specifi
   assert.deepEqual(readFavorites(JSON.stringify(['x'.repeat(81)])), []);
 });
 
+test('provider media cannot enter the build as SVG or AVIF even after a listing review', () => {
+  const game = sample(1);
+  for (const suffix of ['picture.svg', 'picture.avif', 'picture.avif?cover.jpg', 'picture.svg#cover.png']) {
+    const row = { ...game, thumbnail_url: game.embed_url + 'thumbnails/' + suffix };
+    assert.throws(() => publishCatalog([row], approve([row])), /invalid thumbnail URL/);
+  }
+});
+
 test('supports 500 approved games and fails before publishing a 501st', () => {
   const games = Array.from({ length: 501 }, (_, i) => sample(i));
   const approved = approve(games);
@@ -79,11 +102,12 @@ test('supports 500 approved games and fails before publishing a 501st', () => {
 });
 
 test('bundled lookups ignore database settings and explicit database mode rejects partial keys', async () => {
-  const env = { PUBLIC_SUPABASE_URL: 'https://unused.invalid' };
-  const result = await getGame(first.slug, { runtime: { env } });
+  const env: Record<string, string> = { PUBLIC_SUPABASE_URL: 'https://unused.invalid' };
+  const locals = { readBinding: (name: string) => env[name] };
+  const result = await getGame(first.slug, locals);
   assert.equal(result?.id, first.id);
-  await assert.rejects(getGame(first.slug, { runtime: { env: { ...env, JOY_SCORE_CATALOG: 'database' } } }),
-    /credentials are missing/);
+  env.JOY_SCORE_CATALOG = 'database';
+  await assert.rejects(getGame(first.slug, locals), /credentials are missing/);
 });
 
 test('stored discovery cannot revive removed games or supply its own catalog', () => {
