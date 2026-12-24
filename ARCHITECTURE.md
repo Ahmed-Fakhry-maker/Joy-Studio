@@ -17,7 +17,7 @@ flowchart TD
   Feed --> Saved["Restore eligible saved games"]
 ```
 
-`src/lib/publication.ts` rejects duplicate IDs or slugs, missing fields and unexpected provider URLs. The source contains 120 provider records imported through the GameArter catalog. A record must be published, outside the lab, carry numeric age guidance below 18 and match a dated review. A fingerprint binds the editorial decision to the title, provider, URLs, content, controls, age and provider update metadata. A changed fingerprint withholds the game even if its slug stays the same. The review description replaces imported copy on public surfaces.
+`src/lib/publication.ts` rejects duplicate IDs or slugs, missing fields and unexpected provider URLs. The source contains 128 provider records imported through the GameArter catalog. A record must be published, outside the lab, carry numeric age guidance below 18 and match a dated review. A fingerprint binds the editorial decision to the title, provider, URLs, content, controls, age and provider update metadata. A changed fingerprint withholds the game even if its slug stays the same. The review description replaces imported copy on public surfaces.
 
 The full provider record and review fingerprints remain build inputs. Each discovery record exposes a slug, title, editorial description, image URL and provider age. The content revision names the browser feed. Session data never supplies game records. Old favorites are matched against the current catalog. HTTP failures leave existing navigation intact.
 

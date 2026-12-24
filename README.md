@@ -2,7 +2,7 @@
 
 [Vercel production](https://joy-studio-three.vercel.app/) · [Cloudflare Pages](https://joy-studio-88l.pages.dev/) · [Implementation plan](PHASED_PLAN.md) · [Phase 1 checks](PHASE1_REVIEW.md) · [Architecture](ARCHITECTURE.md) · [Optional scoreboards](SCOREBOARDS.md)
 
-Joy Studio is a static Astro and Svelte arcade for families. The local preview features 12 games selected from 120 GameArter records. This is a review of the supplied descriptions, controls and age guidance. Live games and advertising still need checking before public release.
+Joy Studio is a static Astro and Svelte arcade for families. The catalog includes 25 reviewed games from 128 GameArter records. The [Discover 12 more button](https://joy-studio-three.vercel.app/#discover) sits below the 12 cards. Each click replaces the group, leaving favorites intact. The family notes cover age guidance, controls and themes. Third-party games and ads can change.
 
 ## Run locally
 

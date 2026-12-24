@@ -111,7 +111,7 @@ if (button && grid && status) {
       showSelection(catalog, next.batch);
       current = next.batch;
       remaining = next.remaining;
-      status.textContent = '12 different games are ready. Pick your next one!';
+      status.textContent = '12 different games are ready. This selection lasts until you leave or reload the page.';
       showTopOfSelection();
     } catch {
       status.textContent =

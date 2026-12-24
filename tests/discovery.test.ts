@@ -8,12 +8,12 @@ import {
   shuffled,
 } from '../src/lib/discovery';
 
-test('120 imported games have unique IDs, safe URLs, and a minimal public catalog', () => {
-  assert.equal(importedGames.length, 120);
-  assert.equal(new Set(importedGames.map((game) => game.id)).size, 120);
+test('imports have unique IDs, safe URLs, and a minimal public catalog', () => {
+  assert.ok(importedGames.length >= 120);
+  assert.equal(new Set(importedGames.map((game) => game.id)).size, importedGames.length);
   for (const game of importedGames) assert.ok(isGamearterUrl(game.embed_url));
   const catalog = readDiscoveryGames(importedGames);
-  assert.equal(catalog.length, 120);
+  assert.equal(catalog.length, importedGames.length);
   assert.deepEqual(Object.keys(catalog[0]).sort(), [
     'description',
     'slug',
@@ -23,7 +23,8 @@ test('120 imported games have unique IDs, safe URLs, and a minimal public catalo
 });
 
 test('every batch replaces all 12 and visits the entire pool before repeating', () => {
-  const pool = importedGames.map((game) => game.slug);
+  // Keep a fixed ten-batch fixture as the real catalog grows.
+  const pool = importedGames.slice(0, 120).map((game) => game.slug);
   let current = pool.slice(0, 12);
   let remaining = shuffled(pool.slice(12));
   const seen = new Set(current);
@@ -46,6 +47,20 @@ test('every batch replaces all 12 and visits the entire pool before repeating', 
     current = next.batch;
     remaining = next.remaining;
   }
+});
+
+test('discovery uses the last unseen game before wrapping and needs two full groups', () => {
+  const pool = Array.from({ length: 25 }, (_, i) => 'game-' + i);
+  const current = pool.slice(0, 12);
+  const remaining = pool.slice(12);
+  assert.throws(() => nextDiscoveryBatch(pool.slice(0, 23), current, remaining), /Not enough/);
+  const exact = nextDiscoveryBatch(pool.slice(0, 24), current, remaining);
+  assert.deepEqual(exact.batch, pool.slice(12, 24));
+  const next = nextDiscoveryBatch(pool, current, remaining);
+  assert.deepEqual(next.remaining, [pool[24]]);
+  const wrapped = nextDiscoveryBatch(pool, next.batch, next.remaining);
+  assert.equal(wrapped.batch[0], pool[24]);
+  assert.equal(new Set([...next.batch, ...wrapped.batch]).size, 24);
 });
 
 test('discovery rejects unsafe URLs, duplicate slugs, and invalid payloads', () => {

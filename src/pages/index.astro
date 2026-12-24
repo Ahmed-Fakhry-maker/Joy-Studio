@@ -33,15 +33,15 @@ const visibleGames = games.slice(0, DISCOVERY_BATCH_SIZE);
   <section id="games">
     <div class="section-heading">
       <div><span class="eyebrow">THE PLAYLIST</span><h2>Pick your next obsession<span class="accent">.</span></h2></div>
-      <span class="tag">{visibleGames.length} games to explore</span>
+      <span class="tag">{visibleGames.length < games.length ? `${visibleGames.length} of ${games.length} games` : `${games.length} games to explore`}</span>
     </div>
     <div class="game-catalog" id="discovery-grid">
       {visibleGames.length ? visibleGames.map((game) => <GameCard game={game} />) : <p class="muted">New games are on their way. Check back soon.</p>}
     </div>
     {games.length >= DISCOVERY_BATCH_SIZE * 2 && (
-      <div class="discovery-controls">
-        <button type="button" id="discover-games" hidden>Discover 12 more <span aria-hidden="true">↻</span></button>
-        <p id="discovery-status" class="discovery-status" role="status" aria-live="polite" aria-atomic="true">A fresh selection, just for you.</p>
+      <div class="discovery-controls" id="discover">
+        <button type="button" id="discover-games" aria-controls="discovery-grid" hidden>Discover {DISCOVERY_BATCH_SIZE} more <span aria-hidden="true">↻</span></button>
+        <p id="discovery-status" class="discovery-status" role="status" aria-live="polite" aria-atomic="true">See a different set of {DISCOVERY_BATCH_SIZE} games.</p>
         <noscript><p>Enable JavaScript to discover more games.</p></noscript>
       </div>
     )}

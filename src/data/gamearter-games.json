@@ -6359,5 +6359,459 @@
       "stores": null,
       "social": null
     }
+  },
+  {
+    "id": "b01bb5d8-9e35-43e6-a4ff-ca5a93f75ce5",
+    "slug": "sock-swap",
+    "title": "Sock Swap",
+    "description": "Move the top socks into a matching basket. Leave one basket empty so you have room to sort the last few pairs.",
+    "provider": "gamearter",
+    "provider_game_id": "sock-swap",
+    "embed_url": "https://www.gamearter.com/game/sock-swap/",
+    "thumbnail_url": "https://www.gamearter.com/game/sock-swap/thumbnails/image460x344.jpg.webp",
+    "ranking_direction": "DESC",
+    "score_source_type": "provider_widget",
+    "is_published": true,
+    "provider_metadata": {
+      "slug": "sock-swap",
+      "name": "Sock Swap",
+      "genres": [
+        "puzzle",
+        "casual"
+      ],
+      "tags": [
+        "relaxing",
+        "cartoon",
+        "cute",
+        "2d"
+      ],
+      "categories": [
+        "puzzle",
+        "casual"
+      ],
+      "thumbnail": "https://www.gamearter.com/game/sock-swap/thumbnails/image460x344.jpg.webp",
+      "platforms": {
+        "desktop": true,
+        "mobile": true
+      },
+      "published_at": 1797868492,
+      "updated_at": 1797868492,
+      "url": "https://www.gamearter.com/game/sock-swap/",
+      "description": "Sock Swap is a relaxing sorting puzzle. The laundry basket exploded and socks are everywhere. You tidy them up by moving socks from basket to basket until each basket holds only one color. How a level works Tap a basket to pick up its top socks, then tap another basket to move them over. Socks can only be stacked on matching colors or on an empty spot. Plan your moves carefully, because space is limited. Levels and help The game has 40 levels. As you go, there are more colors and less room. If you make a mistake, use Undo. If a level gets tight, you can add an extra basket to help. Saving and style There is no timer and you only need one finger. The game is single player and saves your progress in the browser. How to play Tap a basket to pick up the top socks. Tap another basket to put them down. Group the same colors together. Finish when every basket has one tidy color. Tips Empty one basket early to get working space. Think two moves ahead before you tap. Use the extra basket only when you are truly stuck. Play anywhere The game runs right in the browser on desktop and mobile. It loads quickly and it does not need any account or extra download.",
+      "controls": "*tap* / *left click* = pick up and drop socks or press buttons\n*Z* = undo",
+      "images": {
+        "thumbnail": "https://www.gamearter.com/game/sock-swap/thumbnails/image460x344.jpg.webp",
+        "share": "https://www.gamearter.com/game/sock-swap/thumbnails/fbimage.jpg",
+        "masters": {
+          "cover_4x3": "https://www.gamearter.com/game/sock-swap/assets/images/cover-4x3.png",
+          "wide_16x9": "https://www.gamearter.com/game/sock-swap/assets/images/wide-16x9.png",
+          "square_1x1": "https://www.gamearter.com/game/sock-swap/assets/images/square-1x1.png",
+          "portrait_2x3": null
+        }
+      },
+      "video": null,
+      "developer": "Pocket Games Studio",
+      "developer_id": 3253,
+      "min_age": 3,
+      "stores": null,
+      "social": null
+    }
+  },
+  {
+    "id": "343e6928-dd05-4f01-be45-a4c62954364d",
+    "slug": "gulu-jelly-match",
+    "title": "Gulu Jelly Match",
+    "description": "Pick three jellies of one color to clear them from the tray. Uncover the lower layers before all seven slots fill up.",
+    "provider": "gamearter",
+    "provider_game_id": "gulu-jelly-match",
+    "embed_url": "https://www.gamearter.com/game/gulu-jelly-match/",
+    "thumbnail_url": "https://www.gamearter.com/game/gulu-jelly-match/thumbnails/image460x344.jpg.webp",
+    "ranking_direction": "DESC",
+    "score_source_type": "provider_widget",
+    "is_published": true,
+    "provider_metadata": {
+      "slug": "gulu-jelly-match",
+      "name": "Gulu Jelly Match",
+      "genres": [
+        "puzzle",
+        "casual"
+      ],
+      "tags": [
+        "match-3",
+        "food",
+        "cute",
+        "relaxing"
+      ],
+      "categories": [
+        "puzzle",
+        "casual"
+      ],
+      "thumbnail": "https://www.gamearter.com/game/gulu-jelly-match/thumbnails/image460x344.jpg.webp",
+      "platforms": {
+        "desktop": true,
+        "mobile": true
+      },
+      "published_at": 1797868655,
+      "updated_at": 1797868655,
+      "url": "https://www.gamearter.com/game/gulu-jelly-match/",
+      "description": "Gulu Jelly Match is a calm matching puzzle built around one simple idea: tap a candy and it flies into the tray below the board. Collect three candies of the same colour in the tray and they pop, clearing space for the next ones. There is no clock, so every level can be solved at your own speed. How a level works Each level is a small pile of candies in six colours. Only the candies that are lit can be picked up; darker ones are still buried under the layer above them. Your goal is to clear the whole pile, and the counter at the top of the screen shows how many candies are left. The tray has seven slots. If all seven fill up with candies that do not match, the level ends and you start again. Plan two candies ahead The tray is the whole game. Taking a candy that has no partner on the board fills a slot you may need later, so the good move is usually the one that completes a pair instead of the one that is easiest to reach. Clearing a layer opens the candies underneath, which slowly turns a crowded pile into an open board. Levels, stars and progress The game has 50 levels that get gradually harder: bigger piles, more colours and layers that hide the pieces you need. Every level is rated with up to three stars depending on how comfortably you finish, and your best result is kept when you replay it. Levels unlock one after another, and all progress is saved in the browser, so you can close the page and continue later. Undo and a helping hand Every level gives you three undos. An undo returns the last candy from the tray to the board and costs 20 points, which is a fair trade when you have just blocked your own tray. A short tutorial on the first level explains the lit and dark candies, and the menu lets you replay any level you have already opened. How to start Open the first level and look at which candies are lit. Tap a lit candy to send it into the tray. Collect three of the same colour to pop them and free a slot. Keep the tray from filling up while you work down through the layers. Tips Finish pairs before you start a new colour. Leave one or two free slots as a buffer for the candies you still need. Use an undo as soon as the tray gets tight, not after it is full. Work on the top layer near the candies you need, not on the easiest corner. What makes it different Most matching games push you with a timer or a limited number of moves. Gulu Jelly Match removes both and turns the tray into the puzzle itself, so the challenge is reading the pile and choosing the right order. It is a short-session game: a level usually takes a couple of minutes, and the soft candy art and gentle sound make it easy to play in a quiet moment.",
+      "controls": "*tap* / *click* = pick a candy and send it to the tray\n*tap* *undo* = take back the last candy, costs 20 points\n*tap* *pause* = pause the level\n*tap* *back* = leave the level",
+      "images": {
+        "thumbnail": "https://www.gamearter.com/game/gulu-jelly-match/thumbnails/image460x344.jpg.webp",
+        "share": "https://www.gamearter.com/game/gulu-jelly-match/thumbnails/fbimage.jpg",
+        "masters": {
+          "cover_4x3": "https://www.gamearter.com/game/gulu-jelly-match/assets/images/cover-4x3.png",
+          "wide_16x9": "https://www.gamearter.com/game/gulu-jelly-match/assets/images/wide-16x9.jpg",
+          "square_1x1": null,
+          "portrait_2x3": null
+        }
+      },
+      "video": null,
+      "developer": "Sugar Pop Studio",
+      "developer_id": 3256,
+      "min_age": 3,
+      "stores": null,
+      "social": null
+    }
+  },
+  {
+    "id": "5d85622d-36f2-4882-a21c-bb8c3715fa75",
+    "slug": "plop-blocks",
+    "title": "Plop Blocks",
+    "description": "Spin the falling jelly blocks to plug gaps. Fill whole rows to pop them and reach the level target.",
+    "provider": "gamearter",
+    "provider_game_id": "plop-blocks",
+    "embed_url": "https://www.gamearter.com/game/plop-blocks/",
+    "thumbnail_url": "https://www.gamearter.com/game/plop-blocks/thumbnails/image460x344.jpg.webp",
+    "ranking_direction": "DESC",
+    "score_source_type": "provider_widget",
+    "is_published": true,
+    "provider_metadata": {
+      "slug": "plop-blocks",
+      "name": "Plop Blocks",
+      "genres": [
+        "puzzle",
+        "casual"
+      ],
+      "tags": [
+        "relaxing",
+        "cartoon",
+        "cute",
+        "2d"
+      ],
+      "categories": [
+        "puzzle",
+        "casual"
+      ],
+      "thumbnail": "https://www.gamearter.com/game/plop-blocks/thumbnails/image460x344.jpg.webp",
+      "platforms": {
+        "desktop": true,
+        "mobile": true
+      },
+      "published_at": 1797868340,
+      "updated_at": 1797868340,
+      "url": "https://www.gamearter.com/game/plop-blocks/",
+      "description": "Plop Blocks is a block puzzle game with goofy jelly blocks. The blocks tumble from the sky, and your job is to stack them into neat, complete rows. When a row is full, it pops away in a burst of color. Goal of each level Each of the 30 levels asks you to clear a target number of lines. Later levels start with messy junk rows already on the board, and the blocks fall faster. You need to plan where each block goes. Controls On a touch screen you drag to slide a block, tap to spin it and swipe down to drop it. There are also big on-screen buttons. On desktop you can use the arrow keys or W A S D keys, and space for a hard drop. Saving The game is single player. Your progress is saved in the browser. How to play Slide the falling block to the place you want. Spin it so it fits the gap. Drop it and fill the row. Clear the target number of lines to finish the level. Tips Keep the stack low and flat. Clear junk rows first in the later levels. Use the hard drop only when you are sure about the place. Play anywhere The game runs right in the browser on desktop and mobile. It loads quickly and it does not need any account or extra download.",
+      "controls": "*drag* = move the block\n*tap* = rotate the block\n*swipe down* = drop the block\n*arrow keys* / *W* *A* *S* *D* = move the block\n*up arrow* = rotate\n*down arrow* = soft drop\n*space* = hard drop",
+      "images": {
+        "thumbnail": "https://www.gamearter.com/game/plop-blocks/thumbnails/image460x344.jpg.webp",
+        "share": "https://www.gamearter.com/game/plop-blocks/thumbnails/fbimage.jpg",
+        "masters": {
+          "cover_4x3": "https://www.gamearter.com/game/plop-blocks/assets/images/cover-4x3.png",
+          "wide_16x9": "https://www.gamearter.com/game/plop-blocks/assets/images/wide-16x9.png",
+          "square_1x1": "https://www.gamearter.com/game/plop-blocks/assets/images/square-1x1.png",
+          "portrait_2x3": null
+        }
+      },
+      "video": null,
+      "developer": "Pocket Games Studio",
+      "developer_id": 3253,
+      "min_age": 3,
+      "stores": null,
+      "social": null
+    }
+  },
+  {
+    "id": "fdcfeede-fd72-4771-9cca-8cb3e1e876d7",
+    "slug": "slick-slugslick-slug",
+    "title": "Slick Slug",
+    "description": "Slide from wall to wall and paint every tile. Look for a stopping point that lines you up with the last bare square.",
+    "provider": "gamearter",
+    "provider_game_id": "slick-slugslick-slug",
+    "embed_url": "https://www.gamearter.com/game/slick-slugslick-slug/",
+    "thumbnail_url": "https://www.gamearter.com/game/slick-slugslick-slug/thumbnails/image460x344.jpg.webp",
+    "ranking_direction": "DESC",
+    "score_source_type": "provider_widget",
+    "is_published": true,
+    "provider_metadata": {
+      "slug": "slick-slugslick-slug",
+      "name": "Slick Slug",
+      "genres": [
+        "puzzle",
+        "casual"
+      ],
+      "tags": [
+        "cute",
+        "relaxing",
+        "2d"
+      ],
+      "categories": [
+        "puzzle",
+        "casual"
+      ],
+      "thumbnail": "https://www.gamearter.com/game/slick-slugslick-slug/thumbnails/image460x344.jpg.webp",
+      "platforms": {
+        "desktop": true,
+        "mobile": true
+      },
+      "published_at": 1797354089,
+      "updated_at": 1797354089,
+      "url": "https://www.gamearter.com/game/slick-slugslick-slug/",
+      "description": "Slick Slug is a sliding puzzle game about a goofy slug that paints every tile it touches. You swipe in one direction and the slug keeps sliding until it bumps into a wall. Your goal is to cover every tile of the board in as few moves as you can. How a level works Each level is a small board with walls and gaps. The slug starts on one tile and leaves a trail of bright paint behind it. Because it cannot stop on its own, you need to plan where each slide will end. A level is finished when the whole board is painted. Fewer moves give a better result. Levels and progression The game has 40 levels. The first ones are short warm-ups that teach the sliding rule. Later levels turn into larger mazes where one wrong swipe can block the path. You can undo a move or reset the level at any time, so you can try again without stress. Rewards You collect coins while you play. Coins unlock new color themes for the board. Daily quests give you small goals and extra coins. Your progress is saved in the browser, so you can close the game and continue later. How to play Start the first level and look at where the walls are. Swipe up, down, left or right to send the slug sliding. Watch where it stops and plan the next swipe. Use undo if you get stuck, or reset the level and try a new route. Tips Look at the corners first. The slug often needs a wall to stop at the right tile. Think about the last tile before you start. It is easier to plan backwards. Use undo freely, there is no penalty for trying.",
+      "controls": "*swipe* = slide the slug on mobile\n*arrow keys* / *W* *A* *S* *D* = slide the slug\n*Z* = undo\n*R* = reset level",
+      "images": {
+        "thumbnail": "https://www.gamearter.com/game/slick-slugslick-slug/thumbnails/image460x344.jpg.webp",
+        "share": "https://www.gamearter.com/game/slick-slugslick-slug/thumbnails/fbimage.jpg",
+        "masters": {
+          "cover_4x3": "https://www.gamearter.com/game/slick-slugslick-slug/assets/images/cover-4x3.png",
+          "wide_16x9": "https://www.gamearter.com/game/slick-slugslick-slug/assets/images/wide-16x9.png",
+          "square_1x1": "https://www.gamearter.com/game/slick-slugslick-slug/assets/images/square-1x1.png",
+          "portrait_2x3": null
+        }
+      },
+      "video": null,
+      "developer": "Pocket Games Studio",
+      "developer_id": 3253,
+      "min_age": 3,
+      "stores": null,
+      "social": null
+    }
+  },
+  {
+    "id": "ebcfb12e-3cf5-407c-9250-aded1e2767fa",
+    "slug": "vac-rascal",
+    "title": "Vac Rascal",
+    "description": "Sweep up the smallest crumbs first. As your vacuum grows, circle back for the crates before the timer runs out.",
+    "provider": "gamearter",
+    "provider_game_id": "vac-rascal",
+    "embed_url": "https://www.gamearter.com/game/vac-rascal/",
+    "thumbnail_url": "https://www.gamearter.com/game/vac-rascal/thumbnails/image460x344.jpg.webp",
+    "ranking_direction": "DESC",
+    "score_source_type": "provider_widget",
+    "is_published": true,
+    "provider_metadata": {
+      "slug": "vac-rascal",
+      "name": "Vac Rascal",
+      "genres": [
+        "casual",
+        "arcade"
+      ],
+      "tags": [
+        "cute",
+        "funny",
+        "relaxing",
+        "2d"
+      ],
+      "categories": [
+        "casual",
+        "arcade"
+      ],
+      "thumbnail": "https://www.gamearter.com/game/vac-rascal/thumbnails/image460x344.jpg.webp",
+      "platforms": {
+        "desktop": true,
+        "mobile": true
+      },
+      "published_at": 1797868258,
+      "updated_at": 1797868258,
+      "url": "https://www.gamearter.com/game/vac-rascal/",
+      "description": "Vac Rascal is a casual arcade game about a goofy, hungry vacuum hole. You drag the hole around a messy room and gulp every scared crumb, small block and crate that fits inside. The hole starts small, but it will not stay small for long. Grow with every gulp Each thing you swallow makes the hole bigger. Giant objects that were too big at the start soon become snack-sized. Chain gulps quickly to build slurp combos and earn more points. Levels and rooms The game has 36 levels in three places: Home, Garage and Beach. Each level has a clock, so you must clear the room before time is up. Rewards and saving Earn coins to unlock themes and complete daily quests. The game is single player, and your progress is saved in the browser. How to play Drag anywhere on the screen to move the hole. Swallow the small objects first. Wait until the hole is big enough for crates and large items. Clear the room before the timer ends. Tips Start with small things to grow fast. Chain many gulps in a row for combos. Do not waste time chasing objects that are still too big. Play anywhere The game runs right in the browser on desktop and mobile. It loads quickly and it does not need any account or extra download.",
+      "controls": "*drag* / *touch* = steer the hole\n*mouse* = steer the hole\n*arrow keys* / *W* *A* *S* *D* = steer the hole",
+      "images": {
+        "thumbnail": "https://www.gamearter.com/game/vac-rascal/thumbnails/image460x344.jpg.webp",
+        "share": "https://www.gamearter.com/game/vac-rascal/thumbnails/fbimage.jpg",
+        "masters": {
+          "cover_4x3": "https://www.gamearter.com/game/vac-rascal/assets/images/cover-4x3.png",
+          "wide_16x9": "https://www.gamearter.com/game/vac-rascal/assets/images/wide-16x9.png",
+          "square_1x1": "https://www.gamearter.com/game/vac-rascal/assets/images/square-1x1.png",
+          "portrait_2x3": null
+        }
+      },
+      "video": null,
+      "developer": "Pocket Games Studio",
+      "developer_id": 3253,
+      "min_age": 3,
+      "stores": null,
+      "social": null
+    }
+  },
+  {
+    "id": "429208f3-ba57-49ee-a1fd-18696f22a76e",
+    "slug": "rock-rascal",
+    "title": "Rock Rascal",
+    "description": "Tap a crystal boulder to crack it before time runs out. Spend gems on a stronger pick or hire helpers for the next rock.",
+    "provider": "gamearter",
+    "provider_game_id": "rock-rascal",
+    "embed_url": "https://www.gamearter.com/game/rock-rascal/",
+    "thumbnail_url": "https://www.gamearter.com/game/rock-rascal/thumbnails/image460x344.jpg.webp",
+    "ranking_direction": "DESC",
+    "score_source_type": "provider_widget",
+    "is_published": true,
+    "provider_metadata": {
+      "slug": "rock-rascal",
+      "name": "Rock Rascal",
+      "genres": [
+        "casual",
+        "arcade"
+      ],
+      "tags": [
+        "clicker",
+        "idle",
+        "upgrades",
+        "cartoon"
+      ],
+      "categories": [
+        "casual",
+        "arcade"
+      ],
+      "thumbnail": "https://www.gamearter.com/game/rock-rascal/thumbnails/image460x344.jpg.webp",
+      "platforms": {
+        "desktop": true,
+        "mobile": true
+      },
+      "published_at": 1797868075,
+      "updated_at": 1797868075,
+      "url": "https://www.gamearter.com/game/rock-rascal/",
+      "description": "Rock Rascal is a casual clicker game about smashing grumpy crystal boulders. Each level shows a new rock, and you must crack it before the timer runs out. Tap as fast as you can and earn gems with every smash. Upgrades Spend your gems on a mighty pick, a crew of hard-hat dwarves, lucky critical swings and a gem magnet. Each upgrade makes the next rock easier to break, so your power grows with every level. Levels and bosses The game has 40 levels. Every tenth stage has a crowned boss rock that is much tougher than the normal rocks. The bosses make the upgrades feel meaningful, because you need them to win. Saving and controls The game is single player and saves your progress in the browser. You can play with mouse, touch or the space and enter keys. How to play Tap the rock as quickly as you can. Collect the gems it drops. Buy upgrades between levels. Prepare for the boss rock on every tenth level. Tips Buy the pick first, because it helps every single tap. The dwarf crew keeps working while you rest your fingers. Save a few gems before a boss level so you can upgrade right away. Play anywhere The game runs right in the browser on desktop and mobile. It loads quickly and it does not need any account or extra download.",
+      "controls": "*tap* / *left click* = smash the rock or press buttons\n*space* / *enter* = smash the rock",
+      "images": {
+        "thumbnail": "https://www.gamearter.com/game/rock-rascal/thumbnails/image460x344.jpg.webp",
+        "share": "https://www.gamearter.com/game/rock-rascal/thumbnails/fbimage.jpg",
+        "masters": {
+          "cover_4x3": "https://www.gamearter.com/game/rock-rascal/assets/images/cover-4x3.png",
+          "wide_16x9": "https://www.gamearter.com/game/rock-rascal/assets/images/wide-16x9.png",
+          "square_1x1": "https://www.gamearter.com/game/rock-rascal/assets/images/square-1x1.png",
+          "portrait_2x3": null
+        }
+      },
+      "video": null,
+      "developer": "Pocket Games Studio",
+      "developer_id": 3253,
+      "min_age": 3,
+      "stores": null,
+      "social": null
+    }
+  },
+  {
+    "id": "ec6e98cf-7b82-4d43-bbab-74c417726fac",
+    "slug": "doubloon-dig",
+    "title": "Doubloon Dig",
+    "description": "Dig up coins on a tiny island. Hire a crew to keep digging while you plan the trip to the next island.",
+    "provider": "gamearter",
+    "provider_game_id": "doubloon-dig",
+    "embed_url": "https://www.gamearter.com/game/doubloon-dig/",
+    "thumbnail_url": "https://www.gamearter.com/game/doubloon-dig/thumbnails/image460x344.jpg.webp",
+    "ranking_direction": "DESC",
+    "score_source_type": "provider_widget",
+    "is_published": true,
+    "provider_metadata": {
+      "slug": "doubloon-dig",
+      "name": "Doubloon Dig",
+      "genres": [
+        "casual",
+        "simulation"
+      ],
+      "tags": [
+        "idle",
+        "clicker",
+        "pirates",
+        "upgrades"
+      ],
+      "categories": [
+        "casual",
+        "simulation"
+      ],
+      "thumbnail": "https://www.gamearter.com/game/doubloon-dig/thumbnails/image460x344.jpg.webp",
+      "platforms": {
+        "desktop": true,
+        "mobile": true
+      },
+      "published_at": 1797868000,
+      "updated_at": 1797868000,
+      "url": "https://www.gamearter.com/game/doubloon-dig/",
+      "description": "Doubloon Dig is an idle clicker game with a pirate theme. You play a goofy pirate on a sandy island and tap to dig up shiny doubloons. The more you dig, the more gold you collect, and gold buys help. How the game works Every tap digs up doubloons. Spend them on a bigger shovel, a cabin boy, a parrot scout, cannon crews, treasure maps and a ghost ship. These helpers dig for you, so your gold keeps growing even when you are not tapping. Every 10 levels of a crew member double its power. Islands and chests Each island has a treasure bar. Fill the bar to clear the island and sail on to an even richer one. Lucky chests sail by from time to time, and a tap on one gives a big payday. Saving and controls The game is single player. Your progress is saved in the browser, so your crew keeps what you earned. You can play with mouse, touch or the space and enter keys. How to play Tap the island to dig up your first doubloons. Buy the shovel and hire the first crew member. Keep upgrading the crew that gives the best gold per second. Tap lucky chests when they sail past. Tips Upgrade a crew member to level 10 to double its power. Check the treasure bar to see how close you are to the next island. Spend gold often, because helpers grow your income faster than tapping. Play anywhere The game runs right in the browser on desktop and mobile. It loads quickly and it does not need any account or extra download.",
+      "controls": "*tap* / *left click* = dig for doubloons\n*space* / *enter* = dig for doubloons\n*tap* / *left click* on buttons = hire crew and buy upgrades",
+      "images": {
+        "thumbnail": "https://www.gamearter.com/game/doubloon-dig/thumbnails/image460x344.jpg.webp",
+        "share": "https://www.gamearter.com/game/doubloon-dig/thumbnails/fbimage.jpg",
+        "masters": {
+          "cover_4x3": "https://www.gamearter.com/game/doubloon-dig/assets/images/cover-4x3.png",
+          "wide_16x9": "https://www.gamearter.com/game/doubloon-dig/assets/images/wide-16x9.png",
+          "square_1x1": "https://www.gamearter.com/game/doubloon-dig/assets/images/square-1x1.png",
+          "portrait_2x3": null
+        }
+      },
+      "video": null,
+      "developer": "Pocket Games Studio",
+      "developer_id": 3253,
+      "min_age": 3,
+      "stores": null,
+      "social": null
+    }
+  },
+  {
+    "id": "60cf6309-7755-46ed-b4a9-14fd31d2ad12",
+    "slug": "fizz-fortress",
+    "title": "Fizz Fortress",
+    "description": "Slide your soda cannon across the screen to pop incoming bubbles. Watch for big ones that split into smaller targets.",
+    "provider": "gamearter",
+    "provider_game_id": "fizz-fortress",
+    "embed_url": "https://www.gamearter.com/game/fizz-fortress/",
+    "thumbnail_url": "https://www.gamearter.com/game/fizz-fortress/thumbnails/image460x344.jpg.webp",
+    "ranking_direction": "DESC",
+    "score_source_type": "provider_widget",
+    "is_published": true,
+    "provider_metadata": {
+      "slug": "fizz-fortress",
+      "name": "Fizz Fortress",
+      "genres": [
+        "arcade",
+        "action"
+      ],
+      "tags": [
+        "shooter",
+        "upgrades",
+        "monsters"
+      ],
+      "categories": [
+        "arcade",
+        "action"
+      ],
+      "thumbnail": "https://www.gamearter.com/game/fizz-fortress/thumbnails/image460x344.jpg.webp",
+      "platforms": {
+        "desktop": true,
+        "mobile": true
+      },
+      "published_at": 1797868861,
+      "updated_at": 1797868861,
+      "url": "https://www.gamearter.com/game/fizz-fortress/",
+      "description": "Fizz Fortress is an arcade defense game set around a glowing soda fortress at the bottom of the screen. You control a single cannon and must stop waves of bubbly soda monsters before any of them touches your base. How the game plays Drag left or right to move the cannon, then hold to fire. Every monster is a round bubble creature in one of three sizes. Small monsters break quickly, but large monsters split into smaller ones when destroyed, so decide which target to hit first. If a monster reaches the cannon you lose a life. Each wave gets faster and adds more monsters, so you have to keep moving and keep shooting. Upgrades and coins Popping monsters drops coins. Between waves you can spend coins on three upgrades: cannon damage, fire rate and extra barrels. Damage helps you break large monsters faster, fire rate lets you keep pressure on a crowd, and extra barrels widen your shots so fewer monsters slip past. Build the cannon around the monsters you fear most. Waves and bosses The game includes ten waves of growing difficulty and two boss encounters. Each boss is a huge soda monster with a large health pool and a constant stream of smaller followers. The final waves test everything you have bought and demand quick decisions about when to focus the boss and when to clear the small monsters first. Tips and replay value Start by upgrading fire rate, because more shots means more coins and faster progress. Keep the cannon near the middle so you can reach both sides in time. Hold your fire when the screen is empty to avoid wasting time. The mix of simple drag controls, bright visuals, quick upgrade choices and boss fights makes Fizz Fortress easy to learn and fun to replay for short breaks.",
+      "controls": "*mouse drag* / *touch drag* = move the cannon left and right to aim\n*mouse hold* / *touch hold* = fire bubbles at incoming monsters\n*release* = stop firing\n*pause button* = pause the game",
+      "images": {
+        "thumbnail": "https://www.gamearter.com/game/fizz-fortress/thumbnails/image460x344.jpg.webp",
+        "share": "https://www.gamearter.com/game/fizz-fortress/thumbnails/fbimage.jpg",
+        "masters": {
+          "cover_4x3": "https://www.gamearter.com/game/fizz-fortress/assets/images/cover-4x3.png",
+          "wide_16x9": "https://www.gamearter.com/game/fizz-fortress/assets/images/wide-16x9.png",
+          "square_1x1": "https://www.gamearter.com/game/fizz-fortress/assets/images/square-1x1.png",
+          "portrait_2x3": null
+        }
+      },
+      "video": null,
+      "developer": "nexlab4x1fav",
+      "developer_id": 3245,
+      "min_age": 3,
+      "stores": null,
+      "social": null
+    }
   }
 ]

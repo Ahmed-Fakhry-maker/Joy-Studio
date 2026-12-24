@@ -82,5 +82,96 @@
     "fingerprint": "c2cf33d858ee9da9ce7d50dbe827dacfe7390047a34e0fe066fc9a9fac004bb4",
     "notes": "Color matching and animal rescue with cartoon effects, virtual boosters and daily rewards.",
     "description": "Bounce bubbles off the walls to match three of the same color. Free the animals before you run out of shots."
+  },
+  "sock-swap": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "b6383a1c43e57869a9350b68682391c4fa35863ca3e867d99de1516231ec8fe7",
+    "notes": "Untimed color sorting with undo. Matching the socks relies on telling colors apart.",
+    "description": "Move the top socks into a matching basket. Leave one basket empty so you have room to sort the last few pairs."
+  },
+  "gulu-jelly-match": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "401963dd9ab2d1fe9815914a87417abe22ba1f3e16d87bc31396a757190830a5",
+    "notes": "Untimed color matching. The tray has limited space and undo costs points.",
+    "description": "Pick three jellies of one color to clear them from the tray. Uncover the lower layers before all seven slots fill up."
+  },
+  "plop-blocks": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "586f5a9a627829c73344f887fd3e68057329647608bab0c7a3aad67893b74d96",
+    "notes": "Colorful block puzzle with increasingly fast drops. Touch buttons and keyboard controls are available.",
+    "description": "Spin the falling jelly blocks to plug gaps. Fill whole rows to pop them and reach the level target."
+  },
+  "slick-slugslick-slug": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "eba1946d9377548e4505ec8ff42cbb43045d4b5ae61fe18600728a666fd666d5",
+    "notes": "A maze puzzle with undo and reset. Daily quests award virtual coins for color themes.",
+    "description": "Slide from wall to wall and paint every tile. Look for a stopping point that lines you up with the last bare square."
+  },
+  "vac-rascal": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "1d6bba6081317391ac9273743e7f071dd7dd28407cfe927ac27b427a6616408e",
+    "notes": "Timed cleanup game with cartoon objects, including startled faces. Daily challenges unlock cosmetic rewards.",
+    "description": "Sweep up the smallest crumbs first. As your vacuum grows, circle back for the crates before the timer runs out."
+  },
+  "rock-rascal": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "6f623e7def46dc02bd2b7798302a618724827c513d8cea1a80c696e90d285355",
+    "notes": "The rocks have cartoon faces. The timer encourages rapid tapping, and the space bar also works.",
+    "description": "Tap a crystal boulder to crack it before time runs out. Spend gems on a stronger pick or hire helpers for the next rock."
+  },
+  "doubloon-dig": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "e72b4e697fa526a48053399866b3ec73b2950139afa91abbd7c45f91cbf882db",
+    "notes": "A pirate tapping game with virtual money, automatic earnings and occasional bonus chests.",
+    "description": "Dig up coins on a tiny island. Hire a crew to keep digging while you plan the trip to the next island."
+  },
+  "fizz-fortress": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "c60edbf36e98b1acd78ac3d2b459a6e890d4bdb8b0b649cfd34cd29ccc0ca86b",
+    "notes": "Bright cartoon creatures and fast arcade shooting. Hold to fire and release to stop.",
+    "description": "Slide your soda cannon across the screen to pop incoming bubbles. Watch for big ones that split into smaller targets."
+  },
+  "fossil-fever": {
+    "reviewedOn": "2026-12-23",
+    "age": 7,
+    "fingerprint": "ab41f728e16433f82370b4e4ba4b90fd5a7095c9ad6a578e4f16323f84881dc8",
+    "notes": "Dinosaur digs include quizzes and reading. If the wall gives way, unfinished finds are lost.",
+    "description": "Chip away at the rock to reveal fossils. Switch to a gentler tool near a fragile wall to bring more finds back to the museum."
+  },
+  "lanternwick": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "b02f4f826a6b32bb665c158cf5d75cdae4f9e92d67970215079c8bbf0c53b4ec",
+    "notes": "Fantasy strategy game with small creatures and magical defenses. Includes a daily challenge and a streak counter.",
+    "description": "Place a lantern near a bend so it lights two stretches of path. Upgrade it before the next wave reaches your grove."
+  },
+  "obby-rush": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "c5786d40db1578c54e563ed7d02fb66beeaddd8ee0ee5bf1f181690a16171acc",
+    "notes": "Cartoon obstacle courses include spikes, saws and falls. A missed jump resets the runner. Daily rewards are optional.",
+    "description": "Run to the flag and leap over lava. Hold jump to clear longer gaps and use checkpoints to try a tricky section again."
+  },
+  "skyway-moto": {
+    "reviewedOn": "2026-12-23",
+    "age": 3,
+    "fingerprint": "15bc9073f6a13e4c1cf82e5f9020cb9c69f4d6d9a7bc449d8a729749acf2fce8",
+    "notes": "Fictional motorcycle stunts with falls and crashes. Riders restart at checkpoints.",
+    "description": "Launch off canyon ramps and level your bike before landing. Race the clock from one blue checkpoint to the next."
+  },
+  "udti-gaadi": {
+    "reviewedOn": "2026-12-23",
+    "age": 7,
+    "fingerprint": "ce2304d709cc18bb945ef53962699d8feb0313eb843de9df8ae31dd5f71ba85b",
+    "notes": "Fictional car jumps and crashes. Collecting coins unlocks upgrades, and returning daily earns rewards.",
+    "description": "Wait for green, then race down the ramp. Fly through the rings and level the car for a four-wheel landing."
   }
 }

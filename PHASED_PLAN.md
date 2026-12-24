@@ -2,11 +2,13 @@
 
 **Updated 23 December 2026** · Based on the 14 December project review and the 20 December release plan
 
+**Discovery update on 23 December 2026.** The public selection now includes 25 of 128 games. Eight new GameArter imports and five previously withheld listings received individual reviews. The 12-card grid can offer a second full group even after one withdrawal. The original Phase 0 counts below are historical.
+
 **Phase 2 static checks completed on 23 December 2026.** The [release record](PHASE2_REVIEW.md) covers 20 tasks in 2.1-2.5. Repeat these checks with the Phase 3 features. Backend modules 2.6-2.8 stay deferred.
 
 **Phase 1 closed · 18 tasks completed, 2 waived.** [Phase 1 results](PHASE1_REVIEW.md) cover the dependency upgrade, static preview and rollback rehearsal.
 
-**Phase 0 baseline · 24 of 26 tasks complete.** The local preview includes 12 individually reviewed listings from 120 imports. The original 120-game data remains intact. All 12 preview games are reachable from home. The [All games directory](#31-make-every-approved-game-reachable) remains a separate milestone as the collection grows.
+**Phase 0 baseline · 24 of 26 tasks complete.** The initial preview included 12 individually reviewed listings from 120 imports. The original 120-game data remains intact. All 12 preview games were reachable from home. The [All games directory](#31-make-every-approved-game-reachable) remains a separate milestone as the collection grows.
 
 ### Implementation record for 23 December 2026
 
@@ -447,7 +449,7 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 
 #### 3.3.2 Discovery without repeats
 
-- [ ] `3.3.2.1` Keep the documented reload and focus behavior by default. Evaluate in-place replacement separately. When storage is denied, update in memory and explain how long choices last.
+- [x] `3.3.2.1` Keep the documented reload and focus behavior by default. Evaluate in-place replacement separately. When storage is denied, update in memory and explain how long choices last.
 - [x] `3.3.2.2` For 120 eligible games, verify ten disjoint groups of 12 and no overlap across adjacent groups at rollover. With fewer than 24, hide the batch action and keep the directory usable.
 
 #### 3.3.3 Favorite buttons on every card

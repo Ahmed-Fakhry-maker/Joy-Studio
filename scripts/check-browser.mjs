@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
 
+const approved = JSON.parse(readFileSync('dist/catalog/discovery.json', 'utf8'));
+const allowedPaths = new Set(approved.map(game => '/games/' + game.slug));
 const server = await preview({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
 const origin = `http://127.0.0.1:${server.port}`;
 let browser;
@@ -47,6 +50,13 @@ try {
       return [Math.round(box.width), Math.round(box.height)];
     };
 
+    if (width === 320) {
+      await page.addInitScript(() => {
+        Object.defineProperty(window, 'sessionStorage', {
+          get() { throw new DOMException('Blocked', 'SecurityError'); },
+        });
+      });
+    }
     await page.goto(origin);
     await page.locator('astro-island:not([ssr]) .joystick-scene').waitFor();
     const joystick = await layout('.joystick-scene');
@@ -59,6 +69,42 @@ try {
     await page.locator('.direction', { hasText: 'NICE MOVE!' }).waitFor();
 
     const card = await layout('#discovery-grid .game-card');
+    const discover = page.getByRole('button', { name: 'Discover 12 more', exact: true });
+    if (approved.length >= 24) {
+      await discover.waitFor();
+      await layout('#discover-games');
+      const paths = () => page.locator('#discovery-grid .game-card').evaluateAll(
+        cards => cards.map(a => new URL(a.href).pathname.replace(/\/$/, '')),
+      );
+      const initial = await paths();
+      assert.equal(initial.length, 12);
+      if (width === 1440) {
+        await page.route('**/catalog/*.json', route => route.abort(), { times: 1 });
+        await discover.click();
+        await page.locator('#discovery-status').getByText(/Try again/).waitFor();
+        assert.deepEqual(await paths(), initial);
+      }
+      if (width < 500) await discover.tap();
+      else await discover.press('Enter');
+      const status = page.locator('#discovery-status');
+      await status.getByText(/12 different games/).waitFor();
+      await page.locator('#discovery-grid .game-card:focus').waitFor();
+      const next = await paths();
+      assert.equal(next.length, 12);
+      assert.equal(new Set([...initial, ...next]).size, 24);
+      assert.ok(next.every(path => allowedPaths.has(path)));
+      if (width === 320) {
+        assert.match(await status.innerText(), /until you leave or reload/);
+        await page.reload();
+        assert.deepEqual(await paths(), initial);
+      } else {
+        await page.reload();
+        await status.getByText(/12 different games/).waitFor();
+        assert.deepEqual(await paths(), next);
+      }
+    } else {
+      assert.equal(await page.locator('#discover-games').count(), 0);
+    }
     const save = page.locator('#discovery-grid .favorite-button').first();
     await save.press('Enter');
     const saved = page.locator('#favorites-grid .favorite-button');
