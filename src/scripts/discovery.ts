@@ -1,3 +1,4 @@
+import { message } from './language';
 import { card } from './game-card';
 import { loadCatalog, revision } from './catalog';
 import {
@@ -53,7 +54,7 @@ if (button && grid && status) {
       current = state.current;
       remaining = state.remaining;
       showSelection(games, current);
-      status!.textContent = '12 different games are ready. Pick your next one!';
+      message(status!, '12 different games are ready. Pick your next one!');
       if (window.location.hash === '#games')
         requestAnimationFrame(showTopOfSelection);
     } catch {
@@ -67,7 +68,7 @@ if (button && grid && status) {
     if (button.disabled) return;
     button.disabled = true;
     grid.setAttribute('aria-busy', 'true');
-    status.textContent = 'Finding your next games…';
+    message(status!, 'Finding your next games…');
     try {
       if (!catalog) {
         // Fetch once on demand; subsequent clicks are entirely local.
@@ -111,11 +112,10 @@ if (button && grid && status) {
       showSelection(catalog, next.batch);
       current = next.batch;
       remaining = next.remaining;
-      status.textContent = '12 different games are ready. This selection lasts until you leave or reload the page.';
+      message(status!, '12 different games are ready. This selection lasts until you leave or reload the page.');
       showTopOfSelection();
     } catch {
-      status.textContent =
-        'Couldn’t load more games. Your current games are still here. Try again.';
+      message(status, 'Couldn’t load more games. Your current games are still here. Try again.');
     } finally {
       grid.removeAttribute('aria-busy');
       button.disabled = false;

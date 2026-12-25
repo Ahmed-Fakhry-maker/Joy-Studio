@@ -17,6 +17,9 @@ const start = performance.now();
 const approved = new Set(snapshot('.').map(g => g.slug));
 const latest = json('src/data/family-reviews.json');
 const past = json(join(old, 'src/data/family-reviews.json'));
+const currentListings = json('src/data/section-listings.json');
+const listingFile = join(old, 'src/data/section-listings.json');
+const archivedListings = existsSync(listingFile) ? json(listingFile) : {};
 const published = new Set(json('src/data/gamearter-games.json').filter(g => g.is_published).map(g => g.slug));
 const original = snapshot(old);
 const current = json('src/data/withdrawn-games.json');
@@ -41,6 +44,11 @@ try {
   // Retain current family decisions and corrections for titles that still match.
   writeFileSync(join(temp, 'src/data/family-reviews.json'),
     JSON.stringify(Object.fromEntries(expected.map(slug => [slug, latest[slug]]))));
+  // Never restore a listing dropped, reassigned or revised since an archive.
+  const retained = Object.entries(currentListings).filter(([slug, row]) =>
+    published.has(slug) && !withdrawals.has(slug) && !latest[slug] &&
+    archivedListings[slug]?.section === row.section && archivedListings[slug].fingerprint === row.fingerprint);
+  writeFileSync(join(temp, 'src/data/section-listings.json'), JSON.stringify(Object.fromEntries(retained)));
   writeFileSync(join(temp, 'src/data/withdrawn-games.json'), JSON.stringify([...withdrawals]));
   const env = { ...process.env };
   for (const key of Object.keys(env)) if (/SUPABASE|UPSTASH|WEBHOOK|JOY_SCORE_CATALOG/i.test(key)) delete env[key];
@@ -63,6 +71,7 @@ try {
   await page.route('**/*', r => r.request().url().startsWith(origin + '/') ? r.continue() : r.abort());
   await page.addInitScript(({ removed, revision, expected }) => {
     localStorage.setItem('joy-studio-favorites-v1', JSON.stringify([removed, expected[0]]));
+    localStorage.setItem('joy-studio-recent-v1', JSON.stringify([removed, expected[0]]));
     sessionStorage.setItem('joy-studio-discovery-v1', JSON.stringify({
       revision, current: [removed, ...expected.slice(0, 11)], remaining: expected.slice(11),
     }));
@@ -71,10 +80,20 @@ try {
   await page.locator('#favorites-grid a').waitFor({ timeout: 6000 });
   assert.equal(await page.locator('#favorites-grid a').count(), 1);
   assert.equal(await page.locator('#favorites-grid a').getAttribute('href'), '/games/' + expected[0]);
+  await page.locator('#recent-games a').waitFor({ state: 'attached' });
+  assert.equal(await page.locator('#recent-games a').count(), 1);
+  assert.equal(await page.locator('#recent-games a').getAttribute('href'), '/games/' + expected[0] + '/');
   assert.equal(await page.locator('a[href="/games/' + removed + '"]').count(), 0);
+  await page.locator('#favorites-clear-unavailable').click();
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('joy-studio-favorites-v1'))), [expected[0]]);
   if (expected.length >= 24) {
     await page.waitForFunction(() => !sessionStorage.getItem('joy-studio-discovery-v1'));
   }
+  await page.goto(origin + '/games/');
+  assert.ok(!Object.hasOwn(JSON.parse(await page.locator('.directory').getAttribute('data-guide')), removed));
+  await page.locator('#game-query').fill(original.find(g => g.slug === removed).title);
+  await page.locator('#search-status').getByText(/found/).waitFor();
+  assert.equal(await page.locator('a[href="/games/' + removed + '"]').count(), 0);
   console.log(JSON.stringify({ removed, retained: expected.length, elapsedMs: Math.round(performance.now() - start) }));
 } finally {
   await browser?.close();

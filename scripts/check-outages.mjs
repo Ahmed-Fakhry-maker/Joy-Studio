@@ -25,6 +25,7 @@ try {
     traffic[context].add((url.origin === origin ? 'self' : url.origin) + ' ' + kind);
     if (url.origin === origin && !url.pathname.startsWith('/api/') &&
         (['document', 'script', 'stylesheet', 'image'].includes(kind) ||
+         url.pathname === '/favicon.svg' || url.pathname === '/categories.svg' ||
          (kind === 'fetch' && /^\/catalog\/[a-f0-9]{16}\.json$/.test(url.pathname)))) {
       return route.continue();
     }
@@ -35,6 +36,7 @@ try {
     }
     if (url.origin === provider && kind === 'document' && context === 'game') {
       frames++;
+      if (!outage) return route.fulfill({ contentType: 'text/html', body: '<button>Recovered game</button>' });
       return route.abort();
     }
     errors.push(req.url());
@@ -81,12 +83,6 @@ try {
   await page.locator('#favorites-grid .missing-art').waitFor();
   await checkImages();
   const discover = page.locator('#discover-games');
-  if (await page.locator('.catalog-links').count()) {
-    await page.locator('.catalog-links summary').click();
-    const links = page.locator('.catalog-links a');
-    assert.ok(await links.count() > 12);
-    assert.ok(await links.last().isVisible());
-  }
   if (await discover.isVisible()) {
     await Promise.all([page.waitForEvent('load'), discover.click()]);
     await page.locator('#discovery-status').getByText(/12 different games/).waitFor();
@@ -104,7 +100,24 @@ try {
   assert.ok(await page.locator('#player-reload').isVisible());
   assert.ok(await page.locator('.related-games .game-card').first().isVisible());
   await page.locator('.play-heading a').click();
-  await page.locator('#discovery-grid a').first().waitFor();
+  await page.locator('#directory-grid a').first().waitFor();
+  await checkImages();
+  await page.locator('#game-query').fill(title);
+  await page.locator('#search-results .missing-art').first().waitFor();
+  assert.equal(await page.locator('#search-results a').first().getAttribute('href'), href);
+  await page.locator('#search-clear').click();
+  await page.locator('#directory-grid a').first().waitFor();
+  // Recheck artwork and play independently after a simulated transient
+  // failure. A frame load event alone is insufficient evidence of recovery.
+  failedImage = '';
+  outage = false;
+  await page.goto(origin + href);
+  await page.waitForFunction(() => document.querySelector('.player-cover img')?.naturalWidth > 0);
+  assert.equal(await page.locator('.player-cover.missing-art').count(), 0);
+  assert.equal(frames, 1);
+  await page.locator('#player-start').click();
+  await page.frameLocator('#game-frame').getByText('Recovered game').waitFor();
+  assert.equal(frames, 2);
   assert.deepEqual(errors, []);
   console.log('Outage checks passed.', { site: [...traffic.site], frame: [...traffic.game] });
 } finally {

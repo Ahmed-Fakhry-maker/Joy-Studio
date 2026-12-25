@@ -1,6 +1,9 @@
-import { catalog } from '../../lib/catalog';
-export { GET } from './discovery.json';
+import type { APIRoute } from 'astro';
+import { catalogs } from '../../lib/catalog';
 
 export function getStaticPaths() {
-  return [{ params: { revision: catalog.revision } }];
+  return Object.values(catalogs).filter(c => c.games.length).map(({ revision, discovery }) =>
+    ({ params: { revision }, props: { discovery } }));
 }
+
+export const GET: APIRoute = ({ props }) => Response.json(props.discovery);

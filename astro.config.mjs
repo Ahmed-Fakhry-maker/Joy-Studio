@@ -6,6 +6,7 @@ import hosting from './vercel.json' with { type: 'json' };
 
 // Keep Pages and local preview aligned with the Vercel production headers.
 const headers = Object.fromEntries(hosting.headers[0].headers.map(({ key, value }) => [key, value]));
+export const publicSite = 'https://joy-studio-three.vercel.app';
 
 // Inject tools only into the dev server. The explicit backend configuration
 // reuses the score handlers without putting a Worker in the public build.
@@ -41,6 +42,7 @@ export function extraRoutes(backend = false) {
 }
 
 export default defineConfig({
+  site: publicSite,
   output: 'static',
   image: { service: passthroughImageService() },
   vite: { plugins: [tailwind()] },

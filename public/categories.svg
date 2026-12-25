@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="512" viewBox="0 0 320 256">
+  <title>Joy Studio game categories</title>
+  <!-- VectorCraft artwork. Each named group uses a local 64 by 64 viewBox. -->
+  <g transform="translate(0 0)">
+    <g id="action">
+      <path d="M29 6L51 6L39 24L57 24L20 59L13 59L22 38L7 38Z" fill="#FF884F" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M26 5L47 5L33 23L51 23L13 59L20 35L6 35Z" fill="#FFD84F" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M29 12L21 24" fill="none" stroke="#FFFCED" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M52 38L55 44L61 46L55 48L52 55L50 48L44 46L50 44Z" fill="#FFFCED" stroke="#17132B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(64 0)">
+    <g id="adventure">
+      <circle cx="47" cy="21" r="9" fill="#FFD84F" stroke="#17132B" stroke-width="3.5"/>
+      <path d="M27 28L27 5" fill="none" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M27 5L39 9L27 14Z" fill="#FF526C" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M4 53L27 19L48 53Z" fill="#45EAD4" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M16 35L27 19L38 35L31 33L27 39L22 33Z" fill="#FFFCED" stroke="#17132B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M28 54L45 31L60 54Z" fill="#BDFA57" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M12 59L51 59" fill="none" stroke="#FFD84F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(128 0)">
+    <g id="arcade">
+      <path d="M27 40L19 19L26 16L35 37Z" fill="#FFFCED" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="21" cy="16" r="12" fill="#FF526C" stroke="#17132B" stroke-width="3.5"/>
+      <path d="M15 15C15.667 11.667 17.667 10 21 10" fill="none" stroke="#FFFCED" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M40 29h11v9h-11Z" fill="#FFD84F" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M5 44L11 35L53 35L59 44L59 53C59 56.333 57.333 58 54 58L10 58C6.667 58 5 56.333 5 53Z" fill="#4F3CA9" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M5 45L11 35L53 35L59 45Z" fill="#9E84FF" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M13 51L22 51" fill="none" stroke="#45EAD4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="49" cy="51" r="2.7" fill="#FFD84F" stroke="none"/>
+    </g>
+  </g>
+  <g transform="translate(192 0)">
+    <g id="board">
+      <path d="M7 14L50 5L58 49L56 54L13 60L7 20Z" fill="#4F3CA9" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M6 13L50 5L58 49L14 57Z" fill="#FFFCED" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M8 14L21 12L24 25L11 27ZM36 9L49 7L51 20L38 22ZM24 25L38 22L41 37L26 39ZM13 42L26 39L29 53L16 55ZM41 37L54 34L56 48L43 50Z" fill="#9E84FF" stroke="none"/>
+      <circle cx="33" cy="31" r="11" fill="#FF526C" stroke="#17132B" stroke-width="3.5"/>
+      <path d="M28 30C28.667 27.333 30.667 26 34 26" fill="none" stroke="#FFFCED" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(256 0)">
+    <g id="card">
+      <path d="M5 15L33 5L47 45L18 55Z" fill="#55BCFF" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M23 7L58 16L47 59L12 50Z" fill="#FFFCED" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M32 46C28 41 20 32 24 26C27.333 22 31.333 22.333 36 27C41.333 24.333 45 25.333 47 30C49 37 40 42 32 46Z" fill="#FF526C" stroke="#17132B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="28" cy="16" r="2.6" fill="#FF526C" stroke="none"/>
+      <circle cx="43" cy="50" r="2.6" fill="#FF526C" stroke="none"/>
+    </g>
+  </g>
+  <g transform="translate(0 64)">
+    <g id="casino">
+      <circle cx="32" cy="32" r="27" fill="#FF526C" stroke="#17132B" stroke-width="3.5"/>
+      <path d="M27 7L37 7L35 18L29 18ZM27 57L37 57L35 46L29 46ZM7 27L7 37L18 35L18 29ZM57 27L57 37L46 35L46 29ZM11 18L18 11L25 20L20 25ZM46 11L53 18L44 25L39 20ZM11 46L18 53L25 44L20 39ZM46 53L53 46L44 39L39 44Z" fill="#FFFCED" stroke="none"/>
+      <circle cx="32" cy="32" r="17" fill="#FFD84F" stroke="#17132B" stroke-width="3.5"/>
+      <path d="M32 20L41 32L32 44L23 32Z" fill="#17132B" stroke="none"/>
+    </g>
+  </g>
+  <g transform="translate(64 64)">
+    <g id="casual">
+      <path d="M21 16C17 1 47 1 43 16C57 9 66 34 51 35C65 45 46 62 39 51C37 64 14 60 19 47C4 51 0 29 13 28C4 19 14 10 21 16Z" fill="#FF88CC" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="32" cy="32" r="17" fill="#FFD84F" stroke="#17132B" stroke-width="3.5"/>
+      <path d="M26 27L26 30M38 27L38 30M26 36C30 41.333 34 41.333 38 36" fill="none" stroke="#17132B" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(128 64)">
+    <g id="educational">
+      <path d="M13 26L13 44C25.667 54.667 38.333 54.667 51 44L51 27Z" fill="#9E84FF" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M56 24L56 45" fill="none" stroke="#FFD84F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="56" cy="46" r="4" fill="#FFD84F" stroke="#17132B" stroke-width="2.5"/>
+      <path d="M3 22L32 8L61 22L32 36Z" fill="#55BCFF" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M33 21L55 26" fill="none" stroke="#FFD84F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="32" cy="21" r="4" fill="#FFD84F" stroke="#17132B" stroke-width="2.5"/>
+    </g>
+  </g>
+  <g transform="translate(192 64)">
+    <g id="music">
+      <path d="M18 40L18 13L54 5L54 43L47 44L47 23L25 28L25 49L18 50ZM25 19L25 21L47 16L47 14Z" fill="#45EAD4" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="16" cy="48" r="11" fill="#FF88CC" stroke="#17132B" stroke-width="3.5"/>
+      <circle cx="45" cy="42" r="11" fill="#FF88CC" stroke="#17132B" stroke-width="3.5"/>
+      <path d="M11 47L15 44M40 41L44 38" fill="none" stroke="#FFFCED" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(256 64)">
+    <g id="puzzle">
+      <path d="M7 18L22 18C15 0 44 0 37 18L47 18L47 31C64 23 64 52 47 45L47 57L33 57C41 40 12 40 19 57L7 57Z" fill="#BDFA57" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M15 35L15 25L23 25" fill="none" stroke="#FFFCED" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M9 43L14 45L16 55L9 55ZM36 55L45 47L45 55Z" fill="#45EAD4" stroke="none"/>
+    </g>
+  </g>
+  <g transform="translate(0 128)">
+    <g id="racing">
+      <path d="M6 9L12 7L24 57L17 59Z" fill="#FFD84F" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M12 11C31 0 38 18 54 7L60 37C44 48 35 30 19 41Z" fill="#FFFCED" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M13 12C16.333 10 19.667 9 23 9L25 19L16 22ZM25 19L36 21L39 31L27 29ZM34 9L45 11L47 21L36 21ZM47 21L55 18L58 28L49 31ZM17 31L27 29L29 38L20 40ZM39 31L49 31L51 41L41 40Z" fill="#17132B" stroke="none"/>
+      <path d="M33 49L52 49M31 56L43 56" fill="none" stroke="#FF526C" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(64 128)">
+    <g id="role-playing">
+      <path d="M6 14L32 5L58 14C58 35 52 49 32 60C12 49 6 35 6 14Z" fill="#FFD84F" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M14 20L32 13L50 20C48.667 34 42.667 44.333 32 51C21.333 44.333 15.333 34 14 20Z" fill="#9E84FF" stroke="#17132B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M32 17L43 30L32 45L21 30Z" fill="#FFFCED" stroke="#17132B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M32 20L41 30L32 42Z" fill="#45EAD4" stroke="none"/>
+    </g>
+  </g>
+  <g transform="translate(128 128)">
+    <g id="simulation">
+      <path d="M5 18C5 11.333 8.333 8 15 8L49 8C55.667 8 59 11.333 59 18L59 46C59 52.667 55.667 56 49 56L15 56C8.333 56 5 52.667 5 46Z" fill="#9E84FF" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M16 21L48 21M16 42L48 42" fill="none" stroke="#17132B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="39" cy="21" r="8" fill="#45EAD4" stroke="#17132B" stroke-width="3"/>
+      <circle cx="25" cy="42" r="8" fill="#FFD84F" stroke="#17132B" stroke-width="3"/>
+    </g>
+  </g>
+  <g transform="translate(192 128)">
+    <g id="sports">
+      <circle cx="32" cy="32" r="27" fill="#FF884F" stroke="#17132B" stroke-width="3.5"/>
+      <path d="M12 14C26.667 20.667 39.667 33 51 51M12 49C20 35.667 33.333 24 52 14M6 31C22 37.667 30.333 46.667 31 58M32 6C32 22 40.667 31 58 33" fill="none" stroke="#17132B" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M19 17L24 14" fill="none" stroke="#FFFCED" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(256 128)">
+    <g id="strategy">
+      <path d="M12 7L21 7L21 16L27 16L27 7L37 7L37 16L43 16L43 7L52 7L52 24L44 30L47 47L17 47L20 30L12 24Z" fill="#9E84FF" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M14 45L50 45L56 56L8 56Z" fill="#FFFCED" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M19 29L45 29" fill="none" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M32 23L38 30L32 39L26 30Z" fill="#FFD84F" stroke="#17132B" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(0 192)">
+    <g id="word">
+      <path d="M23 10L56 7L60 44L28 48Z" fill="#45EAD4" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M45 16L52 29M52 16L44 29" fill="none" stroke="#17132B" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M11 12L40 19L34 58L4 51Z" fill="#FFD84F" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M13 43L25 24L29 46M17 37L28 39" fill="none" stroke="#17132B" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(64 192)">
+    <g id="all">
+      <path d="M7 7h20v20h-20Z" fill="#45EAD4" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M43 4L57 18L43 32L29 18Z" fill="#FF88CC" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M36 36h20v20h-20Z" fill="#9E84FF" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="17" cy="46" r="11" fill="#FFD84F" stroke="#17132B" stroke-width="3.5"/>
+    </g>
+  </g>
+  <g transform="translate(128 192)">
+    <g id="games">
+      <path d="M10 27L32 10L54 27L54 55L10 55Z" fill="#BDFA57" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M4 26L32 4L60 26L55 33L32 15L9 33Z" fill="#45EAD4" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M32 49C21.333 42.333 17.667 36.667 21 32C24.333 28 28 28.333 32 33C36 28.333 39.667 28 43 32C46.333 36.667 42.667 42.333 32 49Z" fill="#FF526C" stroke="#17132B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(192 192)">
+    <g id="unrated">
+      <path d="M7 23C7 11.667 13.333 6 26 6L38 6C50.667 6 57 11.667 57 23L57 33C57 44.333 51 50 39 50L23 59L23 50C12.333 50 7 44.333 7 33Z" fill="#FFD84F" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M24 22C25 12 42 12 40 23C39 29 32 27 32 33" fill="none" stroke="#17132B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="32" cy="41" r="3" fill="#17132B" stroke="none"/>
+    </g>
+  </g>
+  <g transform="translate(256 192)">
+    <g id="adults">
+      <path d="M6 14L32 5L58 14C58 35 52 49 32 60C12 49 6 35 6 14Z" fill="#FF526C" stroke="#17132B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M14 25L19 21L19 40M45 26L52 26M48.5 22.5L48.5 29.5" fill="none" stroke="#FFFCED" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M39 25C39 18 28 18 28 25C28 32 39 32 39 25ZM40 36C40 28 27 28 27 36C27 43 40 43 40 36Z" fill="none" stroke="#FFFCED" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

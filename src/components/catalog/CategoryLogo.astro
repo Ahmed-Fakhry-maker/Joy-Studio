@@ -1,0 +1,7 @@
+---
+interface Props { name: string }
+const id = Astro.props.name.toLowerCase() || 'all';
+---
+<svg class="category-logo" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false">
+  <use href={`/categories.svg#${id}`} />
+</svg>

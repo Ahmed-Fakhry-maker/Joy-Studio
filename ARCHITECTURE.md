@@ -7,25 +7,29 @@ The default Astro 7 build is static. Tailwind 4 runs through Vite and scans only
 ```mermaid
 flowchart TD
   Import["Bundled provider records"] --> Validate["Validate fields and URLs"]
-  Reviews["Family reviews"] --> Match{"Review matches?"}
+  Reviews["Family reviews and separate section listings"] --> Match{"Section, age and fingerprint match?"}
   Validate --> Match
   Match -->|No| Hold["Withhold title"]
-  Match -->|Yes| Snapshot["Approved revision"]
-  Snapshot --> Pages["Home and game pages"]
+  Match -->|Yes| Snapshot["Revision for each section"]
+  Snapshot --> Pages["Family home, separate directories, players and sitemap"]
   Snapshot --> Feed["Discovery feeds"]
   Pages -->|Play| Frame["GameArter frame"]
   Feed --> Saved["Restore eligible saved games"]
 ```
 
-`src/lib/publication.ts` rejects duplicate IDs or slugs, missing fields and unexpected provider URLs. The source contains 128 provider records imported through the GameArter catalog. A record must be published, outside the lab, carry numeric age guidance below 18 and match a dated review. A fingerprint binds the editorial decision to the title, provider, URLs, content, controls, age and provider update metadata. A changed fingerprint withholds the game even if its slug stays the same. The review description replaces imported copy on public surfaces.
+`src/lib/publication.ts` rejects duplicate IDs or slugs, missing fields and unexpected provider URLs. Each published record must be outside the lab and match a recorded decision. Family requires a dated review with numeric age guidance below 18. Separate listings allow Unrated for unknown or under-18 ages and Adults for ages 18 and up. A fingerprint binds the decision to the title, provider, URLs, content, controls, age and update metadata. A change suspends that listing. Nothing moves between sections automatically.
 
-The full provider record and review fingerprints remain build inputs. Each discovery record exposes a slug, title, editorial description, image URL and provider age. The content revision names the browser feed. Session data never supplies game records. Old favorites are matched against the current catalog. HTTP failures leave existing navigation intact.
+The home page and legacy discovery feed use Family. Each directory and player uses its own section's revision. A notice on Unrated and Adults defers third-party images until acknowledgement. This is a browser prompt on public static pages. It provides no server-side access restriction or proof of age. Favorites and recent activity use section-specific storage keys.
+
+The full provider record and review fingerprints remain build inputs. Each discovery record exposes a slug, title, editorial description, image URL, provider age and approved genre labels. The content revision names the browser feed. Search, favorites and discovery share a request per document and verify the returned records against the page revision. Failures clear the pending request for retry and keep static navigation available. Only a successful lookup enables removal of unavailable favorites.
+
+`src/lib/directory.ts` builds alphabetical pages and genre routes from the approved index. The sitemap uses the same routes. The UI keeps free-text searches and focused cards in browser history. Sharing uses only a canonical page URL. Recommendations prioritize shared metadata and order equally relevant games by a stable value derived from both slugs.
 
 ### Publication and rollback
 
 The dated [Phase 2 release record](PHASE2_REVIEW.md) covers capacity, external requests, outages and rollback. Keep `src/data/withdrawn-games.json` separate from provider imports. A listed slug is withheld even if a past editorial review matches. The optional score catalog uses the same static eligibility check before any database result can be displayed.
 
-- The editor checks the source and maintains review records. The product owner chose a family audience on 23 December 2026. The initial 12 selections are based on provider metadata. They require live checks of games, ads and outgoing links before publishing.
+- The editor maintains review records and separate section listings. On 25 December 2026 the owner expanded the original family audience to three sections. Live checks of games, ads and outgoing links remain part of release review.
 - The publisher verifies embed permission, audience terms, consent behavior and seller records for the hostname. Record the program, approval date, tested hostname and reviewer without secrets. Contact [GameArter](mailto:contact@gamearter.com) as needed. See the [partner information](https://www.gamearter.com/partners), [terms](https://www.gamearter.com/terms-of-use) and [privacy policy](https://www.gamearter.com/privacy-policy). No direct contact or account approval is assumed.
 - Game images make third-party requests during browsing. The player loads a sandboxed frame only on Play. Provider ads and storage can then operate inside it. Keep the lower-left controls accessible. The family guide distinguishes content guidance from the provider’s supervision rules.
 - The release owner records the revision, file count, test evidence and withdrawal list. Verify Pages settings and replace the full static output after approval. Rebuild an earlier revision with current withdrawals for rollback. Recheck stale URLs and cached links before reopening.

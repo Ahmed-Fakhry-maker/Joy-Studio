@@ -1,0 +1,38 @@
+<section id="favorites" hidden tabindex="-1" aria-labelledby="favorites-heading">
+  <div class="section-heading">
+    <div><span class="eyebrow">YOUR SAVED PICKS</span><h2 id="favorites-heading">Favorites<span class="accent">.</span></h2></div>
+    <span class="tag" id="favorites-count">0 saved games</span>
+  </div>
+  <p class="notice">Saved on this browser, ready to play across every discovery group.</p>
+  <p id="favorites-status" class="notice" role="status" aria-live="polite"></p>
+  <button type="button" id="favorites-retry" hidden>Try loading favorites again</button>
+  <button type="button" id="favorites-clear-unavailable" class="small-button" hidden>Remove unavailable favorites</button>
+  <div class="game-catalog" id="favorites-grid"></div>
+  <div class="library-tools">
+    <details>
+      <summary>Move favorites</summary>
+      <p class="notice">Save a JSON file or merge favorites from another browser. Files stay on your device.</p>
+      <div class="action-row">
+        <button type="button" class="small-button" id="export-saves">Export favorites</button>
+        <button type="button" class="small-button" id="import-saves">Import favorites</button>
+        <input id="saves-file" type="file" accept=".json,application/json" hidden />
+      </div>
+      <p id="transfer-status" class="notice" role="status"></p>
+      <div id="transfer-preview" hidden>
+        <ul id="transfer-titles"></ul>
+        <div class="action-row">
+          <button type="button" id="merge-saves">Merge favorites</button>
+          <button type="button" class="small-button" id="cancel-merge">Cancel</button>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>Recently played</summary>
+      <p class="notice">Keep up to 10 game links on this browser after you press Play game. Reopening a game does not restore progress. Turning this off deletes the list.</p>
+      <label class="check-label"><input type="checkbox" id="remember-games" /> Remember games on this browser</label>
+      <p id="recent-status" class="notice" role="status"></p>
+      <ol id="recent-games"></ol>
+      <button type="button" class="small-button" id="clear-recent" hidden>Clear recent games</button>
+    </details>
+  </div>
+</section>

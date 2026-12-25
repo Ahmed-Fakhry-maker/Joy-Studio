@@ -1,4 +1,6 @@
-export {};
+import { section, canBrowse } from './section';
+import { message, translate } from './language';
+import { rememberPlay } from '../lib/recent';
 
 const frame = document.querySelector<HTMLIFrameElement>('#game-frame');
 const player = document.querySelector<HTMLElement>('#game-player');
@@ -9,11 +11,15 @@ const instructions = document.querySelector<HTMLElement>('#player-instructions')
 const status = document.querySelector<HTMLElement>('#player-status');
 const start = document.querySelector<HTMLButtonElement>('#player-start');
 const intro = document.querySelector<HTMLElement>('#player-intro');
+const bar = document.querySelector<HTMLElement>('#expanded-controls');
+const label = document.querySelector<HTMLElement>('#expanded-label');
+const exit = document.querySelector<HTMLButtonElement>('#player-exit');
 
-if (frame && player && fullscreen && reload && controls && instructions && status && start && intro) {
+if (frame && player && fullscreen && reload && controls && instructions && status && start && intro && bar && label && exit) {
   start.hidden = false;
   start.addEventListener('click', () => {
-    if (!frame.dataset.src) return;
+    if (!canBrowse() || !frame.dataset.src) return;
+    rememberPlay(start.dataset.slug, section);
     for (const button of [fullscreen, reload, controls]) button.hidden = false;
     // Cross-origin frames can fire load even when the game is unavailable.
     // Keep the instructions and recovery controls independent of that event.
@@ -21,7 +27,7 @@ if (frame && player && fullscreen && reload && controls && instructions && statu
     controls.setAttribute('aria-expanded', 'true');
     intro.hidden = true;
     player.hidden = false;
-    status.textContent = 'Opening the game on GameArter…';
+    message(status!, 'Opening the game on GameArter…');
     frame.src = frame.dataset.src;
     frame.focus();
   }, { once: true });
@@ -30,30 +36,65 @@ if (frame && player && fullscreen && reload && controls && instructions && statu
     controls.setAttribute('aria-expanded', String(!instructions.hidden));
   });
   reload.addEventListener('click', () => {
-    if (!window.confirm('Restart this game? Unsaved progress may be lost.')) return;
+    if (!window.confirm(translate('Restart this game? Unsaved progress may be lost.'))) return;
     // Reassigning src also works for provider frames on another origin.
     frame.src = frame.src;
-    status.textContent = 'Restarting game. Unsaved progress may be reset.';
+    message(status!, 'Restarting game. Unsaved progress may be reset.');
+    frame.focus();
   });
   frame.addEventListener('load', () => {
-    if (!player.hidden) status.textContent = 'If the game does not start, use Reload game or choose another title.';
+    if (!player.hidden) message(status!, 'If the game does not start, use Reload game or choose another title.');
+  });
+  // Keep the frame mounted. Moving it into a dialog would restart the game.
+  const background: HTMLElement[] = [];
+  const setExpanded = (mode: 'native' | 'window' | null) => {
+    const fallback = mode === 'window';
+    const active = mode !== null;
+    player.classList.toggle('window-player', fallback);
+    document.documentElement.classList.toggle('window-playing', fallback);
+    if (fallback) {
+      for (let node: HTMLElement | null = player; node?.parentElement && node !== document.body; node = node.parentElement) {
+        for (const sibling of node.parentElement.children) {
+          if (sibling instanceof HTMLElement && sibling !== node && !sibling.inert) {
+            sibling.inert = true;
+            background.push(sibling);
+          }
+        }
+      }
+    } else {
+      for (const sibling of background.splice(0)) sibling.inert = false;
+    }
+    bar.hidden = !active;
+    message(label!, fallback ? 'Fullscreen unavailable. Fitting to window.' : 'Fullscreen');
+    message(exit!, fallback ? 'Exit expanded view' : 'Exit fullscreen');
+    fullscreen.setAttribute('aria-pressed', String(active));
+    message(status!, active ? label.dataset.message! : 'Back to the game page.');
+    (active ? exit : fullscreen).focus();
+  };
+  const closeExpanded = async () => {
+    if (player.classList.contains('window-player')) setExpanded(null);
+    else if (document.fullscreenElement === player) {
+      try { await document.exitFullscreen(); }
+      catch { message(label!, 'Press Escape to exit fullscreen.'); }
+    }
+  };
+  exit.addEventListener('click', closeExpanded);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !bar.hidden) void closeExpanded();
   });
   fullscreen.addEventListener('click', async () => {
-    if (!player.requestFullscreen) {
-      status.textContent = 'Fullscreen is not supported in this browser.';
-      return;
-    }
+    if (!bar.hidden) return closeExpanded();
     try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await player.requestFullscreen();
+      if (!player.requestFullscreen || !document.fullscreenEnabled) return setExpanded('window');
+      await player.requestFullscreen();
     } catch {
-      status.textContent = 'Fullscreen could not open. Try again or use the game’s own fullscreen control.';
+      setExpanded('window');
     }
   });
   document.addEventListener('fullscreenchange', () => {
-    const active = document.fullscreenElement === player;
-    fullscreen.textContent = active ? 'Exit fullscreen' : 'Fullscreen';
-    fullscreen.setAttribute('aria-pressed', String(active));
-    status.textContent = active ? 'Fullscreen opened. Press Escape to exit.' : 'Fullscreen closed.';
+    if (document.fullscreenElement === player) setExpanded('native');
+    else if (!document.fullscreenElement && !bar.hidden && !player.classList.contains('window-player')) {
+      setExpanded(null);
+    }
   });
 }

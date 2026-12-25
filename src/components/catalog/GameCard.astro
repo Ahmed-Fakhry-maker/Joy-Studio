@@ -1,17 +1,22 @@
 ---
 import type { Game } from '../../lib/types';
+import type { DiscoveryGame } from '../../lib/discovery';
+import { gamePath, type Section } from '../../lib/sections';
 interface Props {
-  game: Game;
+  section?: Section;
+  game: Game | DiscoveryGame;
 }
-const { game } = Astro.props;
+const { game, section = 'games' } = Astro.props;
+const age = 'provider_metadata' in game ? game.provider_metadata.min_age : game.age;
 ---
 
 <article class="game-card-shell">
-<a class="game-card" href={`/games/${game.slug}`}>
-  <div class="game-art"><span class="card-label">{typeof game.provider_metadata.min_age === 'number' ? `AGES ${game.provider_metadata.min_age}+` : 'AGE UNKNOWN'}</span>
+<a class="game-card" href={gamePath(game.slug, section)}>
+  <div class="game-art"><span class="card-label">{typeof age === 'number' ? `AGES ${age}+` : 'AGE UNKNOWN'}</span>
     {game.thumbnail_url ? (
       <img
-        src={game.thumbnail_url}
+        src={section === 'games' ? game.thumbnail_url : undefined}
+        data-cover={section === 'games' ? undefined : game.thumbnail_url}
         alt=""
         width="580"
         height="290"
@@ -26,7 +31,7 @@ const { game } = Astro.props;
     )}
   </div>
   <div class="game-card-content">
-    <div>
+    <div lang="en" dir="auto">
       <h3>{game.title}</h3>
       <p>{game.description}</p>
     </div>

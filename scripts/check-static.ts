@@ -2,7 +2,10 @@ import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
-import { catalog } from '../src/lib/catalog';
+import { catalog, catalogs, directories, playerPaths } from '../src/lib/catalog';
+import { sections } from '../src/lib/sections';
+import { genres } from '../src/lib/directory';
+import { gzipSync } from 'node:zlib';
 import hosting from '../vercel.json';
 import withdrawn from '../src/data/withdrawn-games.json';
 
@@ -31,7 +34,7 @@ for (const file of paths) {
   total += bytes;
   if (bytes > largest.bytes) largest = { path: file, bytes };
   for (const slug of withdrawn as string[]) {
-    const path = new RegExp(`/games?/${slug}(?:[^a-z0-9-]|$)`);
+    const path = new RegExp(`/(?:games?|unrated|adults)/${slug}(?:[^a-z0-9-]|$)`);
     assert.doesNotMatch('/' + file, path);
     if (/\.(html|json|xml|js|txt)$/.test(file)) {
       const text = read(file);
@@ -56,30 +59,73 @@ for (const file of paths) {
 }
 assert.deepEqual(new Set(scripts?.split(/\s+/)), new Set(['script-src', "'self'", ...inlineHashes]),
   'Review any changed inline scripts and update the approved hashes in vercel.json.');
-const expected = new Set(catalog.games.map(g => g.slug));
-assert.ok(expected.size, 'Refusing an empty release');
-assert.deepEqual(new Set(paths.filter(p => p.startsWith('games/') && p.endsWith('/index.html'))
-  .map(p => p.split('/')[1])), expected);
-for (const feed of ['discovery', catalog.revision]) {
-  assert.deepEqual(JSON.parse(read(`catalog/${feed}.json`)), catalog.discovery);
+const expected = new Set(playerPaths);
+assert.ok(catalog.games.length, 'Refusing an empty family catalog');
+assert.deepEqual(JSON.parse(read('catalog/discovery.json')), catalog.discovery);
+for (const c of Object.values(catalogs)) {
+  if (c.games.length) assert.deepEqual(JSON.parse(read(`catalog/${c.revision}.json`)), c.discovery);
 }
-const links = (html: string) => [...html.matchAll(/<a\b[^>]*?href="\/games\/([^"/?#]+)/g)].map(m => m[1]);
-const reachable = new Set(links(read('index.html')));
-for (const slug of reachable) {
-  assert.ok(expected.has(slug), `Unexpected game link: ${slug}`);
-  for (const next of links(read(`games/${slug}/index.html`))) reachable.add(next);
+const links = (html: string) => [...html.matchAll(/<a\b[^>]*?href="(\/(?:games|unrated|adults)\/[^"/?#]+)\/?"/g)].map(m => m[1] + '/');
+const logos = [...read('categories.svg').matchAll(/<g id="([^"]+)">([\s\S]*?)<\/g>/g)];
+assert.deepEqual(logos.map(m => m[1]).sort(), [...genres.map(g => g.toLowerCase()), 'all', ...sections].sort());
+assert.equal(new Set(logos.map(m => m[2])).size, logos.length, 'Duplicate category artwork');
+for (const page of directories) {
+  const html = read(page.path.slice(1) + 'index.html');
+  assert.deepEqual([...html.matchAll(/href="\/categories\.svg#([^"]+)"/g)].map(m => m[1]),
+    [...sections, ...page.filters.map(g => g.toLowerCase() || 'all')], page.path);
+  assert.deepEqual(links(html), page.games.map(g => `/${page.section}/${g.slug}/`), page.path);
+  if (page.section !== 'games') {
+    assert.ok(html.includes('id="section-gate"'), page.path);
+    assert.doesNotMatch(html, /<img\b[^>]*\ssrc="https:\/\/www\.gamearter\.com/);
+  }
 }
-for (const game of catalog.games) {
-  const html = read(`games/${game.slug}/index.html`);
+// Crawl only anchors present before JavaScript runs, including pagination.
+const pages = new Set(['/']);
+const canonical = new Set<string>();
+const titles = new Set<string>();
+const descriptions = new Set<string>();
+for (const path of pages) {
+  const html = read(path.slice(1) + 'index.html');
+  for (const [, href] of html.matchAll(/<a\b[^>]*?href="(\/(?!\/)[^"#?]*)/g)) {
+    pages.add(href!.replace(/\/?$/, '/'));
+  }
+  const url = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert.equal(url, 'https://joy-studio-three.vercel.app' + path, path);
+  canonical.add(url);
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(title && !titles.has(title), 'Missing or duplicate title at ' + path);
+  assert.ok(description && !descriptions.has(description), 'Missing or duplicate description at ' + path);
+  titles.add(title);
+  descriptions.add(description);
+}
+assert.deepEqual(pages, new Set(['/', '/families/', ...directories.map(d => d.path),
+  ...playerPaths]));
+assert.deepEqual(new Set(paths.filter(p => p.endsWith('.html'))),
+  new Set(['404.html', ...[...pages].map(p => p.slice(1) + 'index.html')]));
+const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+assert.equal(locations.length, canonical.size);
+assert.deepEqual(new Set(locations), canonical);
+const reachable = new Set([...pages].filter(p => /^\/(games|unrated|adults)\/[^/]+\/$/.test(p)));
+const feed = read('catalog/discovery.json');
+console.log(JSON.stringify({ pages: pages.size, directories: directories.length,
+  indexBytes: Buffer.byteLength(feed), gzipBytes: gzipSync(feed).length }));
+for (const section of sections) for (const game of catalogs[section].games) {
+  const html = read(`${section}/${game.slug}/index.html`);
+  if (section !== 'games') {
+    assert.ok(html.includes('id="section-gate"') && html.includes('id="section-accept"'), game.slug);
+    assert.doesNotMatch(html, /<img\b[^>]*\ssrc="https:\/\/www\.gamearter\.com/);
+  }
   assert.ok(html.includes(`data-src="${game.embed_url}"`), game.slug);
   assert.doesNotMatch(html, /<iframe\b[^>]*\ssrc=/);
-  assert.ok(html.includes('id="player-start"') && html.includes('For families'));
+  assert.ok(html.includes('id="player-start"') && html.includes(section === 'games' ? 'For families' : 'Before you play'));
   assert.ok(html.includes('Scores and progress stay inside the game.'));
   assert.doesNotMatch(html, /aria-label="Leaderboard"|Casual leaderboard|Provider leaderboard/);
   const notice = html.indexOf('id="play-notice"');
   assert.ok(notice >= 0 && notice < html.indexOf('id="player-start"'));
-  assert.ok(html.includes(`Ages ${game.provider_metadata.min_age}+`), game.slug);
-  assert.ok(links(html).every(slug => expected.has(slug)));
+  const age = game.provider_metadata.min_age;
+  assert.ok(html.includes(age == null ? 'No provider age rating' : `Ages ${age}+`), game.slug);
+  assert.ok(links(html).every(path => path.startsWith('/' + section + '/') && expected.has(path)));
 }
 assert.deepEqual(reachable, expected);
 export const inventory = paths;

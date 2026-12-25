@@ -1,0 +1,15 @@
+---
+import { catalogs } from '../../lib/catalog';
+import CategoryLogo from './CategoryLogo.astro';
+import { sections, sectionNames, type Section } from '../../lib/sections';
+interface Props { current?: Section }
+const { current } = Astro.props;
+---
+<nav class="sections" aria-label="Game sections">
+  {sections.map(name => (
+    <a href={`/${name}/`} aria-current={name === current ? 'page' : undefined}>
+      <CategoryLogo name={name} />
+      <span>{sectionNames[name]}</span> <bdi>{catalogs[name].games.length}</bdi>
+    </a>
+  ))}
+</nav>

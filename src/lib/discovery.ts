@@ -1,3 +1,5 @@
+import { allowedAge, type Section } from './sections';
+
 export const DISCOVERY_BATCH_SIZE = 12;
 export const MAX_GAMES = 500;
 
@@ -11,6 +13,7 @@ export interface DiscoveryGame {
   description: string;
   thumbnail_url: string;
   age?: number;
+  genres?: string[];
 }
 
 export function isGamearterUrl(value: unknown): value is string {
@@ -31,7 +34,7 @@ export function isGamearterUrl(value: unknown): value is string {
 }
 
 // Keep the public discovery payload small and reject unexpected imported content.
-export function readDiscoveryGames(value: unknown): DiscoveryGame[] {
+export function readDiscoveryGames(value: unknown, section: Section = 'games'): DiscoveryGame[] {
   if (!Array.isArray(value) || value.length > MAX_GAMES)
     throw new Error('Invalid catalog');
   const slugs = new Set<string>();
@@ -47,7 +50,11 @@ export function readDiscoveryGames(value: unknown): DiscoveryGame[] {
       typeof game.description !== 'string' ||
       game.description.length > 1000 ||
       !isGamearterUrl(game.thumbnail_url) ||
-      (game.age !== undefined && (!Number.isInteger(game.age) || game.age < 0 || game.age >= 18))
+      (game.age !== undefined && !allowedAge(game.age, section)) ||
+      (section === 'adults' && game.age === undefined) ||
+      (game.genres !== undefined && (!Array.isArray(game.genres) ||
+        new Set(game.genres).size !== game.genres.length ||
+        !game.genres.every((label: unknown) => typeof label === 'string' && /^[A-Z][a-z]{1,24}(-[a-z]+)?$/.test(label))))
     )
       throw new Error('Invalid catalog game');
     slugs.add(game.slug);
@@ -57,6 +64,7 @@ export function readDiscoveryGames(value: unknown): DiscoveryGame[] {
       description: game.description,
       thumbnail_url: game.thumbnail_url,
       ...(game.age !== undefined ? { age: game.age } : {}),
+      ...(game.genres !== undefined ? { genres: game.genres } : {}),
     };
   });
 }

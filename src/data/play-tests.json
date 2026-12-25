@@ -1,0 +1,133 @@
+{
+  "bloomwire": {
+    "fingerprint": "4be8e51b17c13b53e2e28a19d1fd2d4ac7b0145de6228a1acf51d02305d24a73",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "bubble-odyssey": {
+    "fingerprint": "c2cf33d858ee9da9ce7d50dbe827dacfe7390047a34e0fe066fc9a9fac004bb4",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "delvebright": {
+    "fingerprint": "e0348d338c2516c5623a9700f3946dcef737053838588223a2336050692f7d2b",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "doubloon-dig": {
+    "fingerprint": "e72b4e697fa526a48053399866b3ec73b2950139afa91abbd7c45f91cbf882db",
+    "testedOn": "2026-12-24",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "firefly-swing": {
+    "fingerprint": "20d0eb50741affba42786d1986d79ee1f18d123dafd377dee0c164138de641f0",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "fizz-fortress": {
+    "fingerprint": "c60edbf36e98b1acd78ac3d2b459a6e890d4bdb8b0b649cfd34cd29ccc0ca86b",
+    "testedOn": "2026-12-25",
+    "inputs": { "mouse": true }
+  },
+  "fossil-fever": {
+    "fingerprint": "ab41f728e16433f82370b4e4ba4b90fd5a7095c9ad6a578e4f16323f84881dc8",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "glowmoth": {
+    "fingerprint": "708655d2961bd153b3f7663490b15e605549ef9ca2fcc8198d73897ae6341b5a",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "gulu-jelly-match": {
+    "fingerprint": "401963dd9ab2d1fe9815914a87417abe22ba1f3e16d87bc31396a757190830a5",
+    "testedOn": "2026-12-25",
+    "inputs": { "mouse": true },
+    "firstRoundSeconds": 21
+  },
+  "hampermoon": {
+    "fingerprint": "e8a302f2c01c6016ba0fb1807ce8a3186d655e23b3fc3834c1665fb327ad7675",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "lanternwick": {
+    "fingerprint": "b02f4f826a6b32bb665c158cf5d75cdae4f9e92d67970215079c8bbf0c53b4ec",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "mahjong-meadow": {
+    "fingerprint": "0738a3e6aa225492adbaf9f4df30e3505e76ab30af080ae19326bc29dc314f5a",
+    "testedOn": "2026-12-25",
+    "inputs": { "mouse": true }
+  },
+  "obby-rush": {
+    "fingerprint": "c5786d40db1578c54e563ed7d02fb66beeaddd8ee0ee5bf1f181690a16171acc",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true }
+  },
+  "plop-blocks": {
+    "fingerprint": "586f5a9a627829c73344f887fd3e68057329647608bab0c7a3aad67893b74d96",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "rock-rascal": {
+    "fingerprint": "6f623e7def46dc02bd2b7798302a618724827c513d8cea1a80c696e90d285355",
+    "testedOn": "2026-12-24",
+    "inputs": { "keyboard": true, "mouse": true },
+    "firstRoundSeconds": 30
+  },
+  "shape-shift": {
+    "fingerprint": "45057c1ee30ad15bed98ddd7e62099c3f3aece064807957734a25f9308d69064",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "sheepdog-roundup": {
+    "fingerprint": "115658bfa943e1c428a670e7ce3bb91670d2f5702099a5665f889c6e0c8c4e23",
+    "testedOn": "2026-12-25",
+    "inputs": { "mouse": true },
+    "firstRoundSeconds": 60,
+    "firstRoundMode": "Nonstop"
+  },
+  "skyway-moto": {
+    "fingerprint": "15bc9073f6a13e4c1cf82e5f9020cb9c69f4d6d9a7bc449d8a729749acf2fce8",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true }
+  },
+  "slick-slugslick-slug": {
+    "fingerprint": "eba1946d9377548e4505ec8ff42cbb43045d4b5ae61fe18600728a666fd666d5",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true },
+    "firstRoundSeconds": 31
+  },
+  "sock-swap": {
+    "fingerprint": "b6383a1c43e57869a9350b68682391c4fa35863ca3e867d99de1516231ec8fe7",
+    "testedOn": "2026-12-25",
+    "inputs": { "mouse": true }
+  },
+  "twintides": {
+    "fingerprint": "63aef520077489f2ac4b59d9aeb7780f14da8c92b43bc26b02c83aa314552283",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "udti-gaadi": {
+    "fingerprint": "ce2304d709cc18bb945ef53962699d8feb0313eb843de9df8ae31dd5f71ba85b",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true }
+  },
+  "vac-rascal": {
+    "fingerprint": "1d6bba6081317391ac9273743e7f071dd7dd28407cfe927ac27b427a6616408e",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  },
+  "word-garden": {
+    "fingerprint": "c390a58bc8249d6365d999a685b2034b7552ce0f5de6ec82f96023cffa5c3a7d",
+    "testedOn": "2026-12-25",
+    "inputs": { "mouse": true },
+    "firstRoundSeconds": 23
+  },
+  "wordtide": {
+    "fingerprint": "8a7ff565f6a9affce348c556a702260e03d187dd0a0e8916b152254c37fe551a",
+    "testedOn": "2026-12-25",
+    "inputs": { "keyboard": true, "mouse": true }
+  }
+}

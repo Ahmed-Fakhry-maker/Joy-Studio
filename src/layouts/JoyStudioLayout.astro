@@ -2,41 +2,69 @@
 interface Props {
   title: string;
   description?: string;
+  section?: Section;
 }
 const {
   title,
+  section = 'games',
   description = 'A little play goes a long way. Discover your next browser game at Joy Studio.',
 } = Astro.props;
 import '../styles/global.css';
-import { catalog } from '../lib/catalog';
+import '../styles/player-tools.css';
+import { catalogs } from '../lib/catalog';
+import type { Section } from '../lib/sections';
+const catalog = catalogs[section];
+const gated = section !== 'games';
+const canonical = Astro.site && !['/404', '/404/', '/404.html'].includes(Astro.url.pathname)
+  && new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const inGames = Astro.url.pathname.startsWith('/games/');
 ---
 
 <!doctype html>
-<html lang="en" data-catalog-revision={catalog.revision}>
+<html lang="en" dir="ltr" data-section={section} data-catalog-revision={catalog.revision}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical.href} />}
     <title>{title === 'Joy Studio' ? title : `${title} · Joy Studio`}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Joy Studio home">
+      <a class="brand" href="/" dir="ltr" aria-label="Joy Studio home">
         <span class="brand-icon" aria-hidden="true">✳</span> Joy
         <span class="brand-light">Studio</span>
       </a>
-      <a class="nav-link" href="/#games">
-        Enter the arcade <span aria-hidden="true">↗</span>
+      <button id="language" class="small-button" type="button" lang="ar" hidden>العربية</button>
+      <a class="nav-link" href={gated ? '/games/' : inGames ? '/#games' : '/games/'}>
+        {gated ? 'Family games' : inGames ? 'Discover games' : 'All games'} <span aria-hidden="true">↗</span>
       </a>
     </header>
     <main>
-      <slot />
+      {gated && (
+        <section id="section-gate" class="panel" aria-labelledby="gate-title">
+          <span class="eyebrow">JOY STUDIO</span>
+          <h1 id="gate-title">{section === 'adults' ? 'Adults only · 18+' : 'Unrated games'}</h1>
+          <p>{section === 'adults'
+            ? 'This section includes simulated gambling. Continue only if you are 18 or older.'
+            : 'These games have no Joy Studio family review. Some have no age rating. Others may include violence, online interactions or mature themes.'}</p>
+          <p class="notice">Continuing loads GameArter images. Games only load after you press Play.</p>
+          <div class="action-row">
+            <a class="small-button" href="/games/">Back to Family</a>
+            <button id="section-accept" type="button">{section === 'adults' ? 'I am 18 or older' : 'Browse unrated games'}</button>
+          </div>
+          <noscript>Enable JavaScript to enter this section.</noscript>
+        </section>
+      )}
+      <div id="section-content" hidden={gated} tabindex="-1"><slot /></div>
     </main>
     <footer>
       <span>Good games. Great energy.</span>
       <a href="/families/">Family guide &amp; privacy</a>
     </footer>
+    <script src="../scripts/language.ts"></script>
+    <script src="../scripts/gate.ts"></script>
     <script>
       const logo = document.querySelector<HTMLElement>('.brand-icon');
 

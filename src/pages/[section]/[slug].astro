@@ -1,0 +1,132 @@
+---
+import GameCard from '../../components/catalog/GameCard.astro';
+import { relatedGames } from '../../lib/related-games';
+import JoyStudioLayout from '../../layouts/JoyStudioLayout.astro';
+import { catalogs, familyReviews } from '../../lib/catalog';
+import { sections } from '../../lib/sections';
+import { guides } from '../../lib/play-guide';
+export async function getStaticPaths() {
+  return sections.flatMap(section => {
+    const games = catalogs[section].games;
+    return games.map(game => ({
+      params: { section, slug: game.slug },
+      props: { section, game, related: relatedGames(game, games) },
+    }));
+  });
+}
+const { game, related, section } = Astro.props;
+const review = section === 'games' ? familyReviews[game.slug] : undefined;
+const age = game.provider_metadata.min_age;
+const playGuide = guides[section];
+const test = playGuide[game.slug].test;
+const rawControls = String(game.provider_metadata.controls || '').replaceAll('*', '').trim();
+const instructions = !rawControls || /^(none|n\/a)$/i.test(rawControls) ? 'Follow the instructions inside the game.' : rawControls;
+---
+
+<JoyStudioLayout section={section} title={game.title} description={game.description}>
+  <div class="play-heading">
+    <a class="muted" href={`/${section}/`}>
+      ‹ All games
+    </a>
+    <h1 lang="en" dir="auto">{game.title}</h1>
+  </div>
+  <div class="play-grid">
+    <div>
+      <div class="player-toolbar" role="group" aria-label="Game player controls">
+        <button type="button" class="small-button" id="player-fullscreen" aria-pressed="false" hidden>Fullscreen</button>
+        <button type="button" class="small-button" id="player-reload" title="Restart game; unsaved progress may be lost" hidden>Reload game</button>
+        <button type="button" class="small-button" id="player-controls" aria-expanded="false" aria-controls="player-instructions" hidden>How to play</button>
+      </div>
+      <section class="player-intro panel" id="player-intro" aria-labelledby="start-title">
+        <div class="player-cover">
+          {game.thumbnail_url && <img src={review ? game.thumbnail_url : undefined} data-cover={!review ? game.thumbnail_url : undefined} alt="" width="460" height="344" referrerpolicy="no-referrer" />}
+        </div>
+        <div>
+          <h2 class="eyebrow" id="start-title">{typeof age === 'number' ? `GameArter guidance · Ages ${age}+` : 'No provider age rating'}</h2>
+          <p lang="en" dir="auto">{game.description}</p>
+          <p class="notice" id="play-notice">{section === 'adults' ? 'Adults only. This section contains simulated gambling.' : 'Under 13? A parent or guardian must allow and supervise play where permitted.'} <span>GameArter may show ads and store data.</span> <a href="/families/">Family guide</a></p>
+          <button type="button" id="player-start" data-slug={game.slug} aria-describedby="play-notice" hidden>Play game <span aria-hidden="true">↗</span></button>
+          <noscript>Enable JavaScript to start this game.</noscript>
+        </div>
+      </section>
+      <div class="game-frame" id="game-player" hidden>
+        <div id="expanded-controls" hidden>
+          <span id="expanded-label"></span>
+          <button type="button" id="player-exit">Exit fullscreen</button>
+        </div>
+        <iframe
+          id="game-frame"
+          title={game.title}
+          data-src={game.embed_url}
+          sandbox="allow-scripts allow-same-origin allow-pointer-lock"
+          allow="fullscreen; gamepad"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+      <p class="notice player-status" id="player-status" role="status" aria-live="polite"></p>
+      <section class="panel player-instructions" id="player-instructions" aria-labelledby="instructions-heading">
+        <h2 id="instructions-heading">How to play</h2>
+        {playGuide[game.slug].arabic && <p lang="ar" class="arabic-help">{playGuide[game.slug].arabic}</p>}
+        <p class="notice">GameArter instructions are in English. The game language may differ from this site.</p>
+        {test && (
+          <p class="tested" dir="auto">
+            <strong>Tested controls</strong>
+            {Object.entries(test.inputs).map(([key, works]) => <span class="tested-input">{`${key} ${works ? '✓' : '✗'}`}</span>)}
+            {test.firstRoundSeconds && (
+              <span class="round-time">
+                {test.firstRoundMode && <bdi lang="en">{test.firstRoundMode}</bdi>}
+                {`First round · ${test.firstRoundSeconds} s`}
+              </span>
+            )}
+            <time datetime={test.testedOn}>{test.testedOn}</time>
+          </p>
+        )}
+        <p lang="en" dir="ltr">{instructions}</p>
+      </section>
+    </div>
+    <aside class="panel family-notes">
+      <h2>{review ? 'For families' : 'Before you play'}</h2>
+      {review ? <p lang="en" dir="auto">{review.notes}</p> : <p>{section === 'adults'
+        ? 'Adults only. This section contains simulated gambling.'
+        : 'No Joy Studio family review. Age labels come from GameArter. An unknown age does not mean a game is suitable for children.'}</p>}
+      <p class="notice">{typeof age === 'number' ? `By ${String(game.provider_metadata.developer || 'GameArter')} · Ages ${age}+ according to GameArter` : 'No provider age rating'}</p>
+      <p class="notice">Scores and progress stay inside the game.</p>
+      <details>
+        <summary>Game not starting?</summary>
+        <p class="notice">Check your connection and try Reload game after pressing Play. Restarting may lose progress. You can also <a href={`/${section}/`}>choose another game</a>.</p>
+      </details>
+      <details id="game-report" data-title={game.title} hidden>
+        <summary>Report a problem</summary>
+        <label>Issue category
+          <select id="issue">
+            <option value="load">Game won’t load</option>
+            <option value="image">Image missing</option>
+            <option value="controls">Controls not working</option>
+            <option value="content">Content concern</option>
+          </select>
+        </label>
+        <label>Report summary
+          <textarea id="report-summary" dir="auto" readonly rows="5"></textarea>
+        </label>
+        <p class="notice">Nothing is sent. Copy this summary to share it yourself.</p>
+        <button type="button" class="small-button" id="copy-report">Copy summary</button>
+        <p class="notice" role="status" id="report-status"></p>
+      </details>
+    </aside>
+  </div>
+  {related.length > 0 && (
+    <section class="related-games" aria-labelledby="related-heading">
+      <div class="section-heading"><div><span class="eyebrow">KEEP THE GOOD TIMES GOING</span><h2 id="related-heading">More games to try<span class="accent">.</span></h2></div></div>
+      <p class="notice" role="status" data-storage-notice hidden>Browser storage is unavailable. Favorites will only last on this page.</p>
+      <div class="game-catalog">{related.map((nextGame) => <GameCard game={nextGame} section={section} />)}</div>
+    </section>
+  )}
+</JoyStudioLayout>
+
+<script>
+  import '../../scripts/artwork';
+  import '../../scripts/player';
+  import '../../scripts/report';
+  import '../../scripts/favorites';
+</script>

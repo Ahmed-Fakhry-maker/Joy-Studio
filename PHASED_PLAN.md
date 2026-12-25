@@ -1,6 +1,23 @@
 # Joy Studio phased improvement plan
 
-**Updated 23 December 2026** · Based on the 14 December project review and the 20 December release plan
+**Updated 25 December 2026** · Based on the 14 December project review and the 20 December release plan
+
+### Implementation status on 25 December 2026
+
+The owner expanded the earlier Family-only scope to three separate public sections. The local build now lists 128 games across 16 genres. Family retains 25 reviewed titles, Unrated adds 102 and Adults adds one behind an 18+ acknowledgement. The new sections have their own feeds, search, favorites and recommendations. The 103 added titles have local launch checks with a simulated provider. Live play observations still cover the 25 Family games only.
+
+The [Phase 3 review](PHASE3_REVIEW.md) records the local changes, comparison data and test limits for catalog `9eb6193eb5c323df`. The current target uses the Vercel production hostname for canonical links. The earlier Cloudflare Pages proposal remains a hosting option. This candidate has not been deployed.
+
+| Scope | Implemented and checked | Still open |
+| --- | --- | --- |
+| Phase 0 | 24 of 26 tasks. Publication rules, fixture isolation, static build and score exclusions are in place. | 0.2.2.2 dependency findings and 0.5.2.2 publisher, ads, privacy and physical controls. |
+| Phase 1 | 18 tasks completed and 2 waived by the owner in the previous review. | Repeat the pinned build, headers and preview checks before release. |
+| Phase 2 | 20 static tasks recorded in the previous review. Local link, outage and withdrawal checks repeated with Phase 3. | Recheck host capacity and the combined candidate on the pinned toolchain. Modules 2.6–2.8 remain deferred. |
+| Phase 3 core | 24 of 26 tasks. Directory, search, recommendations, reviewed copy, favorites, recovery, fullscreen and responsive controls. | 3.5.1.2 screen-reader confirmation and 3.5.2.2 Lighthouse. See the verification limits in the review. |
+| Phase 3 options | 20 of 24 tasks checked. All six modules have local implementations, including tested controls, quick rounds, Surprise me, recent games, favorites transfer, Arabic and local reports. | 3.7.1.2 physical controls, 3.7.2.2 volunteer test, 3.10.1.1 human translation review and 3.10.2.2 Arabic phone and desktop review. |
+| Phases 4 and 5 | All 128 games keep scores inside the provider's games. | 4.1 needs a documented provider agreement, player mapping and cost decision. Require the backend checks before the pilot and a successful pilot before competition. |
+
+### Previous milestones
 
 **Discovery update on 23 December 2026.** The public selection now includes 25 of 128 games. Eight new GameArter imports and five previously withheld listings received individual reviews. The 12-card grid can offer a second full group even after one withdrawal. The original Phase 0 counts below are historical.
 
@@ -8,7 +25,7 @@
 
 **Phase 1 closed · 18 tasks completed, 2 waived.** [Phase 1 results](PHASE1_REVIEW.md) cover the dependency upgrade, static preview and rollback rehearsal.
 
-**Phase 0 baseline · 24 of 26 tasks complete.** The initial preview included 12 individually reviewed listings from 120 imports. The original 120-game data remains intact. All 12 preview games were reachable from home. The [All games directory](#31-make-every-approved-game-reachable) remains a separate milestone as the collection grows.
+**Phase 0 baseline · 24 of 26 tasks complete.** The initial preview included 12 individually reviewed listings from 120 imports. The original 120-game data remains intact. All 12 preview games were reachable from home. The [All games directory](#31-make-every-approved-game-reachable) was added in Phase 3.
 
 ### Implementation record for 23 December 2026
 
@@ -411,13 +428,13 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 
 #### 3.1.1 Directory and pagination
 
-- [ ] `3.1.1.1` Add an “All games” link on home and game pages. Generate stable, paginated HTML lists and genre pages from the approved snapshot. Keep the separate “Discover 12 more” experience.
-- [ ] `3.1.1.2` Crawl from home with JavaScript off. Compare the visited slugs to the approved set. Test empty, 1, 12, 23, 24 and 25 game catalogs for missing or repeated cards.
+- [x] `3.1.1.1` Add an “All games” link on home and game pages. Generate stable, paginated HTML lists and genre pages from the approved snapshot. Keep the separate “Discover 12 more” experience.
+- [x] `3.1.1.2` Crawl from home with JavaScript off. Compare the visited slugs to the approved set. Test empty, 1, 12, 23, 24 and 25 game catalogs for missing or repeated cards.
 
 #### 3.1.2 Search engine navigation
 
-- [ ] `3.1.2.1` Add unique titles, descriptions, canonical links and a generated sitemap. Use ordinary links for genres, page numbers, next and previous.
-- [ ] `3.1.2.2` Check every canonical URL and sitemap entry against a working approved page. Exclude empty pagination, duplicate filter views and withdrawn games.
+- [x] `3.1.2.1` Add unique titles, descriptions, canonical links and a generated sitemap. Use ordinary links for genres, page numbers, next and previous.
+- [x] `3.1.2.2` Check every canonical URL and sitemap entry against a working approved page. Exclude empty pagination, duplicate filter views and withdrawn games.
 
 ### 3.2 Improve search and recommendations
 
@@ -425,18 +442,18 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 
 #### 3.2.1 Local search
 
-- [ ] `3.2.1.1` Add reviewed genre labels to a versioned public index. Match title and genre locally with case and whitespace normalization. Include a clear action, a result count and a no-results message.
-- [ ] `3.2.1.2` Try a partial title, a combined genre and title, an empty query, no matches and an unavailable index. Ensure clearing restores the list and failed loading preserves HTML links.
+- [x] `3.2.1.1` Add reviewed genre labels to a versioned public index. Match title and genre locally with case and whitespace normalization. Include a clear action, a result count and a no-results message.
+- [x] `3.2.1.2` Try a partial title, a combined genre and title, an empty query, no matches and an unavailable index. Ensure clearing restores the list and failed loading preserves HTML links.
 
 #### 3.2.2 Relevant recommendations
 
-- [ ] `3.2.2.1` Update `src/lib/related-games.ts` to prioritize shared labels and vary tied results deterministically by source game. Exclude the current game, duplicates and unavailable titles.
-- [ ] `3.2.2.2` Compare distinct destinations and the most frequently suggested title on the same approved set. Improve on the current 49 destinations on the 120-game fixture while preserving relevance and zero broken links.
+- [x] `3.2.2.1` Update `src/lib/related-games.ts` to prioritize shared labels and vary tied results deterministically by source game. Exclude the current game, duplicates and unavailable titles.
+- [x] `3.2.2.2` Compare distinct destinations and the most frequently suggested title on the same approved set. Improve on the current 49 destinations on the 120-game fixture while preserving relevance and zero broken links.
 
 #### 3.2.3 Game descriptions
 
-- [ ] `3.2.3.1` Select the first 20 of the 105 templated descriptions by ambiguity, repetition and visibility. Verify the game objective and controls against approved information.
-- [ ] `3.2.3.2` Review each rewrite for accuracy and distinct wording. Record unresolved controls as unknown and check that the next import preserves the edits.
+- [x] `3.2.3.1` Select the first 20 of the 105 templated descriptions by ambiguity, repetition and visibility. Verify the game objective and controls against approved information.
+- [x] `3.2.3.2` Review each rewrite for accuracy and distinct wording. Record unresolved controls as unknown and check that the next import preserves the edits.
 
 ### 3.3 Keep discovery and favorites consistent
 
@@ -444,8 +461,8 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 
 #### 3.3.1 Shared catalog and saved state
 
-- [ ] `3.3.1.1` Use one validated catalog loader per page for search, discovery and favorites. Store a revision and slug lists instead of a complete catalog in session storage. Read existing favorites safely.
-- [ ] `3.3.1.2` Change the snapshot while an old session exists. Reject stale or blocked games, update counts, offer to clear unavailable favorites and preserve valid choices on a failed fetch.
+- [x] `3.3.1.1` Use one validated catalog loader per page for search, discovery and favorites. Store a revision and slug lists instead of a complete catalog in session storage. Read existing favorites safely.
+- [x] `3.3.1.2` Change the snapshot while an old session exists. Reject stale or blocked games, update counts, offer to clear unavailable favorites and preserve valid choices on a failed fetch.
 
 #### 3.3.2 Discovery without repeats
 
@@ -464,17 +481,17 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 #### 3.4.1 Before play
 
 - [x] `3.4.1.1` Show reviewed controls, provider information and available age guidance before loading restricted content. Preserve these details when a scoreboard is shown.
-- [ ] `3.4.1.2` Open a direct game URL with and without guidance. Verify applicable restrictions before a frame request and provide readable instructions if the provider is unavailable.
+- [x] `3.4.1.2` Open a direct game URL with and without guidance. Verify applicable restrictions before a frame request and provide readable instructions if the provider is unavailable.
 
 #### 3.4.2 Recovery without losing progress
 
 - [x] `3.4.2.1` Use neutral loading feedback until a supported readiness signal exists. Add “Game not starting?” with troubleshooting, retry and alternative titles.
-- [ ] `3.4.2.2` Warn before a restart. Confirm cancel preserves the original frame, retry reloads once, and help, favorite or score interactions never reset play.
+- [x] `3.4.2.2` Warn before a restart. Confirm cancel preserves the original frame, retry reloads once, and help, favorite or score interactions never reset play.
 
 #### 3.4.3 Fullscreen controls
 
-- [ ] `3.4.3.1` Keep a reachable exit action inside the fullscreen region and provide a fallback when fullscreen is denied.
-- [ ] `3.4.3.2` Try touch exit, keyboard exit, rotation and an unsupported browser. Restore focus and the correct button state without replacing the game.
+- [x] `3.4.3.1` Keep a reachable exit action inside the fullscreen region and provide a fallback when fullscreen is denied.
+- [x] `3.4.3.2` Try touch exit, keyboard exit, rotation and an unsupported browser. Restore focus and the correct button state without replacing the game.
 
 ### 3.5 Validate the player experience
 
@@ -482,12 +499,12 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 
 #### 3.5.1 Keyboard, motion and screen readers
 
-- [ ] `3.5.1.1` Add visible focus to each joystick control, respect reduced motion on the logo and joystick, and label icon-only actions consistently.
+- [x] `3.5.1.1` Add visible focus to each joystick control, respect reduced motion on the logo and joystick, and label icon-only actions consistently.
 - [ ] `3.5.1.2` Complete a search, favorite, play and return journey using keyboard only. Verify announcements with a screen reader and check focus after empty results, retry and removal.
 
 #### 3.5.2 Responsive layout and performance
 
-- [ ] `3.5.2.1` Test 320, 390, 768 and 1440 CSS pixels, high zoom, long titles, touch and reduced motion. Check storage denial, multiple tabs and failed requests.
+- [x] `3.5.2.1` Test 320, 390, 768 and 1440 CSS pixels, high zoom, long titles, touch and reduced motion. Check storage denial, multiple tabs and failed requests.
 - [ ] `3.5.2.2` Run [Lighthouse locally](https://developer.chrome.com/docs/lighthouse/overview) under repeatable conditions. Compare host-page loading separately from provider time and explain changes from the 4,599-byte compressed discovery baseline.
 
 ### Phase 3 completion
@@ -506,26 +523,28 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 
 #### 3.6.1 Return to the right card
 
-- [ ] `3.6.1.1` Keep genre, page and focused game in browser history. Restore the active search locally when a player comes back from a game.
-- [ ] `3.6.1.2` Open the last result on page two, play, then go Back. Restore the correct card and scroll position. If it disappeared, focus the nearest valid result or the directory heading.
+- [x] `3.6.1.1` Keep genre, page and focused game in browser history. Restore the active search locally when a player comes back from a game.
+- [x] `3.6.1.2` Open the last result on page two, play, then go Back. Restore the correct card and scroll position. If it disappeared, focus the nearest valid result or the directory heading.
 
 #### 3.6.2 Share a collection
 
-- [ ] `3.6.2.1` Offer “Copy link” for a reviewed genre and page. Exclude free-text searches, favorites and personal history from the shared URL. Provide a selectable link if clipboard access fails.
-- [ ] `3.6.2.2` Open the link in a fresh browser. Verify the same approved collection, a sensible fallback for invalid page numbers and one canonical genre URL.
+- [x] `3.6.2.1` Offer “Copy link” for a reviewed genre and page. Exclude free-text searches, favorites and personal history from the shared URL. Provide a selectable link if clipboard access fails.
+- [x] `3.6.2.2` Open the link in a fresh browser. Verify the same approved collection, a sensible fallback for invalid page numbers and one canonical genre URL.
 
 ### 3.7 Find games by controls and session length
+
+The [play and availability log](GAME_AVAILABILITY.md) records desktop gameplay for all 25 published titles. The keyboard filter covers 19 games and the mouse filter covers 22, with 16 in both. Five first rounds took two minutes or less. Sheepdog Roundup qualifies in Nonstop mode. Touch and gamepad support remain unverified.
 
 *Optional • After 3.2*
 
 #### 3.7.1 Verified control filters
 
-- [ ] `3.7.1.1` Start with a hand-tested sample. Label touch, keyboard, mouse or gamepad support only after verifying play. Distinguish unknown input support from an unsupported control.
+- [x] `3.7.1.1` Start with a hand-tested sample. Label touch, keyboard, mouse or gamepad support only after verifying play. Distinguish unknown input support from an unsupported control.
 - [ ] `3.7.1.2` Filter by touch and keyboard separately on real devices. Verify the chosen controls work beyond the title screen and that unlabeled games remain in All games.
 
 #### 3.7.2 Editorial collections
 
-- [ ] `3.7.2.1` Build small collections such as “One hand on the keyboard” or “Quick rounds” from reviewed controls and observed round lengths. Record the test date for each selection.
+- [x] `3.7.2.1` Build small collections such as “One hand on the keyboard” or “Quick rounds” from reviewed controls and observed round lengths. Record the test date for each selection.
 - [ ] `3.7.2.2` Check each entry against its collection criteria. Have a volunteer reach a game from a collection without using search. Remove stale labels on a provider change.
 
 ### 3.8 Pick a game with Surprise me
@@ -534,13 +553,13 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 
 #### 3.8.1 Selection rules
 
-- [ ] `3.8.1.1` Pick from the current eligible results only. Respect active filters, exclude the previous pick when possible and keep the discovery queue unchanged.
-- [ ] `3.8.1.2` Test zero, one and many matches. Explain when no other choice exists and verify pending, restricted or withdrawn games never enter the pool.
+- [x] `3.8.1.1` Pick from the current eligible results only. Respect active filters, exclude the previous pick when possible and keep the discovery queue unchanged.
+- [x] `3.8.1.2` Test zero, one and many matches. Explain when no other choice exists and verify pending, restricted or withdrawn games never enter the pool.
 
 #### 3.8.2 Preview and choice
 
-- [ ] `3.8.2.1` Show a preview with controls, guidance, Play and Pick again. Wait for an explicit Play action before opening a game.
-- [ ] `3.8.2.2` Use the feature by keyboard and dismiss it. Restore focus to the trigger, preserve filters and confirm that previewing a suggestion never loads an iframe.
+- [x] `3.8.2.1` Show a preview with controls, guidance, Play and Pick again. Wait for an explicit Play action before opening a game.
+- [x] `3.8.2.2` Use the feature by keyboard and dismiss it. Restore focus to the trigger, preserve filters and confirm that previewing a suggestion never loads an iframe.
 
 ### 3.9 Reopen recent games and move favorites
 
@@ -548,41 +567,45 @@ Review findings R5 and R10–R12. **Modules 3.1–3.5 deliver the core experienc
 
 #### 3.9.1 Recent games on this browser
 
-- [ ] `3.9.1.1` Offer an off-by-default list of up to ten distinct, eligible game links. Record only slugs after a deliberate play action. Explain that reopening a title does not restore provider progress.
-- [ ] `3.9.1.2` Test Clear, Off, blocked storage and withdrawal. Turning history off must stop writes and remove stored history without touching favorites.
+- [x] `3.9.1.1` Offer an off-by-default list of up to ten distinct, eligible game links. Record only slugs after a deliberate play action. Explain that reopening a title does not restore provider progress.
+- [x] `3.9.1.2` Test Clear, Off, blocked storage and withdrawal. Turning history off must stop writes and remove stored history without touching favorites.
 
 #### 3.9.2 Portable favorites
 
-- [ ] `3.9.2.1` Export a versioned slug list locally. On import, validate size, format, duplicates and eligibility. Preview additions and skipped entries before merging.
-- [ ] `3.9.2.2` Round-trip favorites between two clean browser profiles. Confirm cancel, invalid input or a failed write preserves the original list and that no file is uploaded.
+- [x] `3.9.2.1` Export a versioned slug list locally. On import, validate size, format, duplicates and eligibility. Preview additions and skipped entries before merging.
+- [x] `3.9.2.2` Round-trip favorites between two clean browser profiles. Confirm cancel, invalid input or a failed write preserves the original list and that no file is uploaded.
 
 ### 3.10 Pilot an Arabic interface
+
+The interface, 25 Arabic gameplay hints and family guide are implemented. Human language review and device sign-off remain open.
 
 *Optional • After 3.5*
 
 #### 3.10.1 Translation scope
 
 - [ ] `3.10.1.1` Prepare a hand-reviewed Arabic translation file for navigation, directory filters, favorite actions, loading states and player help. Label the language of provider content separately.
-- [ ] `3.10.1.2` Review plural counts, missing translations and mixed Arabic and English names. Switch languages on a game page without claiming the embedded game is translated.
+- [x] `3.10.1.2` Review plural counts, missing translations and mixed Arabic and English names. Switch languages on a game page without claiming the embedded game is translated.
 
 #### 3.10.2 Right-to-left layout
 
-- [ ] `3.10.2.1` Set page language and direction per locale. Use logical spacing, mirror directional navigation and preserve the meaning of keyboard and game controls.
+- [x] `3.10.2.1` Set page language and direction per locale. Use logical spacing, mirror directional navigation and preserve the meaning of keyboard and game controls.
 - [ ] `3.10.2.2` Have an Arabic reader complete browse, save, play and return on a phone and desktop. Check focus order, numbers, zoom and English fallback.
 
 ### 3.11 Track and report unavailable games
+
+The [manual log](GAME_AVAILABILITY.md) distinguishes live checks from simulated outages and withdrawals. The report is copy-only. No support inbox was configured.
 
 *Optional • After 2.5 and 3.4*
 
 #### 3.11.1 Player feedback
 
-- [ ] `3.11.1.1` Add a “Report a problem” action with a selectable summary containing game title, public URL and issue category. Use an existing support channel only when configured.
-- [ ] `3.11.1.2` Preview the summary before any user-initiated handoff. Exclude tokens, stored history and account details. If no channel exists, leave the local copy action available.
+- [x] `3.11.1.1` Add a “Report a problem” action with a selectable summary containing game title, public URL and issue category. Use an existing support channel only when configured.
+- [x] `3.11.1.2` Preview the summary before any user-initiated handoff. Exclude tokens, stored history and account details. If no channel exists, leave the local copy action available.
 
 #### 3.11.2 Editorial follow-up
 
-- [ ] `3.11.2.1` Keep a manual log of the slug, device, date, observed behavior and next check. Separate a failed thumbnail from a failed game or a confirmed withdrawal.
-- [ ] `3.11.2.2` Recheck a transient failure before changing availability. Feed confirmed removals into 2.5 and verify a restored title before listing it again.
+- [x] `3.11.2.1` Keep a manual log of the slug, device, date, observed behavior and next check. Separate a failed thumbnail from a failed game or a confirmed withdrawal.
+- [x] `3.11.2.2` Recheck a transient failure before changing availability. Feed confirmed removals into 2.5 and verify a restored title before listing it again.
 
 [Back to the plan](#recommended-sequence)
 

@@ -1,0 +1,620 @@
+{
+  "royal-3-card-casino-3d": {
+    "section": "adults",
+    "fingerprint": "0f437af12c09c52cd18d29ab273df3d0607f5acbb55c8e0e44198175978d91ff",
+    "description": "Play a simulated three-card poker game against computer opponents. Includes casino themes and virtual stakes.",
+    "arabic": "اتبع تعليمات الطاولة للعب بوكر افتراضي ضد الكمبيوتر. للبالغين فقط."
+  },
+  "office-madness": {
+    "section": "unrated",
+    "fingerprint": "66eec028137d828077a1aa3839d56c4510c240b7c4141d09e529cc8bd17c4a4f",
+    "description": "Choose which office task to tackle next as interruptions eat into your workday.",
+    "arabic": "اختر مهام المكتب بالفأرة وحاول إنهاء العمل في الوقت المحدد."
+  },
+  "rap-god-simulator": {
+    "section": "unrated",
+    "fingerprint": "dad88743dd5dc458eb16da6b6186645babd5e155a9b3d3fabfb7c9b6c11d3f9c",
+    "description": "Follow four lanes of notes through a rap tournament. The story includes family conflict and illness.",
+    "arabic": "اضغط مفاتيح الأسهم مع وصول النغمات إلى خط الإيقاع."
+  },
+  "glowhop-endless-worlds": {
+    "section": "unrated",
+    "fingerprint": "59912d7d1032564b1d49d1ae3bce487e15fa773a45b7cb94c70169ce78adbb44",
+    "description": "Steer a bouncing ball from tile to tile in time with the beat.",
+    "arabic": "حرّك الكرة بالفأرة أو الأسهم لتصل إلى المنصات مع الإيقاع."
+  },
+  "dust-circuit": {
+    "section": "unrated",
+    "fingerprint": "b0c2ba51d455265c91ef4fb4eceeb1f4499332056e2bd10d41d121b13ac82a1a",
+    "description": "Steer around oil slicks and dodge rival cars in a race with weapon pickups.",
+    "arabic": "استخدم السهمين لليسار واليمين لتوجيه السيارة وتفادي الخصوم."
+  },
+  "dungeon-loot-3d": {
+    "section": "unrated",
+    "fingerprint": "6b28e5bd8089405b5e451f0923ee8941335d854040746383055ea89047bb956a",
+    "description": "Explore a shifting dungeon one turn at a time and battle enemies for treasure.",
+    "arabic": "تحرّك بالأسهم داخل المتاهة وابحث عن الكنوز."
+  },
+  "endless-raid": {
+    "section": "unrated",
+    "fingerprint": "3d3a5088e4a800d5ea52b608a47ae334e90a8fdae9071564c56919fa0d5af5cb",
+    "description": "Pick upgrades between waves while your fighter battles automatically.",
+    "arabic": "انقر على بطاقات التطوير بين موجات القتال."
+  },
+  "trick-or-take": {
+    "section": "unrated",
+    "fingerprint": "fb8f74b7615c91910a942f812777083bdb1cacb0818a2745e04c64cb9a6afc9e",
+    "description": "Sneak through a Halloween neighborhood collecting candy in a multiplayer heist.",
+    "arabic": "تحرّك بالأسهم واجمع الحلوى في مغامرة جماعية."
+  },
+  "internet-cafe-idle-tycoon": {
+    "section": "unrated",
+    "fingerprint": "f659c96ed351402633fa77d28d7014367532ab1591e8322f13e448d2e1c525df",
+    "description": "Equip an internet café and decide how to spend your starting budget on its first six seats.",
+    "arabic": "اختر المعدات ثم اسحبها إلى أماكنها في المقهى."
+  },
+  "it-ate-my-dollar": {
+    "section": "unrated",
+    "fingerprint": "a48ccdb1096f912792b45d55eebba1461b6fa097ec2ae24be6a1f66e63d22d1a",
+    "description": "Knock snacks loose from a stubborn vending machine and trade them for upgrades.",
+    "arabic": "انقر على آلة البيع لإسقاط الوجبات وجمعها."
+  },
+  "wheel-to-wealth": {
+    "section": "unrated",
+    "fingerprint": "1f0757aa87b355305c7d519b4c3add1a06693c6ddc9aabbd356ecef3fd0773cb",
+    "description": "Help a hamster balance work, spending and time off in a town built around an exercise wheel.",
+    "arabic": "اختر المباني والأنشطة بالفأرة ووازن بين العمل والراحة."
+  },
+  "defuse-point": {
+    "section": "unrated",
+    "fingerprint": "7ccd27e2b1d41bc9d24e05357f15e4220be688d37d83c1d52e19e0e95abf6e6c",
+    "description": "Join a five-a-side tactical shooter with computer opponents and competing objectives.",
+    "arabic": "تحرّك بالأسهم أو WASD وصوّب بالفأرة."
+  },
+  "hyperleaque": {
+    "section": "unrated",
+    "fingerprint": "3eb338b72808b892fb2bc432fd914ab43e266d1876e31610cb9cac349a3a309d",
+    "description": "Choose a car and compete on five different tracks.",
+    "arabic": "اضغط السهم لأعلى للتسارع ولأسفل للفرملة."
+  },
+  "idle-coffee-empire": {
+    "section": "unrated",
+    "fingerprint": "0bf2d775ae73cc2abdeeb2b136bc88f0d7e888b0d9be65960e925e6547bdeb8e",
+    "description": "Turn a single coffee cart into a growing business by deciding where to reinvest your earnings.",
+    "arabic": "انقر على خيارات البناء والتطوير لتوسيع مشروع القهوة."
+  },
+  "parking-practice-simulator": {
+    "section": "unrated",
+    "fingerprint": "a293a9ed148050beb4b6a8373c0e145f17e57ab31bb259fbbabecede9457ad33",
+    "description": "Line up a car in tight parking spaces from a top-down view.",
+    "arabic": "وجّه السيارة بمفاتيح WASD واضغط المسافة للفرملة."
+  },
+  "pong": {
+    "section": "unrated",
+    "fingerprint": "466cba42c1848693338a686fbc9cb796e74c4f4517c2a7c4665d58a269255cdc",
+    "description": "Move your paddle into position and send the ball past the other side.",
+    "arabic": "حرّك المضرب بالفأرة أو بالسهمين لأعلى ولأسفل."
+  },
+  "arkanoid": {
+    "section": "unrated",
+    "fingerprint": "a730d76d4bccc5c2f3e68b7efa8fadf03b8868358364077277cd0ba4b5cd5d04",
+    "description": "Keep the ball in play as you chip away at a wall of bricks.",
+    "arabic": "حرّك المضرب بالفأرة أو الأسهم لتكسير الطوب."
+  },
+  "tetris": {
+    "section": "unrated",
+    "fingerprint": "c53fe4c0e7560dfdc9d4f638aad8a72901fb0363ac6b4e55d1002c0432f5b5d7",
+    "description": "Fit falling pieces together to clear rows across a choice of play modes.",
+    "arabic": "استخدم الأسهم أو الفأرة لترتيب القطع وإكمال الصفوف."
+  },
+  "snake": {
+    "section": "unrated",
+    "fingerprint": "df8d02d0f048e7983df68150f179a2c2f22607bb50c1fa0e518a5c9aa31dfb00",
+    "description": "Guide the snake through tight turns as its tail grows.",
+    "arabic": "غيّر اتجاه الثعبان بالأسهم."
+  },
+  "block-fit": {
+    "section": "unrated",
+    "fingerprint": "e58928c6be46ca1b2d97bf17900bcebc746b175f4516f2114ea858933b62a430",
+    "description": "Find a place for each block on the puzzle board.",
+    "arabic": "استخدم الفأرة لوضع القطع على اللوحة."
+  },
+  "merge-garden": {
+    "section": "unrated",
+    "fingerprint": "3ec8219ac786d7357cbc99d75ca490dc8ea2f48fb6d810df6ec3aa06e639504a",
+    "description": "Slide garden pieces together to make matches.",
+    "arabic": "حرّك القطع بالأسهم لدمج العناصر المتشابهة."
+  },
+  "twin-tiles": {
+    "section": "unrated",
+    "fingerprint": "2c26c2507f472f336f6538c484c92e892eceee955a6ee9f9db60bac4282a34d6",
+    "description": "Look for matching tiles and clear them in pairs.",
+    "arabic": "انقر على كل زوج من البلاطات المتطابقة."
+  },
+  "brainrot-click-to-hatch": {
+    "section": "unrated",
+    "fingerprint": "199c94813a1cf552eac0aaa56a471da626c219f0e6e65b9185a02c2b8e644fcf",
+    "description": "Tap to hatch a collection of eccentric creatures.",
+    "arabic": "استخدم زر الفأرة الأيسر لفتح البيض وجمع الشخصيات."
+  },
+  "zombies-idle-defense-tycoon": {
+    "section": "unrated",
+    "fingerprint": "437a8fc80329a54acb522df5ec0b4195ce70e0a63ef51f6c5492ecca6bf7abca",
+    "description": "Build up your defenses to withstand waves of zombies.",
+    "arabic": "اضغط على أزرار التطوير لتقوية دفاعاتك."
+  },
+  "shark-tralalero-tralala": {
+    "section": "unrated",
+    "fingerprint": "0e81d57f2cd86313322f442337ce9199dafc3873047378c0ff103ffa3f7d9c5c",
+    "description": "Steer a shark from side to side in this arcade challenge.",
+    "arabic": "حرّك القرش باستخدام السهمين لليسار واليمين."
+  },
+  "nubiks-build-a-defense-vs-zombies": {
+    "section": "unrated",
+    "fingerprint": "6bcfd453fe018d95a13c6fbfb19659a6e0c61146ce8afa5ea84514be61eeff9e",
+    "description": "Build a shelter and defend it against approaching zombies.",
+    "arabic": "استخدم الأسهم لتحريك اللاعب الأزرق وبناء الدفاعات."
+  },
+  "globe-quiz": {
+    "section": "unrated",
+    "fingerprint": "c2a081c08d7fe0757ed0152a471024f55e134a6df4502d07143c49ecc3e0a49f",
+    "description": "Test your geography by picking locations on a globe.",
+    "arabic": "اختر الموقع المطلوب على الخريطة بالفأرة."
+  },
+  "drive-zone": {
+    "section": "unrated",
+    "fingerprint": "4eace8ce27778765c45f6615e9974cc445543bfa60ea3bed982c682b5231d452",
+    "description": "Try different driving conditions on city streets and rally tracks.",
+    "arabic": "اضغط W للتسارع وS للفرملة أو الرجوع للخلف."
+  },
+  "christmas-fun-matching-game": {
+    "section": "unrated",
+    "fingerprint": "6730a7547c0995fe5bc2b689d73a5359fafe49f52a3c6faea9c5868e352ec461",
+    "description": "Move festive blocks into matching groups.",
+    "arabic": "اضغط على القطع ثم اسحبها لتكوين مجموعات متشابهة."
+  },
+  "mythinsects-tower-defense": {
+    "section": "unrated",
+    "fingerprint": "442ee9ca098e7720f753f9bbfbcaf8d238af3060745587c843f997797f7aa1d9",
+    "description": "Place defenses to hold back waves of insects.",
+    "arabic": "استخدم الفأرة لاختيار مواقع الدفاع ضد الحشرات."
+  },
+  "pepecoin-miner": {
+    "section": "unrated",
+    "fingerprint": "7af3cdb1973291bb7e9b0bc6cd651fc8047ee9275161dfd5ec36f1e4e6bbd81c",
+    "description": "Run a virtual mining operation and invest in upgrades inside the game.",
+    "arabic": "استخدم الفأرة لإدارة التعدين الافتراضي داخل اللعبة."
+  },
+  "stickman-jump": {
+    "section": "unrated",
+    "fingerprint": "7dad030affcf6ca85c3ece33ea240b8317523e61e73724b17478be3458f02f3c",
+    "description": "Time jumps to carry a stick figure across platforms.",
+    "arabic": "المس الشاشة للقفز في الوقت المناسب."
+  },
+  "stickman-airplane": {
+    "section": "unrated",
+    "fingerprint": "7327ba24978f53c6756caa760e93edb2b4f544b0ff1fdc13031ba8dd355c424b",
+    "description": "Pilot a small plane through a stick-figure world.",
+    "arabic": "استخدم مفاتيح الأسهم لتوجيه الطائرة."
+  },
+  "woody-hexa": {
+    "section": "unrated",
+    "fingerprint": "63052dad59748439c157bf2a2a821a292aa6cb13a8c703786b631cffdadf49c9",
+    "description": "Arrange wooden hexagons so their colors line up.",
+    "arabic": "اسحب الأشكال السداسية بالفأرة أو باللمس لترتيب الألوان."
+  },
+  "fight-trivia": {
+    "section": "unrated",
+    "fingerprint": "5c5acfb6f52136fd95768f85deba4b5bc9dff517b69f3818c062f9b0ab40e293",
+    "description": "Answer trivia questions to get the upper hand in a fight.",
+    "arabic": "اختر الإجابة بالفأرة للتقدّم في النزال."
+  },
+  "draw-logic-puzzle": {
+    "section": "unrated",
+    "fingerprint": "de239287441a0e2e39245336008ac23ff38a562b92d009fd4cf9976db949de04",
+    "description": "Sketch lines and ramps to guide objects through physics puzzles.",
+    "arabic": "ارسم بالفأرة مسارًا يوجّه العناصر نحو الهدف."
+  },
+  "highprio": {
+    "section": "unrated",
+    "fingerprint": "4c28042d3e4db9eb1afdbc3b335ba80cd6480735fbdaf4f58f6fabfec5fbf0f5",
+    "description": "Race through a computer system as a task competing for priority.",
+    "arabic": "تحرّك بالأسهم واضغط المسافة للفرملة."
+  },
+  "flyflyfly": {
+    "section": "unrated",
+    "fingerprint": "9de60bdb726881ff74c832ca93aaa3480799f67dc4bcdf7aef9f224409b6e113",
+    "description": "Adjust your flight height to clear obstacles across 30 levels.",
+    "arabic": "انقر أو اضغط W للطيران وتجنّب العقبات."
+  },
+  "dino-runner-3d": {
+    "section": "unrated",
+    "fingerprint": "93dbf9f6ac18e8732e8067fbb71988bf0c5fce95f46c4dd7e661b83f2e3e75b8",
+    "description": "Dodge obstacles on a three-dimensional dinosaur run.",
+    "arabic": "استخدم الأسهم أو اسحب لتفادي العقبات."
+  },
+  "geometry-parkour": {
+    "section": "unrated",
+    "fingerprint": "27056393f31a3d831b990d8c8f16f6fdfda0cc0440d267192c61f2cb32a151bc",
+    "description": "Jump and climb walls on a geometric obstacle course.",
+    "arabic": "انقر أو اضغط المسافة للقفز."
+  },
+  "word-tic-tac-toe-tiktakword": {
+    "section": "unrated",
+    "fingerprint": "701cd47fe72a542e8c1690b158e01470a235926495f23676d08b916c9af35532",
+    "description": "Play a word-based twist on a three-in-a-row board.",
+    "arabic": "استخدم الفأرة لاختيار الخانات وتكوين الكلمات."
+  },
+  "sprunki-difference-and-sing": {
+    "section": "unrated",
+    "fingerprint": "ee2692aaba501ed96e3e328c8a71bd55f899d1497d127c056b33cb88263335d5",
+    "description": "Look closely for small differences between the musical scenes.",
+    "arabic": "انقر على الاختلافات بين الصورتين."
+  },
+  "bubble-shooter-mania": {
+    "section": "unrated",
+    "fingerprint": "b79514dea39dce3741b6b8081f53d7728348f9947c2e55872e883236ec28543c",
+    "description": "Aim bubbles at clusters of the same color to clear the board.",
+    "arabic": "صوّب بالفأرة وأطلق الفقاعات نحو اللون المطابق."
+  },
+  "trump-wobble-walk-challenge": {
+    "section": "unrated",
+    "fingerprint": "fc02beb4b43443d683e5b617664c9a2142246daca5750661bd59ffe3b7083204",
+    "description": "Keep a wobbling walker balanced as you move along the course.",
+    "arabic": "استخدم السهمين لليسار واليمين للحفاظ على التوازن."
+  },
+  "for-transfer-beach-dessert-shop": {
+    "section": "unrated",
+    "fingerprint": "e87cf4846838f7e42c93f069747cc96deabc870a6b3459182e23268b776cadef",
+    "description": "Serve desserts by the sea and try to cover your shop’s running costs.",
+    "arabic": "استخدم الفأرة لإدارة المتجر وتلبية طلبات الزبائن."
+  },
+  "sprunki-3d-shooter": {
+    "section": "unrated",
+    "fingerprint": "5b53887f145f60339b69395cb7a274b38f5f5481ec0b1aaecded1c11f481e564",
+    "description": "Survive a first-person battle against waves of approaching creatures.",
+    "arabic": "تحرّك بمفاتيح WASD وصوّب بالفأرة."
+  },
+  "fight-arena-online": {
+    "section": "unrated",
+    "fingerprint": "f69871bad61a70a65f4459825b69c20b2ad1fd4141e24894ad9747b1c85dff56",
+    "description": "Choose a fighter and face other players in an online arena.",
+    "arabic": "حرّك المقاتل بمفاتيح WASD داخل الحلبة."
+  },
+  "spark-racing": {
+    "section": "unrated",
+    "fingerprint": "e8547de2c804b3e2cdb14a41c103934951ccb6b2417a85e9aa3c71d0cc242e57",
+    "description": "Weave through traffic on a long stretch of road against the clock.",
+    "arabic": "اضغط W للتسارع وS للفرملة ووجّه السيارة بمفتاحي A وD."
+  },
+  "mineblocks-3d-maze": {
+    "section": "unrated",
+    "fingerprint": "515866054e0decaddb44fc17739aba8c4c445bcc27abf49a3f665a139fad6a75",
+    "description": "Navigate a maze of blocks and work out how to reach the exit.",
+    "arabic": "استخدم الأسهم أو WASD للخروج من المتاهة."
+  },
+  "war-machine": {
+    "section": "unrated",
+    "fingerprint": "72cb360bf03ff21ee37f8f0956ed6c9ee3f3191acc9889912e34c7d4e126106d",
+    "description": "Aim a trebuchet at weak points in the opposing fortifications.",
+    "arabic": "استخدم زر الفأرة الأيسر لتوجيه المنجنيق."
+  },
+  "3d-golf-adventure": {
+    "section": "unrated",
+    "fingerprint": "7a4ecd98bbf114a1123cbb3c6ffc3fb53e905720d28a4da0ac3d9b7912bea36b",
+    "description": "Plan a route around obstacles and aim for the hole in a 3D golf course.",
+    "arabic": "استخدم الأسهم والفأرة لتوجيه الكرة نحو الحفرة."
+  },
+  "halloween-2024-fps-s": {
+    "section": "unrated",
+    "fingerprint": "122cf9463d412ba839dc67fe82aa863dfba280a86f74bae3e06c582c4d4fc802",
+    "description": "Explore a Halloween setting in a first-person shooting challenge.",
+    "arabic": "استخدم WASD للحركة والفأرة للتصويب."
+  },
+  "monster-sketch-drawing-game": {
+    "section": "unrated",
+    "fingerprint": "86a7b0077e1d0af846e0dec4be05d749c242945261edfd70488d7a99c98e206f",
+    "description": "Choose a palette and bring monster drawings to life with color.",
+    "arabic": "ارسم ولوّن بالفأرة أو باللمس."
+  },
+  "idle-tower-builder": {
+    "section": "unrated",
+    "fingerprint": "4428a34e4253d0637058a0c008590fc496c5f5571fc0987ac209cd5b5c1b2e64",
+    "description": "Gather materials and keep construction moving as your tower grows taller.",
+    "arabic": "حرّك الخريطة بالأسهم واستخدم الفأرة لإدارة البناء."
+  },
+  "emoji-master": {
+    "section": "unrated",
+    "fingerprint": "fd32469ff83d77c1e6b52dd0de6ca80e86741a098f93ff01c7a69eafabe34234",
+    "description": "Solve emoji puzzles involving memory, word clues, shadows and matching pairs.",
+    "arabic": "انقر على الرموز المناسبة لحلّ الألغاز."
+  },
+  "color-maze": {
+    "section": "unrated",
+    "fingerprint": "02394664c4d85a97fb1a3f4ddd3318cd689b7e17d29e224008b446f00e76f423",
+    "description": "Light up every path by finding a route through the maze.",
+    "arabic": "تحرّك بالأسهم لإضاءة جميع الممرات."
+  },
+  "block-miner": {
+    "section": "unrated",
+    "fingerprint": "9dd3940d8418208b8ffdc0915eb413b9c8bfde0daa39107d4f60a31c4baacca8",
+    "description": "Mine materials, craft equipment and enter arena battles.",
+    "arabic": "استخدم الأسهم أو WASD للتنقل وجمع الموارد."
+  },
+  "super-epic-run": {
+    "section": "unrated",
+    "fingerprint": "7b9c38d131ab2f17e9d83b36a5868ddeaf71150e9292b55bccd5f813a5fea4c1",
+    "description": "Change lanes and jump past obstacles on a 3D running track.",
+    "arabic": "اضغط المسافة للبدء والسهمين لتغيير المسار."
+  },
+  "icecream-clicker": {
+    "section": "unrated",
+    "fingerprint": "817ac391154498cd2b5a7c130ee951fdded3c30da076bb7a92585f9aa3df1398",
+    "description": "Tap the ice cream to build up your score.",
+    "arabic": "انقر على المثلجات لجمع النقاط."
+  },
+  "gate-of-shooters": {
+    "section": "unrated",
+    "fingerprint": "7f30eb0e7293eab67be64c2ee5791d7d4470045a6456c4f7c080539b405b5a1d",
+    "description": "Enter a shooting arena and move between cover as opponents close in.",
+    "arabic": "تحرّك بمفاتيح WASD وصوّب بالفأرة واضغط المسافة للقفز."
+  },
+  "buddy-blocks-survival": {
+    "section": "unrated",
+    "fingerprint": "8a3cf17d6a6a1e87213171ae92a0adb2dad1b07471361117c9551672b830d328",
+    "description": "Remove blocks in the right order to bring the character safely down to the floor.",
+    "arabic": "انقر على الكتل لإزالتها وإنزال الشخصية بسلام."
+  },
+  "merge-rings": {
+    "section": "unrated",
+    "fingerprint": "f2c4281bac99c1e361a17800b364c0315645dc0232ae5d127fe863324a65e337",
+    "description": "Move colored rings into position and combine matching pairs.",
+    "arabic": "حرّك الحلقات يمينًا ويسارًا لدمج المتشابه منها."
+  },
+  "landmine-cube": {
+    "section": "unrated",
+    "fingerprint": "8c4d5de89a0046d3b2aed52275b470dc181ae530fff3f19049720d5032d73cc3",
+    "description": "Roll a cube around hidden hazards while collecting every jewel.",
+    "arabic": "حرّك المكعب بالأسهم لجمع الجواهر وتجنّب الألغام."
+  },
+  "zombie-counter-craft": {
+    "section": "unrated",
+    "fingerprint": "6802cb8e3f9867d53db220ade175f7c4af99a7559a3f58c98f40ba3a6437cf3d",
+    "description": "Fight off waves of zombies in a block-built world.",
+    "arabic": "تحرّك بمفاتيح WASD وصوّب بالفأرة."
+  },
+  "magnet-physical-puzzle": {
+    "section": "unrated",
+    "fingerprint": "9e4394a34cdab0e1b040cff02533a216f216a38a10237fea2cdf4c84a93cdd39",
+    "description": "Use a magnet to steer a coin into a piggy bank.",
+    "arabic": "حرّك المغناطيس بالفأرة لتوجيه العملة نحو الحصّالة."
+  },
+  "police-obby-prison-save": {
+    "section": "unrated",
+    "fingerprint": "88fbb87ad13299d247b562e7dc158e44539fdaf444e42bfbd79e64f63da49ffe",
+    "description": "Search a prison for three friends while disguised as an officer.",
+    "arabic": "تحرّك بمفاتيح WASD للعثور على أصدقائك الثلاثة."
+  },
+  "amaze": {
+    "section": "unrated",
+    "fingerprint": "8f213daa2fe08a35d3e95c2538b5a56b35b316798a5512295a1714e33b89ddd1",
+    "description": "Roll through narrow passages until every square has been painted.",
+    "arabic": "استخدم الأسهم أو الفأرة لتلوين جميع مربعات المتاهة."
+  },
+  "slinky-sort-puzzle": {
+    "section": "unrated",
+    "fingerprint": "371131ded8a5940f5a5722effbcf791ea1693ba38918d44304e904d50c3ee67d",
+    "description": "Sort coils by color and plan where to leave space for your next move.",
+    "arabic": "انقر بالفأرة لترتيب الحلقات حسب اللون."
+  },
+  "minecraft-obby": {
+    "section": "unrated",
+    "fingerprint": "21c7e6c493e8cc7f187c3c163efcf01de6daa0b3c389cd3b6c9020e41d9b7970",
+    "description": "Jump across a blocky obstacle course and avoid falling between platforms.",
+    "arabic": "استخدم الأسهم للحركة والمسافة للقفز."
+  },
+  "move-the-box-2": {
+    "section": "unrated",
+    "fingerprint": "d44d7a6399c85d307248dbc16d9b02cdf21a8e60ac8ad766432d6b32e73c5d7e",
+    "description": "Give a box just enough momentum to carry it to the flag.",
+    "arabic": "استخدم الفأرة لدفع الصندوق نحو العلم."
+  },
+  "bus-jam": {
+    "section": "unrated",
+    "fingerprint": "f7a6a521b52b8e0862d29559cd94394131ac11228f9e93c9c95d5131495bb9ef",
+    "description": "Match waiting passengers to their buses to clear a crowded stop.",
+    "arabic": "اختر الركاب بالفأرة لتنظيم صعودهم إلى الحافلات."
+  },
+  "fall-to-rescue": {
+    "section": "unrated",
+    "fingerprint": "f80da1643d9141da249084f888b762480b78f7c589be01a40ab9b6bb060de20c",
+    "description": "Guide a falling character around obstacles for a safe landing.",
+    "arabic": "حرّك الفأرة لتفادي العوائق أثناء السقوط."
+  },
+  "noob-prison-escape-obby": {
+    "section": "unrated",
+    "fingerprint": "0ef702287865ad0d527b91a0d965e4bad9e1c198b23597deb56462382c4c59c4",
+    "description": "Find a route through the prison to help a brother escape.",
+    "arabic": "تحرّك بمفاتيح WASD وابحث عن طريق للهروب."
+  },
+  "little-yellowmen-jumping": {
+    "section": "unrated",
+    "fingerprint": "6d4a9069380c5133cc81797a70d256916abd9cdfb4a3687814dd214832477c69",
+    "description": "Jump to higher ground before the rising pink liquid catches up.",
+    "arabic": "استخدم WASD للصعود بعيدًا عن السائل الوردي."
+  },
+  "gta-car-rush": {
+    "section": "unrated",
+    "fingerprint": "2ced2ad4d3de125f6350556ae79a31f7453847f2415669102bcee7f5aae91cd4",
+    "description": "Steer through a high-speed chase and look for openings in the traffic.",
+    "arabic": "استخدم الأسهم لتوجيه السيارة أثناء المطاردة."
+  },
+  "draw-to-home-3d": {
+    "section": "unrated",
+    "fingerprint": "057abf01d0bcbdbf6f7ed700c2f0473acbf9088dcb35bde5773b1804e78b5319",
+    "description": "Draw a path from each person to the right house without causing a collision.",
+    "arabic": "اسحب من كل شخص إلى منزله وتجنّب تقاطع المسارات."
+  },
+  "hidden-words": {
+    "section": "unrated",
+    "fingerprint": "46642847b5e1eee43353748973783707b800f0dd838d3c74cf18b359db63ce9b",
+    "description": "Search the grid for hidden words and trace each one from start to finish.",
+    "arabic": "اسحب من أول حرف في الكلمة إلى آخر حرف."
+  },
+  "grocery-cashier-simulator": {
+    "section": "unrated",
+    "fingerprint": "0599177b0395ee58b50e938e70849c62605f646193d1a80791735efba03d9f75",
+    "description": "Work the checkout and calculate amounts for supermarket shoppers.",
+    "arabic": "اضغط على أرقام الآلة الحاسبة لإدخال المبلغ الصحيح."
+  },
+  "unpuzzle-master": {
+    "section": "unrated",
+    "fingerprint": "9ea29890668a0aab2604ef5ec6de9ede9d409612cb7897baf522f54ee4ae17cd",
+    "description": "Find the order in which the pieces can slide off the board.",
+    "arabic": "اضغط على القطع لتحريكها بالترتيب الصحيح."
+  },
+  "tap-away-3d": {
+    "section": "unrated",
+    "fingerprint": "ae10526c45621d214ff4b87d3ad2540e45f0be4c1f270196bba91e33f64d3b39",
+    "description": "Turn a 3D puzzle around and spot which blocks have a clear way out.",
+    "arabic": "انقر على المكعب الذي يمكنه الخروج دون عائق."
+  },
+  "water-sort-puzzle-color-games": {
+    "section": "unrated",
+    "fingerprint": "98c982bdb53e6ce23adfcec4af67b11a35f1b431c83f856b4a40c45703acd885",
+    "description": "Pour layers of colored water between glasses until each color has its own glass.",
+    "arabic": "اختر كأسًا ثم اضغط على كأس أخرى لصبّ الماء."
+  },
+  "trollhead-to-face": {
+    "section": "unrated",
+    "fingerprint": "dcde277b19b893f16042885eef9b7601cafed2e5d74d0538f9ba5a279c6cc9a9",
+    "description": "Guide a stick figure past traps on the way to the finish.",
+    "arabic": "استخدم WASD للتحرّك وتجنّب الفخاخ."
+  },
+  "warping-bat": {
+    "section": "unrated",
+    "fingerprint": "cd63cf8590ccd638ad226d62ac121e9bd77cd827b7fa60d63ee2ce910e6b0fb7",
+    "description": "Bounce between springs and collect every coin along the route.",
+    "arabic": "المس الشاشة للطيران بين النوابض وجمع العملات."
+  },
+  "popcorn-time": {
+    "section": "unrated",
+    "fingerprint": "3932e352a32e731f628bc4b77ea2d2c5e10db9cf60a9978c19ba49bc63dc2b0c",
+    "description": "Hold to pop corn and release before the container overflows.",
+    "arabic": "اضغط مطولًا لملء الوعاء بالفشار وتوقّف قبل أن يفيض."
+  },
+  "true-word-quiz": {
+    "section": "unrated",
+    "fingerprint": "acdde7e65b4c246dd596f449ef3df770158b8265fe74537acb7dbe5054a54122",
+    "description": "Pick the word that matches the picture from three possible answers.",
+    "arabic": "اختر الكلمة التي تطابق الصورة من بين ثلاث إجابات."
+  },
+  "master-sudoku": {
+    "section": "unrated",
+    "fingerprint": "6330ebb84e7da10b76a39bd314eb689d717a31e1acbde1689bbaa352faeba8c2",
+    "description": "Fill the grid so each number appears once per row, column and box.",
+    "arabic": "اختر خانة فارغة ثم اختر الرقم المناسب."
+  },
+  "cubic-lands": {
+    "section": "unrated",
+    "fingerprint": "4e0fe21ef75fddb1c26ca8b85953836bad402a468ed30614c7072b8cbd887b69",
+    "description": "Roll colored cubes across a pattern of white platforms to paint the target squares.",
+    "arabic": "حرّك المكعبات بالأسهم لتلوين المنصات المطلوبة."
+  },
+  "sonic-run-for-lamborghini": {
+    "section": "unrated",
+    "fingerprint": "fd641fd82535b71640d1919e5ad778f0ea3b4b0c3b7c227812cbf2ee52d929ae",
+    "description": "Collect diamonds on a dash across the course and save up for a sports car.",
+    "arabic": "استخدم مفاتيح W وA وD للتحرّك وجمع الماس."
+  },
+  "extreme-huggy": {
+    "section": "unrated",
+    "fingerprint": "675c0a097b6a47ec83c9e20e5724e5ba18dc410b7f3a414f3eb47ab8e26aab0f",
+    "description": "Reach the end of a platform course while avoiding hazards.",
+    "arabic": "استخدم WASD لتجاوز العقبات وبلوغ النهاية."
+  },
+  "zombie-herobrine-escape": {
+    "section": "unrated",
+    "fingerprint": "aede7bc17832c33cc41a8bd50f485aa240f71d7ece447f431f792c576f6c7d7e",
+    "description": "Outrun a zombie pursuer together in a two-player escape.",
+    "arabic": "يتحرّك لاعب بمفاتيح WASD والآخر بالأسهم للهروب معًا."
+  },
+  "mccraft-2-player": {
+    "section": "unrated",
+    "fingerprint": "7beb89c0df76bc64baa4716a37a188ecf97e908fe583ed9e57cc69f6d496f56c",
+    "description": "Team up to search for treasure chests across a blocky landscape.",
+    "arabic": "استخدموا الأسهم وWASD للعثور على الصناديق معًا."
+  },
+  "skyblock-parkour-easy-obby": {
+    "section": "unrated",
+    "fingerprint": "287dd506cd94759ae109c7be3dce66da1258a11e02babe739bc75966d0618ec0",
+    "description": "Guide two players across a floating obstacle course without falling.",
+    "arabic": "يتحرّك أحد اللاعبين بالأسهم والآخر بمفاتيح WASD."
+  },
+  "noob-vs-pro-snowman": {
+    "section": "unrated",
+    "fingerprint": "ec8bba4ec577f6046bdfa14ab2289d3223ef7d54b1d7ccb319abd8e275a3b989",
+    "description": "Face another player on slippery ground in a snowy showdown.",
+    "arabic": "استخدم S أو السهم لأسفل لدفع المنافس على الجليد."
+  },
+  "pixel-battle-upward": {
+    "section": "unrated",
+    "fingerprint": "6744c4976919b14f3d21a10c2d82fc17c0ac1b6d08a4382badd9eebb3867823f",
+    "description": "Keep above the lava and try to push your rival off the platforms.",
+    "arabic": "استخدم S أو السهم لأسفل لدفع المنافس وتجنّب الحمم."
+  },
+  "noob-vs-pro-chicken": {
+    "section": "unrated",
+    "fingerprint": "c9accbd18d2594b8fc186cf97e6ef731c86d32c6224b3d696fe8fc5d13d6fd5c",
+    "description": "Race a friend to round up chickens and bring them back to the coop.",
+    "arabic": "استخدموا الأسهم وWASD لجمع الدجاج وإعادته إلى الحظيرة."
+  },
+  "summer-spotlight-differences": {
+    "section": "unrated",
+    "fingerprint": "7d0b81eefca3dcc019d86138869ca2a3edb208cf29d0969358257bdd641b7101",
+    "description": "Compare two summer scenes to find the small details that changed.",
+    "arabic": "انقر على الاختلافات بين المشهدين."
+  },
+  "friends-battle-eat-a-food": {
+    "section": "unrated",
+    "fingerprint": "810f69d95140c930806d77979d62ebcca92f044a6ece1ad7a468929a95d8c115",
+    "description": "Compete for food and watch how each bite changes your size.",
+    "arabic": "تنافسا على الطعام واضغطا S أو السهم لأسفل للدفع."
+  },
+  "friends-battle-knock-down": {
+    "section": "unrated",
+    "fingerprint": "4e237f26abac227c2ac6d99ee2ffa2a1679425f51acea84f8c8f3ccd440c63d6",
+    "description": "Time a shove to knock the other player off the edge first.",
+    "arabic": "اضغط S أو السهم لأسفل لدفع اللاعب الآخر."
+  },
+  "blockman-hook": {
+    "section": "unrated",
+    "fingerprint": "62b80c4fbbbec78cf805cf45ca7a8d1a8d9cd3c9f645b9c1262a3c272ba911d7",
+    "description": "Latch onto anchor points, swing forward and let go at the right moment.",
+    "arabic": "انقر أو المس لرمي الخطاف ثم أفلت في اللحظة المناسبة."
+  },
+  "the-black": {
+    "section": "unrated",
+    "fingerprint": "d6e368c44227097ce78835d315705e45fc524db5c95348b3493a917169e56324",
+    "description": "Flip tiles until the entire board is black.",
+    "arabic": "انقر على البلاطات حتى تصبح اللوحة بأكملها سوداء."
+  },
+  "beehive-yourself": {
+    "section": "unrated",
+    "fingerprint": "3497b92c2e1f74210bc88fc737e1cd7b5e1aada22ce08c7b9df468b93b239b89",
+    "description": "Lead a bee back to its hive without brushing the walls.",
+    "arabic": "وجّه النحلة بالفأرة أو اللمس دون الاصطدام بالجدران."
+  },
+  "dumbocalypse": {
+    "section": "unrated",
+    "fingerprint": "5b4904de9712f7303c94322f7c11e4fd63e8b951db5616c3f6ad7a155725e3dd",
+    "description": "Help a town make everyday decisions after a science experiment goes wrong.",
+    "arabic": "اختر الإجابات بالفأرة أو باللمس لمساعدة سكان البلدة."
+  },
+  "awareness-test-the-room": {
+    "section": "unrated",
+    "fingerprint": "3b3fac8c3d9f6a89bd81671808aae6a4ea3a33420a7eadbbcfbd67d35961920a",
+    "description": "Inspect a room for one minute, then answer questions about the details you noticed.",
+    "arabic": "حرّك المشهد بالأسهم وتذكّر تفاصيل الغرفة قبل انتهاء الوقت."
+  }
+}

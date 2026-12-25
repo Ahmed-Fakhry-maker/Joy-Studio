@@ -70,6 +70,14 @@ test('withdrawals override a still-approved import and invalidate its saved revi
   }
 });
 
+test('reimporting generated summaries preserves reviewed copy and never publishes editorial drafts', () => {
+  const refreshed = (raw as Game[]).map(game => ({ ...game, description: 'Generated summary.' }));
+  const next = publishCatalog(refreshed, reviews, withdrawn);
+  assert.deepEqual(next.discovery, catalog.discovery);
+  assert.equal(next.revision, catalog.revision);
+  assert.equal(new Set(next.games.map(game => game.description)).size, next.games.length);
+});
+
 test('rejects duplicate keys, missing text and unsafe URLs with a record-specific error', () => {
   const a = sample(1), b = sample(2);
   assert.throws(() => publishCatalog([a, a], {}), /sample-1: invalid or duplicate slug/);

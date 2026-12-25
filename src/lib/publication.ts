@@ -1,6 +1,15 @@
 import { createHash } from 'node:crypto';
 import { isGamearterUrl, isGameSlug, readDiscoveryGames, MAX_GAMES } from './discovery';
 import type { Game } from './types';
+import { reviewedGenres } from './directory';
+import { allowedAge, type Section } from './sections';
+
+export type Listing = {
+  section: Exclude<Section, 'games'>;
+  fingerprint: string;
+  description: string;
+  arabic: string;
+};
 
 export interface FamilyReview {
   reviewedOn: string;
@@ -26,7 +35,8 @@ export function reviewFingerprint(game: Game): string {
   ]);
 }
 
-export function publishCatalog(rows: readonly Game[], reviews: Reviews, withdrawals: readonly string[] = []) {
+export function publishCatalog(rows: readonly Game[], reviews: Reviews, withdrawals: readonly string[] = [],
+  section: Section = 'games', listings: Readonly<Record<string, Listing>> = {}) {
   if (!Array.isArray(withdrawals) || !withdrawals.every(isGameSlug) ||
       new Set(withdrawals).size !== withdrawals.length) throw new Error('Invalid withdrawal list');
   const withheld = new Set(withdrawals);
@@ -63,6 +73,16 @@ export function publishCatalog(rows: readonly Game[], reviews: Reviews, withdraw
     // An age label never grants publication by itself. Removing a review or
     // unpublishing a title withdraws it from all consumers of the snapshot.
     const age = game.provider_metadata.min_age;
+    if (!allowedAge(age, section)) continue;
+    if (section !== 'games') {
+      // A missing or stale family review must never move a game to another section.
+      const listing = listings[game.slug];
+      if (Object.hasOwn(reviews, game.slug) || !Object.hasOwn(listings, game.slug) ||
+          listing?.section !== section || !listing.description.trim() || !listing.arabic.trim() ||
+          listing.fingerprint !== reviewFingerprint(game)) continue;
+      games.push({ ...game, description: listing.description });
+      continue;
+    }
     const review = reviews[game.slug];
     if (!Object.hasOwn(reviews, game.slug) || !review || !Number.isInteger(age) ||
         typeof age !== 'number' || age < 0 || age >= 18 || review.age !== age ||
@@ -72,7 +92,7 @@ export function publishCatalog(rows: readonly Game[], reviews: Reviews, withdraw
   }
   if (games.length > MAX_GAMES) throw new Error(`Catalog exceeds ${MAX_GAMES} approved games`);
   const discovery = readDiscoveryGames(games.map(game => ({
-    ...game, age: game.provider_metadata.min_age,
-  })));
+    ...game, age: game.provider_metadata.min_age ?? undefined, genres: reviewedGenres(game.provider_metadata.genres, section),
+  })), section);
   return { games, discovery, revision: digest(discovery).slice(0, 16) };
 }

@@ -13,5 +13,6 @@ document.addEventListener('error', event => {
 
 // A cached failure can occur before the page script has run.
 for (const image of document.querySelectorAll<HTMLImageElement>(selector)) {
-  if (image.complete && !image.naturalWidth) showPlaceholder(image);
+  // A deferred section cover has no src until the visitor chooses to enter.
+  if (image.hasAttribute('src') && image.complete && !image.naturalWidth) showPlaceholder(image);
 }

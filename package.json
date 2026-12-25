@@ -17,12 +17,15 @@
     "format": "prettier --write src scripts tests public *.mjs *.json ARCHITECTURE.md README.md",
     "check:preview": "tsx scripts/check-preview.ts",
     "check:browser": "node scripts/check-browser.mjs",
+    "check:directory": "node scripts/check-directory.mjs",
+    "check:features": "node scripts/check-features.mjs",
+    "check:sections": "node scripts/check-sections.mjs",
     "audit:release": "node scripts/audit-release.mjs",
     "check:catalog": "tsx scripts/check-catalog.ts",
     "check:outages": "node scripts/check-outages.mjs",
     "check:restore": "node scripts/check-restore.mjs",
     "release:archive": "tsx scripts/archive-release.ts",
-    "check:release": "npm run check && npm test && npm run check:catalog && npm run build && npm run check:static && npm run check:preview && npm run check:browser && npm run check:outages && npm run scoreboard:report"
+    "check:release": "npm run check && npm test && npm run check:catalog && npm run build && npm run check:static && npm run check:preview && npm run check:browser && npm run check:directory && npm run check:features && npm run check:sections && npm run check:outages && npm run scoreboard:report"
   },
   "repository": {
     "type": "git",

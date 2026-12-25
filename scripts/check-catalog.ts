@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import type { Game } from '../src/lib/types';
-import { catalog, familyReviews } from '../src/lib/catalog';
+import { catalog, catalogs, familyReviews, playerPaths } from '../src/lib/catalog';
 import imported from '../src/data/gamearter-games.json';
 import withdrawals from '../src/data/withdrawn-games.json';
 
@@ -66,5 +66,6 @@ for (const game of imported as Game[]) {
 }
 for (const slug of seed.keys()) if (!seen.has(slug)) differences.push(slug + ' removed');
 console.log(JSON.stringify({ imports: seen.size, seed: seed.size, editorial, withdrawals,
-  reviews: Object.keys(familyReviews).length, approved: catalog.games.length }));
+  reviews: Object.keys(familyReviews).length, approved: catalog.games.length,
+  unrated: catalogs.unrated.games.length, adults: catalogs.adults.games.length, listed: playerPaths.length }));
 assert.deepEqual(differences, [], 'Review provider differences before replacing the approved import.');

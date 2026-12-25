@@ -1,0 +1,128 @@
+---
+import JoyStudioLayout from '../../layouts/JoyStudioLayout.astro';
+import GameCard from '../../components/catalog/GameCard.astro';
+import { directories } from '../../lib/catalog';
+import Sections from '../../components/catalog/Sections.astro';
+import CategoryLogo from '../../components/catalog/CategoryLogo.astro';
+import Library from '../../components/catalog/Library.astro';
+import { sectionNames } from '../../lib/sections';
+import { directoryPath } from '../../lib/directory';
+import { guides } from '../../lib/play-guide';
+
+export function getStaticPaths() {
+  return directories.map(props => ({
+    params: { section: props.section, directory: props.path.slice(props.section.length + 2, -1) || undefined },
+    props,
+  }));
+}
+
+const { section, genre, filters, page, pages, start, total, games } = Astro.props;
+const playGuide = guides[section];
+const hasTests = Object.values(playGuide).some(row => row.test);
+const name = sectionNames[section];
+const heading = genre ? `${genre} games` : section === 'games' ? 'Family games' : section === 'adults' ? 'Adults only · 18+' : 'Unrated games';
+const title = pages > 1 ? `${heading} · Page ${page} of ${pages}` : heading;
+const initial = total ? `Showing ${start + 1}–${start + games.length} of ${total} ${total === 1 ? 'game' : 'games'}` : 'No games available yet.';
+const description = `Browse ${genre ? genre.toLowerCase() : 'all'} games in ${name} at Joy Studio. Page ${page} of ${pages}. Find a game, check the controls and read age guidance before playing.`;
+---
+
+<JoyStudioLayout section={section} title={section === 'games' ? title : `${title} · ${name}`} description={description}>
+  <Sections current={section} />
+  {section === 'unrated' && <p class="section-note">No Joy Studio family review. Age labels come from GameArter. An unknown age does not mean a game is suitable for children.</p>}
+  {section === 'adults' && <p class="section-note">Adults only. This section contains simulated gambling.</p>}
+  <section class="directory" data-genre={genre} data-initial={initial} data-guide={JSON.stringify(playGuide)} aria-labelledby="directory-heading">
+    <div class="directory-head">
+      <div>
+        <span class="eyebrow"><span class="status-dot"></span> THE ARCADE</span>
+        <h1 id="directory-heading" tabindex="-1">{heading}<span class="accent">.</span></h1>
+      </div>
+      <div class="game-search" role="search" hidden>
+        <label for="game-query">Search {genre ? genre.toLowerCase() : 'all'} games</label>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path>
+          </svg>
+          <input type="search" id="game-query" dir="auto" autocomplete="off" maxlength="100" placeholder="Title or genre" aria-controls="directory-grid search-results" />
+          <button type="button" class="small-button" id="search-clear" hidden>Clear</button>
+        </div>
+      </div>
+    </div>
+    <nav class="genre-menu" aria-label="Browse by genre">
+      {filters.map(filter => (
+        <a href={directoryPath(filter, 1, section)} aria-current={filter === genre ? 'true' : undefined}>
+          <CategoryLogo name={filter} />
+          <span>{filter || 'All games'}</span>
+        </a>
+      ))}
+    </nav>
+    <div id="play-filters" hidden>
+      <div class="action-row">
+        <label hidden={!hasTests} for="input-filter">Tested controls</label>
+        <select id="input-filter" hidden={!hasTests} aria-describedby="test-note">
+          <option value="">All controls</option>
+          <option value="keyboard">Keyboard</option>
+          <option value="mouse">Mouse</option>
+          <option value="touch">Touch</option>
+          <option value="gamepad">Gamepad</option>
+        </select>
+        <label class="check-label" hidden={!hasTests}><input type="checkbox" id="quick-rounds" /> Quick rounds · 2 min or less</label>
+        <button type="button" id="surprise" aria-haspopup="dialog">Surprise me</button>
+      </div>
+      <p id="test-note" hidden={!hasTests} class="notice">Quick rounds includes games whose first round took us two minutes or less. Your time may vary. Choose All controls to include untested controls.</p>
+    </div>
+    <dialog id="suggestion" aria-labelledby="suggestion-title">
+      <h2 id="suggestion-title">Surprise me</h2>
+      <div role="status" aria-atomic="true">
+        <h3 id="pick-title" dir="auto"></h3>
+        <p id="pick-guidance"></p>
+        <p class="notice" id="pick-controls" dir="auto"></p>
+        <p class="notice" id="pick-status"></p>
+      </div>
+      <div class="action-row">
+        <a class="button" id="pick-play" hidden>Play</a>
+        <button class="small-button" type="button" id="pick-again" hidden>Pick again</button>
+        <button class="small-button" type="button" id="pick-close">Close</button>
+      </div>
+    </dialog>
+    <div class="result-summary">
+      <p role="status" aria-atomic="true" id="search-status">
+        {initial}
+      </p>
+      <button class="small-button" id="search-retry" type="button" hidden>Retry search</button>
+      <button class="copy-page" type="button" id="copy-page" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="8" y="8" width="13" height="13" rx="3"></rect><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"></path>
+        </svg>
+        Copy link
+      </button>
+    </div>
+    <div class="share-page">
+      <p id="copy-status" role="status"></p>
+      <input type="text" readonly hidden aria-label="Page link" id="page-link" />
+    </div>
+    <p class="notice" role="status" data-storage-notice hidden>Browser storage is unavailable. Favorites will only last on this page.</p>
+    <div class="game-catalog" id="search-results" hidden></div>
+    <div id="directory-list">
+      <div class="game-catalog" id="directory-grid">
+        {games.map(game => <GameCard game={game} section={section} />)}
+      </div>
+      {pages > 1 && (
+        <nav class="pagination" aria-label="Game pages">
+          {page > 1 && <a rel="prev" href={directoryPath(genre, page - 1, section)}>← Previous</a>}
+          {Array.from({ length: pages }, (_, i) => i + 1).map(n => (
+            <a aria-label={`Page ${n}`} aria-current={page === n ? 'page' : undefined} href={directoryPath(genre, n, section)}>{n}</a>
+          ))}
+          {page < pages && <a rel="next" href={directoryPath(genre, page + 1, section)}>Next →</a>}
+        </nav>
+      )}
+    </div>
+  </section>
+  {section !== 'games' && !genre && page === 1 && <Library />}
+</JoyStudioLayout>
+
+<script>
+  import '../../scripts/artwork';
+  import '../../scripts/favorites';
+  import '../../scripts/search';
+  import '../../scripts/recent';
+</script>
