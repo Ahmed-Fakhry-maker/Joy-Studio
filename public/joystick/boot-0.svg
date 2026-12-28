@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="360" viewBox="0 0 460 360">
+  <defs>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="117.5" y="195.5" width="93" height="41" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.5"/></filter>
+    <linearGradient id="linear-gradient-1" x1="128" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14111d"/>
+      <stop offset="0.28" stop-color="#4d4566"/>
+      <stop offset="0.5" stop-color="#2c263c"/>
+      <stop offset="0.8" stop-color="#15121e"/>
+      <stop offset="1" stop-color="#262036"/>
+    </linearGradient>
+  </defs>
+  <title>joystick</title>
+  <g id="shaft">
+    <g filter="url(#filter-1)">
+      <ellipse id="boot_shadow" data-name="boot shadow" cx="164" cy="216" rx="40" ry="14" fill="#000000" opacity="0.6"/>
+    </g>
+    <ellipse id="boot_ring" data-name="boot ring" cx="164" cy="212" rx="36" ry="13.5" fill="url(#linear-gradient-1)"/>
+    <path id="boot_ridge" data-name="boot ridge" d="M130.88 208.63 C134.77 202.961 148.396 198.999 164 198.999 C179.604 198.999 193.23 202.961 197.12 208.63" fill="none" stroke="#7d74a0" stroke-width="0.9" stroke-miterlimit="10" opacity="0.55"/>
+  </g>
+</svg>

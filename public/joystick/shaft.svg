@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="360" viewBox="0 0 460 360">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="154" y1="0" x2="174" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b1726"/>
+      <stop offset="0.35" stop-color="#575073"/>
+      <stop offset="1" stop-color="#14111c"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="157.5" y1="-166.126" x2="170.5" y2="-166.126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a4360"/>
+      <stop offset="0.18" stop-color="#d9d3ea"/>
+      <stop offset="0.34" stop-color="#f8f6ff"/>
+      <stop offset="0.5" stop-color="#8f88a8"/>
+      <stop offset="0.68" stop-color="#3a3450"/>
+      <stop offset="0.85" stop-color="#9b93b8"/>
+      <stop offset="1" stop-color="#544c70"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="156.4" y1="0" x2="171.6" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a253a"/>
+      <stop offset="0.4" stop-color="#a29bbd"/>
+      <stop offset="1" stop-color="#1d192a"/>
+    </linearGradient>
+  </defs>
+  <title>joystick</title>
+  <g id="shaft">
+    <ellipse id="boot_collar" data-name="boot collar" cx="164" cy="189.5" rx="10.5" ry="4.2" fill="url(#linear-gradient-1)"/>
+    <path id="shaft-2" data-name="shaft" d="M157.5 113.999 L170.5 113.999 L170.5 188.699 C170.5 192.434 157.5 192.434 157.5 188.699 Z" fill="url(#linear-gradient-2)"/>
+    <ellipse id="shaft_ring" data-name="shaft ring" cx="164" cy="164" rx="7.6" ry="2.6" fill="url(#linear-gradient-3)"/>
+  </g>
+</svg>

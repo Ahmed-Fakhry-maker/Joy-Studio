@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="360" viewBox="0 0 460 360">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="141" y1="0" x2="187" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14111d"/>
+      <stop offset="0.28" stop-color="#4d4566"/>
+      <stop offset="0.5" stop-color="#2c263c"/>
+      <stop offset="0.8" stop-color="#15121e"/>
+      <stop offset="1" stop-color="#262036"/>
+    </linearGradient>
+  </defs>
+  <title>joystick</title>
+  <g id="shaft">
+    <ellipse id="boot_ring-3" data-name="boot ring" cx="164" cy="199" rx="23" ry="8.8" fill="url(#linear-gradient-1)"/>
+    <path id="boot_ridge-3" data-name="boot ridge" d="M142.84 196.8 C145.326 193.106 154.031 190.524 164 190.524 C173.969 190.524 182.674 193.106 185.16 196.8" fill="none" stroke="#7d74a0" stroke-width="0.9" stroke-miterlimit="10" opacity="0.55"/>
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="360" viewBox="0 0 460 360">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="143" y1="0" x2="185" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a1626"/>
+      <stop offset="0.3" stop-color="#5a5276"/>
+      <stop offset="0.55" stop-color="#2b2540"/>
+      <stop offset="1" stop-color="#110e1a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="135" y1="0" x2="197" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3c2b7c"/>
+      <stop offset="0.18" stop-color="#b9a0ff"/>
+      <stop offset="0.4" stop-color="#8c70e2"/>
+      <stop offset="0.72" stop-color="#5038a0"/>
+      <stop offset="1" stop-color="#2a1d5a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="147" y1="0" x2="181" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f0c17"/>
+      <stop offset="0.3" stop-color="#36304a"/>
+      <stop offset="0.55" stop-color="#1c1828"/>
+      <stop offset="1" stop-color="#0b0912"/>
+    </linearGradient>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="136.7" y="109.7" width="9.975" height="34.6" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="0.4"/></filter>
+    <linearGradient id="linear-gradient-4" x1="0" y1="98" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#07041a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#07041a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-5" x1="126" y1="0" x2="142" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050309"/>
+      <stop offset="1" stop-color="#1d1830"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-6" x1="110" y1="0" x2="244" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2e2063"/>
+      <stop offset="0.15" stop-color="#6b51c4"/>
+      <stop offset="0.4" stop-color="#5a42aa"/>
+      <stop offset="0.75" stop-color="#35267a"/>
+      <stop offset="1" stop-color="#1f1648"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-7" x1="0" y1="92" x2="0" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#060312" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-1" cx="138" cy="30" r="132.076" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d8caff"/>
+      <stop offset="0.35" stop-color="#a68bf6"/>
+      <stop offset="0.75" stop-color="#7a5fd6"/>
+      <stop offset="1" stop-color="#5c44b0"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-8" x1="0" y1="39" x2="0" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14101f"/>
+      <stop offset="0.6" stop-color="#2d2643"/>
+      <stop offset="1" stop-color="#c9b8ff"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-2" cx="0" cy="0" r="25" gradientTransform="matrix(1 0 0 0.66 150 60)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#191428"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-9" x1="0" y1="36.5" x2="0" y2="61.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14101f"/>
+      <stop offset="0.6" stop-color="#2d2643"/>
+      <stop offset="1" stop-color="#c9b8ff"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-3" cx="0" cy="0" r="15" gradientTransform="matrix(1 0 0 0.69 208 50)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#191428"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-10" x1="0" y1="68.5" x2="0" y2="91.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14101f"/>
+      <stop offset="0.6" stop-color="#2d2643"/>
+      <stop offset="1" stop-color="#c9b8ff"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-4" cx="0" cy="0" r="14" gradientTransform="matrix(1 0 0 0.69 204 81)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="1" stop-color="#191428"/>
+    </radialGradient>
+    <filter id="filter-2" filterUnits="userSpaceOnUse" x="134.7" y="79.2" width="32.6" height="15.6" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="1.1"/></filter>
+  </defs>
+  <title>joystick</title>
+  <g id="head">
+    <ellipse id="ferrule" cx="164" cy="151" rx="21" ry="7.5" fill="url(#linear-gradient-1)"/>
+    <path id="handle" d="M140 148 C140 140 145.5 134 145.5 126 C145.5 116 138 108 135 98 L197 98 C194 108 184.5 116 184.5 126 C184.5 134 188 140 188 148 C188 153 177 157 164 157 C151 157 140 153 140 148 Z" fill="url(#linear-gradient-2)"/>
+    <path id="grip_rubber" data-name="grip rubber" d="M147 106 L181 106 C179 114 177.5 120 177.5 127 C177.5 134 180 139 180.5 146 C174 149.5 154 149.5 147.5 146 C148 139 150.5 134 150.5 127 C150.5 120 149 114 147 106 Z" fill="url(#linear-gradient-3)"/>
+    <path id="grip_ridge" data-name="grip ridge" d="M149.5 112 C159.167 113.733 168.833 113.733 178.5 112" fill="none" stroke="#05040a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path id="grip_ridge_light" data-name="grip ridge light" d="M149.5 113.4 C159.167 115.133 168.833 115.133 178.5 113.4" fill="none" stroke="#5d5480" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <path id="grip_ridge-2" data-name="grip ridge" d="M150.1 117 C159.367 118.733 168.633 118.733 177.9 117" fill="none" stroke="#05040a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path id="grip_ridge_light-2" data-name="grip ridge light" d="M150.1 118.4 C159.367 120.133 168.633 120.133 177.9 118.4" fill="none" stroke="#5d5480" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <path id="grip_ridge-3" data-name="grip ridge" d="M150.7 122 C159.567 123.733 168.433 123.733 177.3 122" fill="none" stroke="#05040a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path id="grip_ridge_light-3" data-name="grip ridge light" d="M150.7 123.4 C159.567 125.133 168.433 125.133 177.3 123.4" fill="none" stroke="#5d5480" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <path id="grip_ridge-4" data-name="grip ridge" d="M150.88 127 C159.627 128.733 168.373 128.733 177.12 127" fill="none" stroke="#05040a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path id="grip_ridge_light-4" data-name="grip ridge light" d="M150.88 128.4 C159.627 130.133 168.373 130.133 177.12 128.4" fill="none" stroke="#5d5480" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <path id="grip_ridge-5" data-name="grip ridge" d="M150.28 132 C159.427 133.733 168.573 133.733 177.72 132" fill="none" stroke="#05040a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path id="grip_ridge_light-5" data-name="grip ridge light" d="M150.28 133.4 C159.427 135.133 168.573 135.133 177.72 133.4" fill="none" stroke="#5d5480" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <path id="grip_ridge-6" data-name="grip ridge" d="M149.68 137 C159.227 138.733 168.773 138.733 178.32 137" fill="none" stroke="#05040a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path id="grip_ridge_light-6" data-name="grip ridge light" d="M149.68 138.4 C159.227 140.133 168.773 140.133 178.32 138.4" fill="none" stroke="#5d5480" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <path id="grip_ridge-7" data-name="grip ridge" d="M149.08 142 C159.027 143.733 168.973 143.733 178.92 142" fill="none" stroke="#05040a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path id="grip_ridge_light-7" data-name="grip ridge light" d="M149.08 143.4 C159.027 145.133 168.973 145.133 178.92 143.4" fill="none" stroke="#5d5480" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+    <g filter="url(#filter-1)">
+      <path id="handle_specular" data-name="handle specular" d="M141.5 140 C142.5 132 143 124 141 114" fill="none" stroke="#f3eeff" stroke-width="2.2" stroke-linecap="round" stroke-miterlimit="10" opacity="0.45"/>
+    </g>
+    <path id="under_head_shade" data-name="under head shade" d="M140 148 C140 140 145.5 134 145.5 126 C145.5 116 138 108 135 98 L197 98 C194 108 184.5 116 184.5 126 C184.5 134 188 140 188 148 C188 153 177 157 164 157 C151 157 140 153 140 148 Z" fill="url(#linear-gradient-4)"/>
+    <path id="trigger_slot" data-name="trigger slot" d="M127.67 105.99 C127.85 102.68 130.66 100.38 133.94 100.85 L136.06 101.15 C139.34 101.62 141.85 104.68 141.67 107.99 L140.33 132.01 C140.15 135.32 137.34 137.62 134.06 137.15 L131.94 136.85 C128.66 136.38 126.15 133.32 126.33 130.01 Z" fill="url(#linear-gradient-5)"/>
+    <path id="head_a" data-name="head a" d="M153.25 26.95 C163.6 23.11 180.88 21.18 191.82 22.64 L213.04 25.47 C223.51 26.87 234.58 36.17 237.76 46.24 L238.24 47.76 C239.725 52.461 239.806 58.112 238.736 63.587 C241.021 73.511 237.734 86.716 230.95 93.98 L229.44 95.6 C222.02 103.55 207.18 110 196.3 110 L155.09 110 C145.65 110 131.98 105.27 124.56 99.44 L123.18 98.36 C115.9 92.64 111.72 80.69 113.84 71.68 L114.16 70.32 C114.193 70.18 114.227 70.04 114.263 69.9 C113.17 65.761 112.95 61.462 113.84 57.68 L114.16 56.32 C116.28 47.31 125.04 37.39 133.72 34.18 Z" fill="url(#linear-gradient-6)"/>
+    <path id="head_side_shade" data-name="head side shade" d="M114.16 70.32 C116.28 61.31 125.04 51.39 133.72 48.18 L153.25 40.95 C163.6 37.11 180.88 35.18 191.82 36.64 L213.04 39.47 C223.51 40.87 234.58 50.17 237.76 60.24 L238.24 61.76 C241.42 71.83 238.16 86.26 230.95 93.98 L229.44 95.6 C222.02 103.55 207.18 110 196.3 110 L155.09 110 C145.65 110 131.98 105.27 124.56 99.44 L123.18 98.36 C115.9 92.64 111.72 80.69 113.84 71.68 Z" fill="url(#linear-gradient-7)"/>
+    <path id="head_top" data-name="head top" d="M114.16 56.32 C116.28 47.31 125.04 37.39 133.72 34.18 L153.25 26.95 C163.6 23.11 180.88 21.18 191.82 22.64 L213.04 25.47 C223.51 26.87 234.58 36.17 237.76 46.24 L238.24 47.76 C241.42 57.83 238.16 72.26 230.95 79.98 L229.44 81.6 C222.02 89.55 207.18 96 196.3 96 L155.09 96 C145.65 96 131.98 91.27 124.56 85.44 L123.18 84.36 C115.9 78.64 111.72 66.69 113.84 57.68 Z" fill="url(#radial-gradient-1)"/>
+    <path id="head_edge_light" data-name="head edge light" d="M114.16 56.32 C116.28 47.31 125.04 37.39 133.72 34.18 L153.25 26.95 C163.6 23.11 180.88 21.18 191.82 22.64 L213.04 25.47 C223.51 26.87 234.58 36.17 237.76 46.24 L238.24 47.76 C241.42 57.83 238.16 72.26 230.95 79.98 L229.44 81.6 C222.02 89.55 207.18 96 196.3 96 L155.09 96 C145.65 96 131.98 91.27 124.56 85.44 L123.18 84.36 C115.9 78.64 111.72 66.69 113.84 57.68 Z" fill="none" stroke="#f4efff" stroke-width="1.1" stroke-miterlimit="10" opacity="0.6"/>
+    <ellipse id="boost_well_rim" data-name="boost well rim" cx="150" cy="57.5" rx="27.5" ry="18.5" fill="url(#linear-gradient-8)"/>
+    <ellipse id="boost_well" data-name="boost well" cx="150" cy="57" rx="24.5" ry="16.2" fill="url(#radial-gradient-2)"/>
+    <ellipse id="shield_well_rim" data-name="shield well rim" cx="208" cy="49" rx="17.5" ry="12.3" fill="url(#linear-gradient-9)"/>
+    <ellipse id="shield_well" data-name="shield well" cx="208" cy="48.6" rx="15" ry="10.4" fill="url(#radial-gradient-3)"/>
+    <ellipse id="mode_well_rim" data-name="mode well rim" cx="204" cy="80" rx="16.2" ry="11.3" fill="url(#linear-gradient-10)"/>
+    <ellipse id="mode_well" data-name="mode well" cx="204" cy="79.6" rx="13.8" ry="9.5" fill="url(#radial-gradient-4)"/>
+    <g filter="url(#filter-2)">
+      <path id="thumb_led_glow" data-name="thumb led glow" d="M140 86.9 C140 85.57 141.07 84.5 142.4 84.5 L159.6 84.5 C160.93 84.5 162 85.57 162 86.9 L162 87.1 C162 88.43 160.93 89.5 159.6 89.5 L142.4 89.5 C141.07 89.5 140 88.43 140 87.1 Z" fill="#c6ff4a" opacity="0.55"/>
+    </g>
+    <path id="thumb_led" data-name="thumb led" d="M141 86.94 C141 86.2 141.6 85.6 142.34 85.6 L159.66 85.6 C160.4 85.6 161 86.2 161 86.94 L161 87.06 C161 87.8 160.4 88.4 159.66 88.4 L142.34 88.4 C141.6 88.4 141 87.8 141 87.06 Z" fill="#e4ffa3"/>
+  </g>
+</svg>
